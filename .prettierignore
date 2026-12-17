@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules
+dist
+build
+.next
+out
+coverage
+.turbo
+.vite
+.codegraph
+
+# Lockfiles y generados
+pnpm-lock.yaml
+
+# Estáticos y binarios
+public
+*.min.js
+*.min.css
+
+# Entorno
+.env
+.env.*
+!.env.example

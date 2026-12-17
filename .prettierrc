@@ -1,8 +1,14 @@
 {
   "semi": false,
   "singleQuote": true,
-  "jsxSingleQuote": false,
-  "trailingComma": "all",
+  "trailingComma": "none",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/index.css"
+  "tailwindFunctions": ["cn", "cva"],
+  "tailwindStylesheet": "./app/globals.css"
 }

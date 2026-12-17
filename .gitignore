@@ -1,38 +1,55 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Builds
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Entorno (se commitea solo .env.example)
+.env
+.env.*
+!.env.example
+
 # Logs
-logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Tests y cobertura
+coverage/
+playwright-report/
+test-results/
 
-# Env
-.env
-.env.*
-!.env.example
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Windows
-Thumbs.db
-desktop.ini
-
-# Tooling
-*.tsbuildinfo
+# Caches
 .eslintcache
-.wrangler/
+.cache/
+.turbo/
+.vite/
+.codegraph/
+
+# Despliegue
+.vercel/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+*.pem
+
+# Editores (se versionan solo settings.json y extensions.json)
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
