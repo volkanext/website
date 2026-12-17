@@ -2,13 +2,41 @@
   "name": "website",
   "version": "0.1.0",
   "private": true,
+  "description": "Sitio web de Volkanext construido con Next.js.",
+  "keywords": [
+    "nextjs",
+    "react",
+    "tailwindcss",
+    "typescript",
+    "volkanext",
+    "website"
+  ],
+  "author": "Dante Chambi <dantesamuelrodriguez@gmail.com>",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/volkanext/website#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volkanext/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/volkanext/website/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --cache",
+    "lint:fix": "eslint . --cache --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node -e \"console.log('No tests configured')\"",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -16,16 +44,19 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@eslint/js": "9.22.0",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.17.0",
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.0",
     "eslint": "9.22.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
     "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "5.8.2"
-  },
-  "packageManager": "pnpm@12.18.0"
+    "typescript": "5.8.2",
+    "typescript-eslint": "8.76.0"
+  }
 }
