@@ -25,7 +25,7 @@ export default function Button({
   return (
     <Link
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${variantClasses[variant]}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xl font-semibold whitespace-nowrap transition-all duration-200 ${variantClasses[variant]}`}
     >
       {children}
       {shouldShowArrow && (

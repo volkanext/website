@@ -5,7 +5,7 @@ import Gard from '@/components/ui/Gard'
 export default function HeroSection() {
   return (
     <section className="min-w-0">
-      <Badge />
+      <Badge>Software a medida · Arequipa, Perú</Badge>
       <div className="max-w-3xl space-y-5 py-6">
         <h1 className="text-4xl leading-[1.08] font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
           Convertimos ideas en{' '}

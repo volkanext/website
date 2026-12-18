@@ -20,7 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full overflow-x-clip antialiased`}
+    >
       <body className="flex min-h-svh flex-col">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 max-[640px]:px-5">
