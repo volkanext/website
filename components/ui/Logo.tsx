@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import logoSmall from '@/assets/logos/logoSmall.svg'
+import logoSmall from '@/public/logos/logoSmall.svg'
 
 export default function Logo() {
   return (
