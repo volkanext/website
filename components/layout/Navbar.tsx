@@ -10,9 +10,9 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="sticky">
+    <header className="sticky top-0 z-50">
       <div className="border-white/10 shadow backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-[1fr_auto] items-center px-6 py-3 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center px-8 py-3 max-[640px]:px-5 lg:grid-cols-[1fr_auto_1fr]">
           <Logo />
           <nav className="hidden items-center gap-4 rounded-full border border-white/8 p-1 lg:flex">
             {mainNavigation.map((item) => {

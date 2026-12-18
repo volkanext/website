@@ -23,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-svh flex-col">
         <Navbar />
-        <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6">{children}</main>
+        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 max-[640px]:px-5">
+          {children}
+        </main>
       </body>
     </html>
   )
