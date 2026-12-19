@@ -28,7 +28,7 @@ export default function ApproachSection() {
           return (
             <article
               key={benefit.title}
-              className="rounded-[20px] border border-zinc-200 bg-white p-7 shadow-[0_1px_3px_rgba(24,24,27,0.04)] sm:p-8"
+              className="rounded-[20px] border border-zinc-200 bg-white p-7 shadow-[0_1px_3px_rgba(24,24,27,0.06)] transition-shadow hover:shadow-md sm:p-8"
             >
               <span className="grid size-12 place-items-center rounded-[12px] border border-zinc-200 bg-white text-orange-600 shadow-[0_2px_5px_rgba(24,24,27,0.05)]">
                 <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />

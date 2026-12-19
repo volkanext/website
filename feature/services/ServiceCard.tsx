@@ -19,7 +19,7 @@ export default function ServiceCard() {
                 {service.number}
               </span>
 
-              <span className="mb-4 grid size-13 place-items-center rounded-[13px] bg-linear-to-br from-orange-500 to-red-600 text-white shadow-[0_4px_10px_rgba(249,115,22,0.2)]">
+              <span className="mb-4 grid size-12 place-items-center rounded-[12px] border border-zinc-200 bg-white text-orange-600 shadow-[0_2px_5px_rgba(24,24,27,0.05)]">
                 <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
               </span>
 
