@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full overflow-x-clip antialiased`}
     >
-      <body className="flex min-h-svh flex-col">
+      <body className="site-grid flex min-h-svh flex-col bg-white">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 max-[640px]:px-5">
           {children}
