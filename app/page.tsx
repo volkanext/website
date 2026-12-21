@@ -1,7 +1,7 @@
 import InventoryPreview from '@/components/widgets/inventory-preview/InventoryPreview'
 import ApproachSection from '@/feature/home/ApproachSection'
 import HeroSection from '@/feature/home/HeroSection'
-import ServicesOverview from '@/feature/services/ServicesOverview'
+import ServicesOverview from '@/feature/services/servicesOverview'
 
 export default function Home() {
   return (
