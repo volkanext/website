@@ -17,7 +17,7 @@ export default function ProjectsGallery() {
       <div
         role="group"
         aria-label="Filtrar proyectos"
-        className="flex flex-wrap gap-2 rounded-2xl border border-zinc-200 bg-white/70 p-2"
+        className="flex flex-wrap justify-center gap-2 rounded-2xl border border-zinc-200 bg-white/70 p-2"
       >
         {projectFilters.map((filter) => {
           const isActive = filter.id === activeFilter

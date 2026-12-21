@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Proyectos() {
   return (
-    <article className="flex flex-1 flex-col">
+    <article className="flex flex-1 flex-col pb-20">
       <ProjectsHeader />
       <ProjectsGallery />
       <p className="mt-6 text-sm text-zinc-500">
