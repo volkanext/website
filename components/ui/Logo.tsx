@@ -9,7 +9,7 @@ export default function Logo() {
         <Image src={logoSmall} alt="" width={325} height={188} className="h-auto w-7" />
       </span>
       <span className="text-xl font-bold tracking-tight text-white">
-        VOLKANE<span className="text-orange-400">XT</span>
+        VOLKA<span className="text-orange-400">NEXT</span>
       </span>
     </Link>
   )
