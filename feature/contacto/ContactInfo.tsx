@@ -3,15 +3,12 @@ import { contactInfo } from '@/data/contact'
 
 export default function ContactInfo() {
   return (
-    <div className="space-y-4" aria-label="Datos de contacto">
+    <div className="flex h-full flex-col justify-between gap-4" aria-label="Datos de contacto">
       {contactInfo.map((item) => {
         const Icon = item.icon
 
         return (
-          <Card
-            key={item.id}
-            className={`flex items-start gap-4 ${item.highlighted ? 'border-dashed bg-transparent' : ''}`}
-          >
+          <Card key={item.id} className="flex items-start gap-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
               <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
             </span>

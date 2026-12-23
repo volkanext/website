@@ -14,10 +14,9 @@ export default function Proyectos() {
     <article className="flex flex-1 flex-col pb-20">
       <ProjectsHeader />
       <ProjectsGallery />
-      <p className="mt-10 text-sm text-zinc-500">
-        Portafolio de demostración — reemplázalo por tus casos reales cuando los tengas.
-      </p>
-      <ProjectsCta />
+      <div className="pt-20">
+        <ProjectsCta />
+      </div>
     </article>
   )
 }

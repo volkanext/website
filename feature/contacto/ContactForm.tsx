@@ -13,8 +13,8 @@ function RequiredMark() {
 
 export default function ContactForm() {
   return (
-    <Card className="p-6 sm:p-8">
-      <form aria-label="Formulario de contacto">
+    <Card className="flex h-full flex-col p-6 sm:p-8">
+      <form aria-label="Formulario de contacto" className="flex flex-1 flex-col">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="f-nombre" className={labelClasses}>
@@ -83,7 +83,7 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div className="mt-5">
+        <div className="mt-5 flex flex-1 flex-col">
           <label htmlFor="f-msg" className={labelClasses}>
             Cuéntanos sobre tu proyecto <RequiredMark />
           </label>
@@ -93,7 +93,7 @@ export default function ContactForm() {
             rows={5}
             placeholder="¿Qué necesitas? ¿Tienes referencias, plazos o un presupuesto en mente?"
             required
-            className={`${fieldClasses} resize-y`}
+            className={`${fieldClasses} min-h-[130px] flex-1 resize-none`}
           />
         </div>
 

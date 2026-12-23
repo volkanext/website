@@ -14,10 +14,7 @@ export default function Contacto() {
   return (
     <article className="flex flex-1 flex-col">
       <ContactHeader />
-      <section
-        className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start"
-        aria-label="Formas de contacto"
-      >
+      <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]" aria-label="Formas de contacto">
         <ContactInfo />
         <ContactForm />
       </section>
