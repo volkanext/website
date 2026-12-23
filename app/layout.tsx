@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full overflow-x-clip antialiased`}
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} h-full overflow-x-clip bg-[#08080a] antialiased`}
     >
-      <body className="site-grid flex min-h-svh flex-col bg-white">
+      <body className="site-grid flex min-h-svh flex-col bg-[#08080a] text-zinc-100">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 max-[640px]:px-5">
           {children}

@@ -13,14 +13,14 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="border-white/10 shadow backdrop-blur-2xl backdrop-saturate-150">
+      <div className="border-b border-white/10 bg-[#0a0a0c]/80 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.9)] backdrop-blur-2xl backdrop-saturate-150">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center px-8 py-3 max-[640px]:px-5 lg:grid-cols-[auto_1fr_auto]">
           <div className="justify-self-start">
             <Logo />
           </div>
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-6 justify-self-center rounded-full border border-white/8 p-1 lg:flex"
+            className="hidden items-center gap-1 justify-self-center rounded-full border border-white/10 bg-white/[0.03] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] lg:flex"
           >
             {mainNavigation.map((item) => {
               const isActive = pathname === item.href
@@ -30,17 +30,17 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative inline-flex items-center rounded-xl px-4 py-3 text-base transition-colors ${
+                  className={`relative inline-flex items-center rounded-full px-5 py-2.5 text-[0.95rem] transition-colors ${
                     isActive
-                      ? 'bg-zinc-100 font-semibold text-zinc-900'
-                      : 'font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
+                      ? 'bg-orange-500/10 font-semibold text-orange-300'
+                      : 'font-medium text-zinc-400 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-4 bottom-1.5 h-0.5 rounded-full bg-orange-600"
+                      className="absolute inset-x-5 bottom-1.5 h-0.5 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.8)]"
                     />
                   )}
                 </Link>
@@ -58,7 +58,7 @@ export default function Navbar() {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-100 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 lg:hidden"
             >
               <svg
                 aria-hidden="true"
@@ -84,7 +84,7 @@ export default function Navbar() {
 
           <div
             id="mobile-navigation"
-            className={`${isMenuOpen ? 'grid' : 'hidden'} col-span-full gap-3 border-t border-zinc-200/80 py-4 lg:hidden`}
+            className={`${isMenuOpen ? 'grid' : 'hidden'} col-span-full gap-3 border-t border-white/10 py-4 lg:hidden`}
           >
             <nav aria-label="Navegación móvil" className="grid gap-1">
               {mainNavigation.map((item) => {
@@ -98,8 +98,8 @@ export default function Navbar() {
                     onClick={() => setIsMenuOpen(false)}
                     className={`rounded-xl px-4 py-3 text-base transition-colors ${
                       isActive
-                        ? 'bg-zinc-100 font-semibold text-zinc-900'
-                        : 'font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
+                        ? 'bg-orange-500/10 font-semibold text-orange-300'
+                        : 'font-medium text-zinc-400 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     {item.label}

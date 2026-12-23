@@ -20,7 +20,7 @@ const CARD_MOTION = [
 ] as const
 
 const floatClass =
-  'pointer-events-none absolute z-20 flex w-max max-w-[calc(100%-4px)] items-center gap-2.5 rounded-[13px] border border-zinc-200 bg-white px-[15px] py-[11px] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05),0_1px_2px_rgba(24,24,27,0.03)] animate-float motion-reduce:animate-none max-[640px]:gap-2 max-[640px]:rounded-xl max-[640px]:px-[11px] max-[640px]:py-2'
+  'pointer-events-none absolute z-20 flex w-max max-w-[calc(100%-4px)] items-center gap-2.5 rounded-[13px] border border-white/10 bg-[#141416]/95 px-[15px] py-[11px] text-zinc-100 shadow-[0_16px_34px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md animate-float motion-reduce:animate-none max-[640px]:gap-2 max-[640px]:rounded-xl max-[640px]:px-[11px] max-[640px]:py-2'
 
 function getPosition(index: number, activeIndex: number, total: number) {
   return (index - activeIndex + total) % total
@@ -124,7 +124,7 @@ export default function InventoryPreview() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[4%_2%_12%_6%] rounded-full bg-[radial-gradient(closest-side,rgba(234,88,12,0.08)_0%,rgba(234,88,12,0.05)_42%,rgba(234,88,12,0)_74%)] blur-[46px]"
+          className="pointer-events-none absolute inset-[4%_2%_12%_6%] rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.22)_0%,rgba(249,115,22,0.1)_45%,rgba(249,115,22,0)_78%)] blur-[56px]"
         />
 
         <div className="relative z-10">
@@ -144,7 +144,9 @@ export default function InventoryPreview() {
                   role="tabpanel"
                   aria-hidden={position === 0 ? undefined : true}
                   aria-labelledby={`hero-tab-${index}`}
-                  className="absolute inset-x-0 top-8 bottom-5.5 flex overflow-hidden rounded-[18px] border border-zinc-200 bg-white text-zinc-900 shadow-[0_14px_34px_-10px_rgba(24,24,27,0.12),0_4px_20px_-2px_rgba(0,0,0,0.05)] transition-[transform,opacity,border-color] duration-[550ms] ease-[cubic-bezier(.22,.8,.3,1)] will-change-[transform,opacity] max-[640px]:top-6.5 max-[640px]:bottom-5"
+                  className={`absolute inset-x-0 top-8 bottom-5.5 flex overflow-hidden rounded-[18px] border bg-[#101012] text-zinc-100 shadow-[0_28px_60px_-22px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.03)] transition-[transform,opacity,border-color] duration-[550ms] ease-[cubic-bezier(.22,.8,.3,1)] will-change-[transform,opacity] max-[640px]:top-6.5 max-[640px]:bottom-5 ${
+                    position === 0 ? 'border-orange-500/25' : 'border-white/10'
+                  }`}
                   style={cardStyle(position, CARDS.length)}
                 >
                   <div
@@ -177,12 +179,12 @@ export default function InventoryPreview() {
                   aria-label={label}
                   onClick={() => goTo(index)}
                   className={`relative h-1.5 overflow-hidden rounded-full border-0 p-0 transition-[width,background-color] duration-300 ${
-                    isActive ? 'w-11 bg-zinc-200' : 'w-6.5 bg-orange-100 hover:bg-zinc-300'
+                    isActive ? 'w-11 bg-orange-500/25' : 'w-6.5 bg-white/10 hover:bg-white/20'
                   }`}
                 >
                   <span
                     key={`${isActive ? 'active' : 'inactive'}-${activeIndex}`}
-                    className={`absolute inset-0 rounded-full bg-linear-to-r from-orange-500 to-red-600 ${
+                    className={`absolute inset-0 rounded-full bg-linear-to-r from-orange-400 to-orange-600 ${
                       isActive
                         ? 'origin-left animate-dot-fill motion-reduce:scale-x-100 motion-reduce:animate-none'
                         : 'scale-x-0'
@@ -198,14 +200,14 @@ export default function InventoryPreview() {
             className={`${floatClass} -top-5 -right-3.5 max-[640px]:-top-4 max-[640px]:-right-1.5`}
             style={{ animationDelay: '-2.2s', animationDuration: '4.8s' }}
           >
-            <span className="grid size-8.5 shrink-0 place-items-center rounded-[9px] bg-linear-to-br from-orange-500 to-red-600 text-white max-[640px]:size-6.5">
+            <span className="grid size-8.5 shrink-0 place-items-center rounded-[9px] border border-orange-400/40 bg-linear-to-br from-orange-500 to-orange-600 text-white shadow-[0_0_18px_rgba(249,115,22,0.45)] max-[640px]:size-6.5">
               <RocketIcon />
             </span>
             <span className="min-w-0">
-              <b className="block text-[0.82rem] leading-tight max-[640px]:text-[0.72rem]">
+              <span className="block text-[0.82rem] leading-tight font-semibold max-[640px]:text-[0.72rem]">
                 Deploy listo
-              </b>
-              <span className="text-[0.72rem] text-zinc-500 max-[640px]:text-[0.62rem]">
+              </span>
+              <span className="text-[0.72rem] text-zinc-400 max-[640px]:text-[0.62rem]">
                 producción en 1 clic
               </span>
             </span>
@@ -215,14 +217,14 @@ export default function InventoryPreview() {
             className={`${floatClass} -bottom-4 -left-3.5 max-[640px]:right-0 max-[640px]:bottom-0 max-[640px]:left-auto`}
             style={{ animationDelay: '-0.8s', animationDuration: '5.6s' }}
           >
-            <span className="grid size-8.5 shrink-0 place-items-center rounded-[9px] bg-linear-to-br from-orange-500 to-red-600 text-white max-[640px]:size-6.5">
+            <span className="grid size-8.5 shrink-0 place-items-center rounded-[9px] border border-orange-400/40 bg-linear-to-br from-orange-500 to-orange-600 text-white shadow-[0_0_18px_rgba(249,115,22,0.45)] max-[640px]:size-6.5">
               <GaugeIcon />
             </span>
             <span className="min-w-0">
-              <b className="block text-[0.82rem] leading-tight max-[640px]:text-[0.72rem]">
+              <span className="block text-[0.82rem] leading-tight font-semibold max-[640px]:text-[0.72rem]">
                 Rendimiento 98
-              </b>
-              <span className="text-[0.72rem] text-zinc-500 max-[640px]:text-[0.62rem]">
+              </span>
+              <span className="text-[0.72rem] text-zinc-400 max-[640px]:text-[0.62rem]">
                 Core Web Vitals
               </span>
             </span>

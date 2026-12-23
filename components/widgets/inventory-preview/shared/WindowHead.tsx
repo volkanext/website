@@ -1,4 +1,4 @@
-const headClass = 'flex items-center gap-2.5 border-b border-zinc-200 bg-zinc-50 px-[15px] py-3'
+const headClass = 'flex items-center gap-2.5 border-b border-white/8 bg-white/[0.02] px-[15px] py-3'
 
 function LockIcon() {
   return (

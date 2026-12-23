@@ -2,7 +2,7 @@ import { memo } from 'react'
 import Ping from '../shared/Ping'
 import WindowHead from '../shared/WindowHead'
 
-const panelClass = 'rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5'
+const panelClass = 'rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5'
 const bodyClass = 'flex min-h-0 flex-1 flex-col gap-[11px] p-4'
 
 const EcommerceCard = memo(function EcommerceCard({ isActive }: { isActive: boolean }) {
@@ -11,19 +11,19 @@ const EcommerceCard = memo(function EcommerceCard({ isActive }: { isActive: bool
       <WindowHead title="tienda-online.pe" />
       <div className={bodyClass}>
         <div className={`${panelClass} flex items-center gap-2.75`}>
-          <span className="size-8.5 shrink-0 rounded-[9px] bg-linear-to-br from-orange-300 to-orange-500" />
+          <span className="size-8.5 shrink-0 rounded-[9px] bg-linear-to-br from-orange-300 to-orange-500 shadow-[0_0_16px_rgba(249,115,22,0.25)]" />
           <span className="min-w-0 flex-1">
-            <b className="block truncate text-[0.82rem] leading-tight tracking-[-0.01em]">
+            <span className="block truncate text-[0.82rem] leading-tight font-semibold tracking-[-0.01em] text-zinc-100">
               Casaca Andina
-            </b>
+            </span>
             <em className="text-[0.7rem] text-zinc-500 not-italic">Algodón · Talla M</em>
           </span>
-          <span className="font-mono text-[0.86rem] font-bold whitespace-nowrap text-zinc-900">
+          <span className="font-mono text-[0.86rem] font-bold whitespace-nowrap text-white">
             S/ 240.00
           </span>
         </div>
 
-        <div className="relative flex min-h-16 flex-1 items-center gap-2.5 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2">
+        <div className="relative flex min-h-16 flex-1 items-center gap-2.5 overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2">
           <svg
             viewBox="0 0 220 64"
             preserveAspectRatio="none"
@@ -32,7 +32,7 @@ const EcommerceCard = memo(function EcommerceCard({ isActive }: { isActive: bool
           >
             <defs>
               <linearGradient id="scGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.3" />
+                <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.35" />
                 <stop offset="1" stopColor="#FF7A1A" stopOpacity="0" />
               </linearGradient>
             </defs>
@@ -51,7 +51,7 @@ const EcommerceCard = memo(function EcommerceCard({ isActive }: { isActive: bool
             <circle cx="218" cy="10" r="3.6" fill="#FF7A1A" />
           </svg>
           <span
-            className={`absolute top-2 right-2.5 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.75 font-mono text-[0.72rem] font-bold whitespace-nowrap text-orange-700 transition-transform duration-500 ${
+            className={`absolute top-2 right-2.5 rounded-full border border-orange-500/30 bg-orange-500/15 px-2 py-0.75 font-mono text-[0.72rem] font-bold whitespace-nowrap text-orange-300 transition-transform duration-500 ${
               isActive ? 'scale-100' : 'scale-95'
             }`}
           >
@@ -62,7 +62,9 @@ const EcommerceCard = memo(function EcommerceCard({ isActive }: { isActive: bool
         <div className={`${panelClass} flex items-center gap-2.5`}>
           <Ping delay="0s" />
           <span>
-            <b className="block text-[0.78rem] leading-tight">Nueva venta confirmada</b>
+            <span className="block text-[0.78rem] leading-tight font-semibold text-zinc-100">
+              Nueva venta confirmada
+            </span>
             <em className="text-[0.68rem] text-zinc-500 not-italic">Hace 2s</em>
           </span>
         </div>

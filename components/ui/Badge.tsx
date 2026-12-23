@@ -9,14 +9,14 @@ export default function Badge({ children, className, showDot = true, ...props }:
   return (
     <span
       {...props}
-      className={`text-md inline-flex items-center gap-2.5 rounded-full border border-orange-100 bg-orange-50/80 px-4 py-1.5 font-bold tracking-wider text-orange-700 uppercase ${className ?? ''}`}
+      className={`inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-semibold tracking-[0.12em] text-orange-300 uppercase sm:text-sm ${className ?? ''}`}
     >
       {showDot && (
         <span
           aria-hidden="true"
-          className="relative flex h-2.5 w-2.5 items-center justify-center rounded-full bg-orange-500/20"
+          className="relative flex size-2.5 items-center justify-center rounded-full bg-orange-500/25"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-orange-600" />
+          <span className="size-1.5 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.9)]" />
         </span>
       )}
       {children}

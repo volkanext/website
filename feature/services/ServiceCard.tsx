@@ -12,23 +12,23 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
   return (
     <Card className="relative flex h-full min-h-[375px] flex-col">
-      <span className="absolute top-6 right-6 font-mono text-xl font-semibold text-zinc-400">
+      <span className="absolute top-6 right-6 font-mono text-xl font-semibold text-zinc-600">
         {service.number}
       </span>
 
-      <span className="mb-4 grid size-12 place-items-center rounded-[12px] border border-zinc-200 bg-white text-orange-600 shadow-[0_2px_5px_rgba(24,24,27,0.05)]">
+      <span className="mb-4 grid size-12 place-items-center rounded-[12px] border border-orange-500/25 bg-orange-500/10 text-orange-400">
         <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
       </span>
 
-      <h2 className="text-lg leading-tight font-semibold text-zinc-900">{service.title}</h2>
-      <p className="mt-2 text-base leading-6 text-zinc-600">{service.description}</p>
+      <h2 className="text-lg leading-tight font-semibold text-white">{service.title}</h2>
+      <p className="mt-2 text-base leading-6 text-zinc-400">{service.description}</p>
 
       <ul className="mt-5 space-y-2.5">
         {service.features.slice(0, 3).map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-sm leading-5 text-zinc-700">
+          <li key={feature} className="flex items-start gap-2 text-sm leading-5 text-zinc-300">
             <Check
               aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-orange-600"
+              className="mt-0.5 size-4 shrink-0 text-orange-400"
               strokeWidth={2}
             />
             <span>{feature}</span>
@@ -38,7 +38,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
       <Link
         href={service.ctaHref}
-        className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-orange-700 transition-colors hover:text-orange-800"
+        className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
       >
         {service.ctaText}
         <ArrowRight aria-hidden="true" className="size-4" />
