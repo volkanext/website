@@ -19,6 +19,14 @@ export interface Service {
   ctaHref: string
 }
 
+export const servicesIntro = {
+  eyebrow: 'Servicios',
+  titleLead: 'Soluciones digitales',
+  titleAccent: 'hechas a tu medida',
+  description:
+    'Todo lo que ofrecemos, en un solo lugar. Si tu idea no encaja en ninguna categoría, escríbenos igual: nos gustan los retos'
+} as const
+
 export const services: Service[] = [
   {
     id: 'web-apps-a-medida',
