@@ -17,7 +17,7 @@ export default function ProjectsGallery() {
       <div
         role="group"
         aria-label="Filtrar proyectos"
-        className="flex flex-wrap justify-center gap-2 rounded-2xl border border-zinc-200 bg-white/70 p-2"
+        className="flex flex-wrap justify-center gap-2 rounded-2xl border border-white/10 bg-[#111113]/80 p-2"
       >
         {projectFilters.map((filter) => {
           const isActive = filter.id === activeFilter
@@ -30,8 +30,8 @@ export default function ProjectsGallery() {
               onClick={() => setActiveFilter(filter.id)}
               className={`rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 isActive
-                  ? 'bg-linear-to-r from-orange-500 to-red-600 text-white shadow-sm'
-                  : 'text-zinc-600 hover:bg-orange-50 hover:text-orange-700'
+                  ? 'bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-[0_6px_18px_rgba(249,115,22,0.3)]'
+                  : 'text-zinc-400 hover:bg-white/5 hover:text-orange-300'
               }`}
             >
               {filter.label}

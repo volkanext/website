@@ -8,19 +8,19 @@ const contactMail = 'hola@volkanext.com'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-200/80 bg-zinc-50/70">
+    <footer className="border-t border-white/10 bg-[#0a0a0c]/70">
       <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-6 lg:gap-8">
           <div>
             <Logo />
-            <p className="mt-5 max-w-sm text-sm leading-6 text-zinc-600">
+            <p className="mt-5 max-w-sm text-sm leading-6 text-zinc-400">
               Desarrollo web y de software de alto impacto visual y técnico. Construimos productos
               digitales que impulsan negocios.
             </p>
 
             <Link
               href="/contacto"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-linear-to-r from-orange-500 to-red-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(249,115,22,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(249,115,22,0.34)]"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-linear-to-r from-orange-500 to-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(249,115,22,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(249,115,22,0.42)]"
             >
               Cotizar un proyecto
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-900 uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
               Navegación
             </h2>
             <ul className="mt-5 space-y-3">
@@ -36,7 +36,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-zinc-600 transition-colors hover:text-orange-600"
+                    className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
                   >
                     {item.label}
                   </Link>
@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-900 uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
               Servicios
             </h2>
             <ul className="mt-5 space-y-3">
@@ -54,7 +54,7 @@ export default function Footer() {
                 <li key={service.id}>
                   <Link
                     href="/servicios"
-                    className="text-sm text-zinc-600 transition-colors hover:text-orange-600"
+                    className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
                   >
                     {service.title}
                   </Link>
@@ -64,14 +64,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-900 uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
               Contacto
             </h2>
             <ul className="mt-5 space-y-3">
               <li>
                 <a
                   href={`mailto:${contactMail}`}
-                  className="text-sm text-zinc-600 transition-colors hover:text-orange-600"
+                  className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
                 >
                   {contactMail}
                 </a>
@@ -79,7 +79,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contacto"
-                  className="inline-flex items-center gap-1.5 text-sm text-zinc-600 transition-colors hover:text-orange-600"
+                  className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-orange-400"
                 >
                   Agendar una conversación
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -93,10 +93,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-zinc-500">Volkanext. Todos los derechos reservados.</p>
           <p className="text-sm text-zinc-500">
-            Hecho con enfoque en calidad, desde <span className="text-zinc-700">Arequipa</span>.
+            Hecho con enfoque en calidad, desde <span className="text-zinc-300">Arequipa</span>.
           </p>
         </div>
       </div>

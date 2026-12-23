@@ -10,8 +10,9 @@ type LinkButtonProps = Omit<ComponentProps<typeof Link>, 'className'> & {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'border border-white/10 bg-linear-to-r from-orange-500 to-red-600 text-white shadow-[0_8px_20px_rgba(249,115,22,0.28)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(249,115,22,0.38)] active:translate-y-0',
-  secondary: 'border border-zinc-200 bg-zinc-100 text-zinc-900 hover:bg-zinc-200 active:bg-zinc-300'
+    'border border-orange-400/30 bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-[0_8px_24px_rgba(249,115,22,0.32)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(249,115,22,0.45)] active:translate-y-0',
+  secondary:
+    'border border-white/10 bg-white/[0.04] text-zinc-100 hover:border-white/20 hover:bg-white/[0.08] active:bg-white/10'
 }
 
 export default function Button({
@@ -25,7 +26,7 @@ export default function Button({
   return (
     <Link
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xl font-semibold whitespace-nowrap transition-all duration-200 ${variantClasses[variant]}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold whitespace-nowrap transition-all duration-200 ${variantClasses[variant]}`}
     >
       {children}
       {shouldShowArrow && (

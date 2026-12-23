@@ -5,11 +5,11 @@ import logoSmall from '@/public/logos/logoSmall.svg'
 export default function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label="Volkanext, ir al inicio">
-      <span className="flex size-12 items-center justify-center rounded-xl bg-zinc-950 shadow-[0_6px_12px_rgba(0,0,0,0.18)]">
-        <Image src={logoSmall} alt="" width={325} height={188} className="h-auto w-8" />
+      <span className="flex size-11 items-center justify-center rounded-xl border border-white/10 bg-[#141416] shadow-[0_0_22px_rgba(249,115,22,0.16)]">
+        <Image src={logoSmall} alt="" width={325} height={188} className="h-auto w-7" />
       </span>
-      <span className="text-xl font-bold tracking-tight text-zinc-900">
-        VOLKA<span className="text-orange-600">NEXT</span>
+      <span className="text-xl font-bold tracking-tight text-white">
+        VOLKANE<span className="text-orange-400">XT</span>
       </span>
     </Link>
   )

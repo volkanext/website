@@ -15,14 +15,16 @@ function MetricBar({
   delay: string
 }) {
   return (
-    <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-3.25 py-3">
+    <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3.25 py-3">
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-[0.76rem] text-zinc-500">{label}</span>
-        <b className="font-mono text-[1.02rem] font-bold tracking-[-0.01em]">{value}</b>
+        <span className="text-[0.76rem] text-zinc-400">{label}</span>
+        <b className="font-mono text-[1.02rem] font-bold tracking-[-0.01em] text-zinc-100">
+          {value}
+        </b>
       </div>
-      <div className="h-1.75 overflow-hidden rounded-full bg-orange-100">
+      <div className="h-1.75 overflow-hidden rounded-full bg-white/8">
         <span
-          className="relative block h-full overflow-hidden rounded-full bg-linear-to-r from-orange-500 to-red-600 after:absolute after:inset-0 after:animate-shine after:bg-linear-to-r after:from-transparent after:via-white/45 after:to-transparent after:content-[''] motion-reduce:after:animate-none"
+          className="relative block h-full overflow-hidden rounded-full bg-linear-to-r from-orange-400 to-orange-600 after:absolute after:inset-0 after:animate-shine after:bg-linear-to-r after:from-transparent after:via-white/45 after:to-transparent after:content-[''] motion-reduce:after:animate-none"
           style={{ width, animationDelay: delay }}
         />
       </div>
@@ -42,7 +44,7 @@ const MetricsCard = memo(function MetricsCard(_props: { isActive: boolean }) {
           {metrics.map((metric) => (
             <span
               key={metric.label}
-              className="flex flex-col gap-px rounded-[9px] border border-zinc-200 bg-zinc-50 px-1 py-1.75 text-center text-[0.72rem] leading-tight font-semibold text-zinc-800"
+              className="flex flex-col gap-px rounded-[9px] border border-white/8 bg-white/[0.03] px-1 py-1.75 text-center text-[0.72rem] leading-tight font-semibold text-zinc-200"
             >
               <b className="text-[0.56rem] font-bold tracking-[0.08em] text-zinc-500 uppercase">
                 {metric.label}
@@ -52,11 +54,11 @@ const MetricsCard = memo(function MetricsCard(_props: { isActive: boolean }) {
           ))}
         </div>
 
-        <div className="mt-auto flex items-center gap-2 pt-3.5 text-[0.74rem] text-zinc-500">
+        <div className="mt-auto flex items-center gap-2 pt-3.5 text-[0.74rem] text-zinc-400">
           <Ping delay="-1.6s" />
           <span>
             Core Web Vitals en verde{' '}
-            <em className="font-semibold text-orange-700 not-italic">· 100/100</em>
+            <em className="font-semibold text-orange-400 not-italic">· 100/100</em>
           </span>
         </div>
       </div>

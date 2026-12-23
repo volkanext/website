@@ -74,9 +74,25 @@
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(24 24 27 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(24 24 27 / 0.055) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 28%, transparent 78%);
-  mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 28%, transparent 78%);
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 32%, transparent 82%);
+  mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 32%, transparent 82%);
+}
+
+.site-grid::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(680px circle at 82% 22%, rgb(249 115 22 / 0.16), transparent 65%),
+    radial-gradient(560px circle at 12% 88%, rgb(249 115 22 / 0.07), transparent 70%);
+}
+
+::selection {
+  background-color: rgb(249 115 22 / 0.35);
+  color: #fff;
 }
