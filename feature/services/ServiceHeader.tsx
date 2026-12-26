@@ -1,23 +1,14 @@
 import Badge from '@/components/ui/Badge'
 import { servicesIntro } from '@/data/services'
 
-const SERVICES_TITLE_ID = 'services-title'
-
 export default function ServiceHeader() {
   return (
-    <section className="max-w-3xl py-16 sm:py-20" aria-labelledby={SERVICES_TITLE_ID}>
-      <Badge>{servicesIntro.eyebrow}</Badge>
-      <h1
-        id={SERVICES_TITLE_ID}
-        className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl"
-      >
-        {servicesIntro.titleLead}
-        <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-          {' '}
-          {servicesIntro.titleAccent}
-        </span>
+    <header className="page-head">
+      <Badge staticStyle>{servicesIntro.eyebrow}</Badge>
+      <h1 className="page-title" tabIndex={-1}>
+        {servicesIntro.titleLead} <span>{servicesIntro.titleAccent}</span>
       </h1>
-      <p className="mt-5 text-lg leading-relaxed text-zinc-400">{servicesIntro.description}</p>
-    </section>
+      <p className="page-sub">{servicesIntro.description}</p>
+    </header>
   )
 }

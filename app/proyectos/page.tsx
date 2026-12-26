@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import ProjectsCta from '@/feature/proyectos/ProjectsCta'
 import ProjectsGallery from '@/feature/proyectos/ProjectsGallery'
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function Proyectos() {
   return (
-    <article className="flex flex-1 flex-col pb-20">
+    <article>
       <ProjectsHeader />
-      <ProjectsGallery />
-      <div className="pt-20">
-        <ProjectsCta />
-      </div>
+      <Suspense fallback={null}>
+        <ProjectsGallery />
+      </Suspense>
+      <ProjectsCta />
     </article>
   )
 }

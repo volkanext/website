@@ -1,104 +1,147 @@
+'use client'
+
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import Logo from '../ui/Logo'
 import { mainNavigation } from '@/data/navigation'
 import { services } from '@/data/services'
+import { contactInfo } from '@/data/contact'
 
-const contactMail = 'hola@volkanext.com'
+function Chevron({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg className="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path
+        d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function PagePager() {
+  const pathname = usePathname()
+  const index = mainNavigation.findIndex((item) => item.href === pathname)
+  const currentIndex = index >= 0 ? index : 0
+  const prev = mainNavigation[currentIndex - 1]
+  const next = mainNavigation[currentIndex + 1]
+
+  return (
+    <nav className="pager" aria-label="Página anterior y siguiente">
+      {prev ? (
+        <Link className="pager-link prev" href={prev.href}>
+          <span className="circle">
+            <Chevron direction="left" />
+          </span>
+          <span>
+            <small>Anterior</small>
+            <b>{prev.label}</b>
+          </span>
+        </Link>
+      ) : (
+        <span />
+      )}
+      <div className="pager-mid">
+        <span className="count">
+          {currentIndex + 1} / {mainNavigation.length}
+        </span>
+        <span className="dots">
+          {mainNavigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              data-route={item.href}
+              aria-label={item.label}
+              aria-current={item.href === pathname ? 'page' : undefined}
+            />
+          ))}
+        </span>
+      </div>
+      {next ? (
+        <Link className="pager-link next" href={next.href}>
+          <span>
+            <small>Siguiente</small>
+            <b>{next.label}</b>
+          </span>
+          <span className="circle">
+            <Chevron direction="right" />
+          </span>
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}
+
+const contactDetails = contactInfo.filter((item) => item.id !== 'primera-consulta')
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0a0a0c]/70">
-      <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-6 lg:gap-8">
-          <div>
-            <Logo />
-            <p className="mt-5 max-w-sm text-sm leading-6 text-zinc-400">
-              Desarrollo web y de software de alto impacto visual y técnico. Construimos productos
-              digitales que impulsan negocios.
-            </p>
-
-            <Link
-              href="/contacto"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-linear-to-r from-orange-500 to-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(249,115,22,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(249,115,22,0.42)]"
-            >
-              Cotizar un proyecto
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
-              Navegación
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {mainNavigation.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
-              Servicios
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href="/servicios"
-                    className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
-                  >
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] text-zinc-200 uppercase">
-              Contacto
-            </h2>
-            <ul className="mt-5 space-y-3">
-              <li>
-                <a
-                  href={`mailto:${contactMail}`}
-                  className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
-                >
-                  {contactMail}
-                </a>
-              </li>
-              <li>
-                <Link
-                  href="/contacto"
-                  className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-orange-400"
-                >
-                  Agendar una conversación
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-            </ul>
-
-            <p className="mt-8 text-sm leading-6 text-zinc-500">
-              ¿Tienes una idea en mente? Cuéntanos tu proyecto y te proponemos la mejor solución.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-zinc-500">Volkanext. Todos los derechos reservados.</p>
-          <p className="text-sm text-zinc-500">
-            Hecho con enfoque en calidad, desde <span className="text-zinc-300">Arequipa</span>.
+    <footer className="foot">
+      <div className="foot-in">
+        <div>
+          <Logo />
+          <p className="foot-about">
+            Estudio de desarrollo de software en Arequipa, Perú. Productos digitales rápidos, a
+            medida y hechos para crecer.
           </p>
         </div>
+
+        <div>
+          <h2>Navegación</h2>
+          <ul>
+            {mainNavigation.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>Servicios</h2>
+          <ul>
+            {services.map((service) => (
+              <li key={service.id}>
+                <Link href={`/servicios#serv-${service.id}`}>{service.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            {contactDetails.map((item) => {
+              const Icon = item.icon
+              return (
+                <li key={item.id}>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.id === 'whatsapp' ? '_blank' : undefined}
+                      rel="noreferrer"
+                    >
+                      <Icon aria-hidden="true" className="ic" />
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span>
+                      <Icon aria-hidden="true" className="ic" />
+                      {item.value}
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+      <div className="foot-bot">
+        <span>© 2026 Volkanext. Todos los derechos reservados.</span>
+        <span>Hecho con código propio en Arequipa</span>
       </div>
     </footer>
   )

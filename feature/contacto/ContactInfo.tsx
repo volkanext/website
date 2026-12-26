@@ -1,33 +1,30 @@
-import Card from '@/components/ui/Card'
-import { contactInfo } from '@/data/contact'
+import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { contactFree, contactInfo } from '@/data/contact'
+
+const ICON_NAMES: Record<string, string> = {
+  correo: 'mail',
+  whatsapp: 'whatsapp',
+  ubicacion: 'pin',
+  horario: 'clock'
+}
 
 export default function ContactInfo() {
   return (
-    <div className="flex h-full flex-col justify-between gap-4" aria-label="Datos de contacto">
-      {contactInfo.map((item) => {
-        const Icon = item.icon
-
-        return (
-          <Card key={item.id} className="flex items-start gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
-              <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-            </span>
+    <div className="reveal">
+      <ul className="contact-list">
+        {contactInfo.map((item) => (
+          <li key={item.id}>
+            <SiteIcon name={ICON_NAMES[item.id] ?? 'mail'} />
             <div>
-              <h2 className="text-sm font-semibold text-white">{item.label}</h2>
-              {item.href ? (
-                <a
-                  href={item.href}
-                  className="mt-1 block text-sm leading-6 text-zinc-400 underline-offset-4 hover:text-orange-300 hover:underline"
-                >
-                  {item.value}
-                </a>
-              ) : (
-                <p className="mt-1 text-sm leading-6 text-zinc-400">{item.value}</p>
-              )}
+              <b>{item.label}</b>
+              <span>{item.value}</span>
             </div>
-          </Card>
-        )
-      })}
+          </li>
+        ))}
+      </ul>
+      <p className="contact-free">
+        <b>{contactFree.title}</b> {contactFree.description}
+      </p>
     </div>
   )
 }

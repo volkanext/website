@@ -1,27 +1,30 @@
-import {
-  Atom,
-  Braces,
-  Cloud,
-  Container,
-  Database,
-  Globe,
-  Server,
-  Wind,
-  type LucideIcon
-} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+
+export type TechBrand =
+  | 'nextjs'
+  | 'react'
+  | 'node'
+  | 'express'
+  | 'postgres'
+  | 'mongodb'
+  | 'tailwind'
+  | 'typescript'
+  | 'docker'
+  | 'vercel'
+  | 'aws'
 
 export type TechItem = {
   id: string
-  layer: string
   name: string
   description: string
-  icon: LucideIcon
+  brands: TechBrand[]
+  icon?: LucideIcon
 }
 
 export const techStackIntro = {
   eyebrow: 'Tecnologías',
   titleLead: 'Stack moderno, ',
-  titleAccent: 'sin dolores de cabeza',
+  titleAccent: 'sin dolores de cabeza.',
   description:
     'Elegimos herramientas probadas y con futuro para que tu producto no quede obsoleto mañana.'
 } as const
@@ -29,58 +32,50 @@ export const techStackIntro = {
 export const techStack: TechItem[] = [
   {
     id: 'nextjs',
-    layer: 'Frontend',
     name: 'Next.js',
-    description: 'Framework de React para apps rápidas y SEO-friendly',
-    icon: Globe
+    description: 'Apps rápidas y amigables con SEO.',
+    brands: ['nextjs']
   },
   {
     id: 'react',
-    layer: 'Frontend',
     name: 'React',
-    description: 'Interfaces modernas, dinámicas y componentizadas',
-    icon: Atom
+    description: 'Interfaces dinámicas por componentes.',
+    brands: ['react']
   },
   {
-    id: 'express-node',
-    layer: 'Backend',
-    name: 'Express / Node.js',
-    description: 'APIs robustas y ligeras para tu backend',
-    icon: Server
+    id: 'node-express',
+    name: 'Node.js y Express',
+    description: 'APIs robustas y ligeras.',
+    brands: ['node', 'express']
   },
   {
     id: 'databases',
-    layer: 'Database',
-    name: 'PostgreSQL / MongoDB',
-    description: 'Datos seguros y bien estructurados',
-    icon: Database
+    name: 'PostgreSQL y MongoDB',
+    description: 'Información segura y bien estructurada.',
+    brands: ['postgres', 'mongodb']
   },
   {
     id: 'tailwind',
-    layer: 'Frontend',
     name: 'Tailwind CSS',
-    description: 'Diseños consistentes y responsivos',
-    icon: Wind
+    description: 'Diseños consistentes y responsivos.',
+    brands: ['tailwind']
   },
   {
     id: 'typescript',
-    layer: 'Frontend',
     name: 'TypeScript',
-    description: 'Menos errores, código más confiable',
-    icon: Braces
+    description: 'Menos errores, código más confiable.',
+    brands: ['typescript']
   },
   {
     id: 'docker',
-    layer: 'DevOps / Cloud',
     name: 'Docker',
-    description: 'Despliegues reproducibles y portables',
-    icon: Container
+    description: 'Despliegues reproducibles y portables.',
+    brands: ['docker']
   },
   {
     id: 'vercel-aws',
-    layer: 'DevOps / Cloud',
-    name: 'Vercel / AWS',
-    description: 'Hosting escalable y de clase mundial',
-    icon: Cloud
+    name: 'Vercel y AWS',
+    description: 'Hosting escalable y confiable.',
+    brands: ['vercel', 'aws']
   }
 ]

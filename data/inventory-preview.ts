@@ -2,7 +2,7 @@ export type InventoryItem = {
   name: string
   stock: string
   status: string
-  tone: 'ok' | 'warn'
+  tone: 'ok' | 'warn' | 'bad'
   thumbnailTone: 'zinc' | 'orange' | 'red'
 }
 
@@ -13,31 +13,31 @@ export type InventoryMetric = {
 
 export const inventoryItems = [
   {
-    name: 'Polo básico',
-    stock: '84 unidades',
-    status: 'En stock',
+    name: 'Taladro percutor 850W',
+    stock: '24 u. · Ferretería',
+    status: 'Disponible',
     tone: 'ok',
-    thumbnailTone: 'zinc'
-  },
-  {
-    name: 'Casaca Andina',
-    stock: '6 unidades',
-    status: 'Stock bajo',
-    tone: 'warn',
     thumbnailTone: 'orange'
   },
   {
-    name: 'Zapatilla urbana',
-    stock: '52 unidades',
-    status: 'En stock',
-    tone: 'ok',
+    name: 'Set de llaves 24 pzs',
+    stock: '8 u. · Ferretería',
+    status: 'Bajo mínimo',
+    tone: 'warn',
+    thumbnailTone: 'zinc'
+  },
+  {
+    name: 'Pintura látex 1 gal',
+    stock: '0 u. · Pinturas',
+    status: 'Agotado',
+    tone: 'bad',
     thumbnailTone: 'red'
   }
 ] as const satisfies readonly InventoryItem[]
 
 export const metrics = [
-  { label: 'LCP', value: '1.1s' },
-  { label: 'CLS', value: '0.01' },
-  { label: 'SEO', value: '100' },
-  { label: 'Lighthouse', value: '98' }
+  { label: 'Conversión', value: '4.8%' },
+  { label: 'Carga móvil', value: '1.9s' },
+  { label: 'Puntaje móvil', value: '98/100' },
+  { label: 'Reservas / mes', value: '+128' }
 ] as const satisfies readonly InventoryMetric[]

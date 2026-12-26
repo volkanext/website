@@ -1,48 +1,117 @@
-import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
-import Card from '@/components/ui/Card'
-import type { Service } from '@/data/services'
+'use client'
 
-type ServiceCardProps = {
-  service: Service
+import Link from 'next/link'
+import { type KeyboardEvent, useEffect, useState } from 'react'
+import { Shot, SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { services } from '@/data/services'
+
+const TAB_ICONS = ['window', 'cart', 'boxes', 'rocket', 'plug', 'wrench'] as const
+
+function slugFromHash() {
+  return window.location.hash.replace(/^#serv-/, '')
 }
 
-export default function ServiceCard({ service }: ServiceCardProps) {
-  const Icon = service.icon
+export default function ServiceCard() {
+  const [active, setActive] = useState(services[0].id)
+
+  useEffect(() => {
+    function sync() {
+      const slug = slugFromHash()
+      if (services.some((service) => service.id === slug)) setActive(slug)
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  function select(index: number) {
+    setActive(services[index].id)
+    window.history.replaceState(null, '', `#serv-${services[index].id}`)
+  }
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = services.length - 1
+    let next: number | null = null
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight')
+      next = (index + 1) % services.length
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft')
+      next = (index - 1 + services.length) % services.length
+    if (event.key === 'Home') next = 0
+    if (event.key === 'End') next = last
+    if (next === null) return
+    event.preventDefault()
+    select(next)
+    document.getElementById(`tab-${services[next].id}`)?.focus()
+  }
 
   return (
-    <Card className="relative flex h-full min-h-[375px] flex-col">
-      <span className="absolute top-6 right-6 font-mono text-xl font-semibold text-zinc-600">
-        {service.number}
-      </span>
+    <div className="xp reveal">
+      <div className="xp-side">
+        <div className="xp-tabs" role="tablist" aria-label="Servicios">
+          {services.map((service, index) => (
+            <button
+              key={service.id}
+              id={`tab-${service.id}`}
+              className="xp-tab"
+              type="button"
+              role="tab"
+              aria-controls={`serv-${service.id}`}
+              aria-selected={active === service.id}
+              tabIndex={active === service.id ? 0 : -1}
+              onClick={() => select(index)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
+            >
+              <SiteIcon name={TAB_ICONS[index] ?? 'window'} />
+              {service.title}
+            </button>
+          ))}
+        </div>
+        <p className="xp-foot">
+          ¿Tienes otra idea en mente? <Link href="/contacto?tipo=Otro">Cuéntanosla</Link>
+        </p>
+      </div>
 
-      <span className="mb-4 grid size-12 place-items-center rounded-[12px] border border-orange-500/25 bg-orange-500/10 text-orange-400">
-        <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-      </span>
-
-      <h2 className="text-lg leading-tight font-semibold text-white">{service.title}</h2>
-      <p className="mt-2 text-base leading-6 text-zinc-400">{service.description}</p>
-
-      <ul className="mt-5 space-y-2.5">
-        {service.features.slice(0, 3).map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-sm leading-5 text-zinc-300">
-            <Check
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-orange-400"
-              strokeWidth={2}
-            />
-            <span>{feature}</span>
-          </li>
+      <div className="xp-panels">
+        {services.map((service) => (
+          <article
+            key={service.id}
+            id={`serv-${service.id}`}
+            className={active === service.id ? 'xp-panel on' : 'xp-panel'}
+            role="tabpanel"
+            aria-labelledby={`tab-${service.id}`}
+          >
+            <div>
+              <h3>{service.title}</h3>
+              <p className="lead">{service.lead}</p>
+              <ul className="checks">
+                {service.features.map((feature) => (
+                  <li key={feature}>
+                    <SiteIcon name="check" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="xp-cta">
+                <Link
+                  className="btn btn-primary"
+                  href={`/contacto?tipo=${encodeURIComponent(service.ctaType)}`}
+                >
+                  {service.ctaText} <SiteIcon name="arrow" />
+                </Link>
+                <p>
+                  {service.delivery === 'Mensual'
+                    ? 'Modalidad'
+                    : service.delivery === 'Según alcance'
+                      ? 'Tiempo'
+                      : 'Entrega típica'}{' '}
+                  <b>{service.delivery}</b>
+                </p>
+              </div>
+            </div>
+            <Shot url={service.url} kind={service.preview} />
+          </article>
         ))}
-      </ul>
-
-      <Link
-        href={service.ctaHref}
-        className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
-      >
-        {service.ctaText}
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </Link>
-    </Card>
+      </div>
+    </div>
   )
 }

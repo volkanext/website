@@ -1,34 +1,44 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
+import Navbar, { ThemeScript } from '@/components/layout/Navbar'
+import Footer, { PagePager } from '@/components/layout/Footer'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin']
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-display',
   subsets: ['latin']
 })
 
 export const metadata: Metadata = {
-  title: 'Volkanext',
-  description: ''
+  title: 'Volkanext — Software y diseño web a medida en Arequipa',
+  description:
+    'Estudio de software a medida en Arequipa, Perú: aplicaciones web, tiendas online, gestores de inventario y landing pages con React, Next.js y Node.js.'
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full overflow-x-clip bg-[#08080a] antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="site-grid flex min-h-svh flex-col bg-[#08080a] text-zinc-100">
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Saltar al contenido
+        </a>
         <Navbar />
-        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 max-[640px]:px-5">
+        <main className="frame" id="main" tabIndex={-1}>
           {children}
+          <PagePager />
         </main>
         <Footer />
       </body>

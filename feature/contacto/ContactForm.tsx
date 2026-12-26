@@ -1,25 +1,102 @@
-import { ArrowRight } from 'lucide-react'
+'use client'
+
+import { useSearchParams } from 'next/navigation'
+import { type FormEvent, useRef, useState } from 'react'
 import Card from '@/components/ui/Card'
-import { projectTypes } from '@/data/contact'
+import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { WHATSAPP, projectTypes } from '@/data/contact'
 
-const fieldClasses =
-  'mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-orange-400/60 focus:ring-2 focus:ring-orange-500/20 focus:outline-none'
+type FieldName = 'nombre' | 'email' | 'telefono' | 'tipo' | 'mensaje'
+type FormValues = Record<FieldName, string>
+type FormErrors = Record<FieldName, boolean>
 
-const labelClasses = 'text-sm font-semibold text-zinc-200'
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const TEL_RE = /^[+\d][\d\s().-]{6,}$/
 
-function RequiredMark() {
-  return <span className="text-orange-400">*</span>
+const EMPTY_VALUES: FormValues = {
+  nombre: '',
+  email: '',
+  telefono: '',
+  tipo: '',
+  mensaje: ''
+}
+
+const EMPTY_ERRORS: FormErrors = {
+  nombre: false,
+  email: false,
+  telefono: false,
+  tipo: false,
+  mensaje: false
+}
+
+function validateField(name: FieldName, raw: string): boolean {
+  const value = raw.trim()
+  if (name === 'nombre') return value.length > 0
+  if (name === 'email') return EMAIL_RE.test(value)
+  if (name === 'telefono') return !value || TEL_RE.test(value)
+  if (name === 'tipo') return value.length > 0
+  return value.length >= 10
 }
 
 export default function ContactForm() {
+  const searchParams = useSearchParams()
+  const [values, setValues] = useState<FormValues>(() => {
+    const tipo = searchParams.get('tipo')
+    return tipo && (projectTypes as readonly string[]).includes(tipo)
+      ? { ...EMPTY_VALUES, tipo }
+      : EMPTY_VALUES
+  })
+  const [errors, setErrors] = useState<FormErrors>(EMPTY_ERRORS)
+  const [submitted, setSubmitted] = useState(false)
+  const successRef = useRef<HTMLDivElement>(null)
+
+  function onChange(name: FieldName, value: string) {
+    setValues((current) => ({ ...current, [name]: value }))
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: validateField(name, value) }))
+  }
+
+  function onBlur(name: FieldName) {
+    if (values[name].trim()) {
+      setErrors((current) => ({ ...current, [name]: validateField(name, values[name]) }))
+    }
+  }
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const nextErrors = Object.fromEntries(
+      (Object.keys(values) as FieldName[]).map((name) => [name, !validateField(name, values[name])])
+    ) as FormErrors
+    setErrors(nextErrors)
+
+    const firstError = (Object.keys(nextErrors) as FieldName[]).find((name) => nextErrors[name])
+    if (firstError) {
+      document
+        .getElementById(
+          `f-${firstError === 'mensaje' ? 'msg' : firstError === 'telefono' ? 'tel' : firstError}`
+        )
+        ?.focus()
+      return
+    }
+    setSubmitted(true)
+    successRef.current?.focus()
+  }
+
+  function onReset() {
+    setValues(EMPTY_VALUES)
+    setErrors(EMPTY_ERRORS)
+    setSubmitted(false)
+    document.getElementById('f-nombre')?.focus()
+  }
+
+  const waMessage = `Hola Volkanext, soy ${values.nombre.trim()}. Me interesa: ${values.tipo}. ${values.mensaje.trim()}`
+  const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMessage)}`
+
   return (
-    <Card className="flex h-full flex-col p-6 sm:p-8">
-      <form aria-label="Formulario de contacto" className="flex flex-1 flex-col">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="f-nombre" className={labelClasses}>
-              Nombre <RequiredMark />
-            </label>
+    <Card className="form-card reveal">
+      <form onSubmit={onSubmit} noValidate hidden={submitted}>
+        <div className="form-row">
+          <div className={errors.nombre ? 'field invalid' : 'field'}>
+            <label htmlFor="f-nombre">Nombre *</label>
             <input
               id="f-nombre"
               name="nombre"
@@ -27,14 +104,15 @@ export default function ContactForm() {
               placeholder="Tu nombre"
               autoComplete="name"
               required
-              className={fieldClasses}
+              aria-invalid={errors.nombre}
+              value={values.nombre}
+              onChange={(event) => onChange('nombre', event.target.value)}
+              onBlur={() => onBlur('nombre')}
             />
+            <span className="err">Escribe tu nombre.</span>
           </div>
-
-          <div>
-            <label htmlFor="f-email" className={labelClasses}>
-              Correo <RequiredMark />
-            </label>
+          <div className={errors.email ? 'field invalid' : 'field'}>
+            <label htmlFor="f-email">Correo *</label>
             <input
               id="f-email"
               name="email"
@@ -42,34 +120,41 @@ export default function ContactForm() {
               placeholder="tucorreo@ejemplo.com"
               autoComplete="email"
               required
-              className={fieldClasses}
+              aria-invalid={errors.email}
+              value={values.email}
+              onChange={(event) => onChange('email', event.target.value)}
+              onBlur={() => onBlur('email')}
             />
+            <span className="err">Ingresa un correo válido.</span>
           </div>
+        </div>
 
-          <div>
-            <label htmlFor="f-tel" className={labelClasses}>
-              Teléfono / WhatsApp
-            </label>
+        <div className="form-row">
+          <div className={errors.telefono ? 'field invalid' : 'field'}>
+            <label htmlFor="f-tel">Teléfono o WhatsApp</label>
             <input
               id="f-tel"
               name="telefono"
               type="tel"
               placeholder="+51 999 999 999"
               autoComplete="tel"
-              className={fieldClasses}
+              aria-invalid={errors.telefono}
+              value={values.telefono}
+              onChange={(event) => onChange('telefono', event.target.value)}
+              onBlur={() => onBlur('telefono')}
             />
+            <span className="err">Revisa el número.</span>
           </div>
-
-          <div>
-            <label htmlFor="f-tipo" className={labelClasses}>
-              Tipo de proyecto <RequiredMark />
-            </label>
+          <div className={errors.tipo ? 'field invalid' : 'field'}>
+            <label htmlFor="f-tipo">Tipo de proyecto *</label>
             <select
               id="f-tipo"
               name="tipo"
               required
-              defaultValue=""
-              className={`${fieldClasses} [&>option]:bg-[#141416]`}
+              aria-invalid={errors.tipo}
+              value={values.tipo}
+              onChange={(event) => onChange('tipo', event.target.value)}
+              onBlur={() => onBlur('tipo')}
             >
               <option value="" disabled>
                 Selecciona una opción
@@ -80,35 +165,50 @@ export default function ContactForm() {
                 </option>
               ))}
             </select>
+            <span className="err">Elige el tipo de proyecto.</span>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-1 flex-col">
-          <label htmlFor="f-msg" className={labelClasses}>
-            Cuéntanos sobre tu proyecto <RequiredMark />
-          </label>
+        <div className={errors.mensaje ? 'field invalid' : 'field'}>
+          <label htmlFor="f-msg">Cuéntanos sobre tu proyecto *</label>
           <textarea
             id="f-msg"
             name="mensaje"
             rows={5}
-            placeholder="¿Qué necesitas? ¿Tienes referencias, plazos o un presupuesto en mente?"
+            placeholder="¿Qué necesitas? ¿Tienes referencias, plazos o presupuesto en mente?"
             required
-            className={`${fieldClasses} min-h-[130px] flex-1 resize-none`}
+            aria-invalid={errors.mensaje}
+            value={values.mensaje}
+            onChange={(event) => onChange('mensaje', event.target.value)}
+            onBlur={() => onBlur('mensaje')}
           />
+          <span className="err">Escribe al menos un par de líneas (10 caracteres).</span>
         </div>
 
-        <button
-          type="button"
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-orange-400/30 bg-linear-to-r from-orange-500 to-orange-600 px-4 py-3 text-base font-semibold text-white shadow-[0_8px_24px_rgba(249,115,22,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(249,115,22,0.45)]"
-        >
-          Enviar mensaje
-          <ArrowRight aria-hidden="true" className="size-5" />
+        <button className="btn btn-primary btn-lg btn-block" type="submit">
+          Enviar mensaje <SiteIcon name="arrow" />
         </button>
-
-        <p className="mt-3 text-center text-xs leading-5 text-zinc-500">
+        <p className="fine">
           Al enviar aceptas que te contactemos por correo o WhatsApp sobre tu consulta.
         </p>
       </form>
+
+      <div className="success" role="status" tabIndex={-1} hidden={!submitted} ref={successRef}>
+        <span className="success-ic">
+          <SiteIcon name="check" />
+        </span>
+        <h3>¡Listo!</h3>
+        <p>
+          Gracias, {values.nombre.trim()}. Para terminar, envíanos tu consulta sobre «{values.tipo}»
+          por WhatsApp.
+        </p>
+        <a className="btn btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">
+          <SiteIcon name="whatsapp" /> Continuar en WhatsApp
+        </a>
+        <button className="btn btn-glass" type="button" onClick={onReset}>
+          Enviar otro mensaje
+        </button>
+      </div>
     </Card>
   )
 }

@@ -12,6 +12,6 @@ export const mainNavigation: NavItem[] = [
 ]
 
 export const ctaNavigation: NavItem = {
-  label: 'Cotizar ahora',
+  label: 'Cotizar',
   href: '/contacto'
 }

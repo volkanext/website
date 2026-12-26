@@ -1,37 +1,38 @@
-import { ArrowRight } from 'lucide-react'
-import Badge from '@/components/ui/Badge'
-import Button from '@/components/ui/Button'
+import Link from 'next/link'
 import { services } from '@/data/services'
-import ServiceCard from './ServiceCard'
+import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+
+const MENU_ICONS: Record<string, string> = {
+  'web-apps': 'window',
+  'e-commerce': 'cart',
+  inventario: 'boxes',
+  landing: 'rocket',
+  integraciones: 'plug',
+  soporte: 'wrench'
+}
 
 export default function ServicesOverview() {
   return (
-    <section className="py-10">
-      <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-5 py-6 text-center">
-        <Badge>LO QUE HACEMOS</Badge>
-        <h1 className="text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
-          Todo lo que tu negocio necesita{' '}
-          <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-            en la web
-          </span>
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
-          Desde una landing que presenta tu negocio hasta un sistema completo para gestionar tu
-          inventario. Tú pones la idea, nosotros el código.
+    <section className="sec">
+      <div className="sec-head reveal">
+        <h2 className="sec-title">
+          Todo lo que tu negocio necesita <span>para operar en línea.</span>
+        </h2>
+        <p className="sec-sub">
+          Desde una landing que presenta tu marca hasta un sistema completo para tu almacén. Tú
+          conoces el negocio; nosotros lo convertimos en software.
         </p>
       </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {services.slice(0, 3).map((service) => (
-          <ServiceCard key={service.id} service={service} />
+      <div className="lines menu-serv reveal">
+        {services.map((service) => (
+          <Link key={service.id} href={`/servicios#serv-${service.id}`}>
+            <h3>
+              <SiteIcon name={MENU_ICONS[service.id] ?? 'window'} /> {service.title}
+              <SiteIcon name="arrow" className="go" />
+            </h3>
+            <p>{service.shortDescription}</p>
+          </Link>
         ))}
-      </div>
-
-      <div className="mt-4 flex justify-center">
-        <Button href="/servicios" variant="secondary">
-          Ver todos los servicios
-          <ArrowRight aria-hidden="true" className="size-3" />
-        </Button>
       </div>
     </section>
   )
