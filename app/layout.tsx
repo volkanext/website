@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
-import Navbar, { ThemeScript } from '@/components/layout/Navbar'
+import Navbar from '@/components/layout/Navbar'
 import Footer, { PagePager } from '@/components/layout/Footer'
 
 const inter = Inter({
@@ -22,15 +22,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="es"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-    >
-      <head>
-        <ThemeScript />
-      </head>
+    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <head />
       <body>
         <a className="skip" href="#main">
           Saltar al contenido
