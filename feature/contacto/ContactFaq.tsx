@@ -3,9 +3,9 @@ import { contactFaqIntro, contactFaqs } from '@/data/contact'
 
 export default function ContactFaq() {
   return (
-    <section className="sec">
-      <div className="sec-head reveal">
-        <h2 className="sec-title">
+    <section className="sec relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px]">
+      <div className="sec-head reveal mx-auto mb-11 max-w-[780px] text-center">
+        <h2 className="sec-title text-balance text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em]">
           {contactFaqIntro.titleLead}
           <span>{contactFaqIntro.titleAccent}</span>
         </h2>

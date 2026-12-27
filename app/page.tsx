@@ -6,8 +6,8 @@ import ServicesOverview from '@/feature/services/ServicesOverview'
 export default function Home() {
   return (
     <article>
-      <section className="hero">
-        <div className="hero-glow" aria-hidden="true" />
+      <section className="hero relative isolate pt-16 text-center">
+        <div className="hero-glow pointer-events-none absolute -z-10" aria-hidden="true" />
         <HeroSection />
         <InventoryPreview />
       </section>

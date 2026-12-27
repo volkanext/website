@@ -15,8 +15,8 @@ export default function Contacto() {
   return (
     <article>
       <ContactHeader />
-      <section className="sec" aria-label="Datos de contacto y formulario">
-        <div className="contact">
+      <section className="sec relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px]" aria-label="Datos de contacto y formulario">
+        <div className="contact grid items-start gap-14 [grid-template-columns:1fr_1.45fr]">
           <ContactInfo />
           <Suspense fallback={null}>
             <ContactForm />

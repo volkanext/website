@@ -28,7 +28,7 @@ export function PagePager() {
   const next = mainNavigation[currentIndex + 1]
 
   return (
-    <nav className="pager" aria-label="Página anterior y siguiente">
+    <nav className="pager mt-11 flex items-center justify-between gap-4 border-t border-dashed border-[var(--line-2)] px-0.5 pt-7 pb-3" aria-label="Página anterior y siguiente">
       {prev ? (
         <Link className="pager-link prev" href={prev.href}>
           <span className="circle">
@@ -42,11 +42,11 @@ export function PagePager() {
       ) : (
         <span />
       )}
-      <div className="pager-mid">
-        <span className="count">
+      <div className="pager-mid flex flex-col items-center gap-2.5">
+        <span className="count text-[12.5px] tracking-[0.04em] text-[var(--muted)] tabular-nums">
           {currentIndex + 1} / {mainNavigation.length}
         </span>
-        <span className="dots">
+        <span className="dots flex">
           {mainNavigation.map((item) => (
             <Link
               key={item.href}
@@ -79,57 +79,58 @@ const contactDetails = contactInfo.filter((item) => item.id !== 'primera-consult
 
 export default function Footer() {
   return (
-    <footer className="foot">
-      <div className="foot-in">
+    <footer className="foot border-t border-[var(--line)]">
+      <div className="foot-in mx-auto grid w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] gap-[34px] px-[calc(var(--pad)+1px)] pt-[50px] pb-[30px] grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
           <Logo />
-          <p className="foot-about">
+          <p className="foot-about mt-4 max-w-[25em] text-[14.5px] leading-[1.6] text-[var(--muted)]">
             Estudio de desarrollo de software en Arequipa, Perú. Productos digitales rápidos, a
             medida y hechos para crecer.
           </p>
         </div>
 
         <div>
-          <h2>Navegación</h2>
-          <ul>
+          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Navegación</h2>
+          <ul className="mt-2.5 grid">
             {mainNavigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
+              <li key={item.href} className="text-[14.5px] text-[var(--muted)]">
+                <Link className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]" href={item.href}>{item.label}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2>Servicios</h2>
-          <ul>
+          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Servicios</h2>
+          <ul className="mt-2.5 grid">
             {services.map((service) => (
-              <li key={service.id}>
-                <Link href={`/servicios#serv-${service.id}`}>{service.title}</Link>
+              <li key={service.id} className="text-[14.5px] text-[var(--muted)]">
+                <Link className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]" href={`/servicios#serv-${service.id}`}>{service.title}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2>Contacto</h2>
-          <ul>
+          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Contacto</h2>
+          <ul className="mt-2.5 grid">
             {contactDetails.map((item) => {
               const Icon = item.icon
               return (
-                <li key={item.id}>
+                <li key={item.id} className="text-[14.5px] text-[var(--muted)]">
                   {item.href ? (
                     <a
+                      className="inline-flex min-h-8 items-center gap-[9px] transition-colors hover:text-[var(--fg)]"
                       href={item.href}
                       target={item.id === 'whatsapp' ? '_blank' : undefined}
                       rel="noreferrer"
                     >
-                      <Icon aria-hidden="true" className="ic" />
+                      <Icon aria-hidden="true" className="ic h-[15px] w-[15px] text-[var(--muted-2)]" />
                       {item.value}
                     </a>
                   ) : (
-                    <span>
-                      <Icon aria-hidden="true" className="ic" />
+                    <span className="inline-flex min-h-8 items-center gap-[9px]">
+                      <Icon aria-hidden="true" className="ic h-[15px] w-[15px] text-[var(--muted-2)]" />
                       {item.value}
                     </span>
                   )}
@@ -139,7 +140,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="foot-bot">
+      <div className="foot-bot mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] flex-wrap justify-between gap-x-5 gap-y-2 border-t border-dashed border-[var(--line-2)] px-[calc(var(--pad)+1px)] pt-5 pb-8 text-[13.5px] text-[var(--muted-2)]">
         <span>© 2026 Volkanext. Todos los derechos reservados.</span>
         <span>Hecho con código propio en Arequipa</span>
       </div>

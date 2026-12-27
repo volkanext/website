@@ -26,14 +26,14 @@ export default function Button({
   return (
     <Link
       {...props}
-      className={`btn ${variantClass} ${size === 'lg' ? 'btn-lg' : ''} ${
-        fullWidth ? 'btn-block' : ''
-      } ${className}`.trim()}
+      className={`btn inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] border border-transparent font-semibold tracking-[-0.01em] no-underline ${variantClass} ${
+        size === 'lg' ? 'btn-lg h-[54px] rounded-xl px-7 text-[17.5px] gap-[13px]' : 'h-11 px-[19px] text-[14.5px]'
+      } ${fullWidth ? 'btn-block w-full' : ''} ${className}`.trim()}
     >
       {children}
       {showArrow && (
         <svg
-          className="ic"
+          className="ic h-[1.1em] w-[1.1em] flex-none"
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"

@@ -32,9 +32,9 @@ export function BrandMark({ name }: { name: string }) {
 
 export default function Logo() {
   return (
-    <Link href="/" className="brand" aria-label="Volkanext, ir al inicio">
-      <span className="brand-tile">
-        <svg viewBox="30 48 270 154" aria-hidden="true">
+    <Link href="/" className="brand inline-flex items-center gap-3 no-underline" aria-label="Volkanext, ir al inicio">
+      <span className="brand-tile grid h-[43px] w-[43px] place-items-center rounded-[11px] border border-white/12 bg-[#131316]">
+        <svg viewBox="30 48 270 154" aria-hidden="true" className="h-[18px] w-[30px]">
           <defs>
             <linearGradient id="logoOrange" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#F58A22" />
@@ -49,8 +49,8 @@ export default function Logo() {
           <polygon fill="#FFFFFF" points="82,194.2 291.8,194.5 248.5,147 177.5,109 227.5,175" />
         </svg>
       </span>
-      <span className="brand-name">
-        Volka<b>next</b>
+      <span className="brand-name text-[22px] font-bold leading-none tracking-[-0.02em] [font-family:var(--font-display),sans-serif]">
+        Volka<b className="font-bold text-[var(--brand)]">next</b>
       </span>
     </Link>
   )

@@ -3,13 +3,13 @@ import { servicesCta } from '@/data/serviceFaqs'
 
 export default function ServicesCta() {
   return (
-    <section className="sec cta-final">
-      <h2 className="reveal">
+    <section className="sec cta-final relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px] text-center">
+      <h2 className="reveal mx-auto max-w-[18em] text-balance text-[clamp(28px,3.4vw,46px)] font-bold tracking-[-0.035em]">
         {servicesCta.titleLead}
         <span>{servicesCta.titleAccent}</span>
       </h2>
-      <p className="reveal">{servicesCta.description}</p>
-      <div className="hero-actions reveal">
+      <p className="reveal mx-auto mt-4 max-w-[38em] text-pretty text-[17px] leading-[1.65] text-[var(--muted)]">{servicesCta.description}</p>
+      <div className="hero-actions reveal mt-7 flex flex-wrap justify-center gap-[14px]">
         <Button href={servicesCta.primaryHref} size="lg" showArrow>
           {servicesCta.primaryLabel}
         </Button>

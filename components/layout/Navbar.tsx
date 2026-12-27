@@ -49,8 +49,8 @@ export default function Navbar() {
   }, [pathname])
 
   return (
-    <header className="hdr">
-      <div className="hdr-inner">
+    <header className="sticky top-0 z-40 border-b border-transparent bg-[#09090b]/82 backdrop-blur-[16px]">
+      <div className="hdr-inner mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] items-center justify-between gap-5 px-[calc(var(--pad)+1px)] py-4">
         <Logo />
 
         <nav className="nav" aria-label="Navegación principal">
@@ -65,7 +65,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hdr-actions">
+        <div className="hdr-actions flex items-center gap-3">
           <Button href={ctaNavigation.href}>{ctaNavigation.label}</Button>
           <button
             type="button"
