@@ -1,6 +1,6 @@
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
-import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 
 export default function HeroSection() {
   return (

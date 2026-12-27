@@ -16,10 +16,10 @@ export default function Contacto() {
     <article>
       <ContactHeader />
       <section
-        className="sec relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px]"
+        className="sec relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21"
         aria-label="Datos de contacto y formulario"
       >
-        <div className="contact grid [grid-template-columns:1fr_1.45fr] items-start gap-14">
+        <div className="contact grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-14">
           <ContactInfo />
           <Suspense fallback={null}>
             <ContactForm />

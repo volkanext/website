@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation'
 import { type FormEvent, useRef, useState } from 'react'
 import Card from '@/components/ui/Card'
-import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 import { WHATSAPP, projectTypes } from '@/data/contact'
 
 type FieldName = 'nombre' | 'email' | 'telefono' | 'tipo' | 'mensaje'
@@ -92,14 +92,10 @@ export default function ContactForm() {
   const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMessage)}`
 
   return (
-    <Card className="form-card reveal p-[30px]">
+    <Card className="form-card reveal p-5 sm:p-7.5">
       <form onSubmit={onSubmit} noValidate hidden={submitted}>
-        <div className="form-row grid gap-x-[18px] md:grid-cols-2">
-          <div
-            className={
-              errors.nombre ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'
-            }
-          >
+        <div className="form-row grid grid-cols-1 gap-x-4.5 sm:grid-cols-2">
+          <div className={errors.nombre ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-nombre" className="mb-2 block text-[14.5px] font-semibold">
               Nombre *
             </label>
@@ -117,9 +113,7 @@ export default function ContactForm() {
             />
             <span className="err">Escribe tu nombre.</span>
           </div>
-          <div
-            className={errors.email ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
-          >
+          <div className={errors.email ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-email" className="mb-2 block text-[14.5px] font-semibold">
               Correo *
             </label>
@@ -139,11 +133,9 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div className="form-row grid gap-x-[18px] md:grid-cols-2">
+        <div className="form-row grid grid-cols-1 gap-x-4.5 sm:grid-cols-2">
           <div
-            className={
-              errors.telefono ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'
-            }
+            className={errors.telefono ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}
           >
             <label htmlFor="f-tel" className="mb-2 block text-[14.5px] font-semibold">
               Teléfono o WhatsApp
@@ -161,9 +153,7 @@ export default function ContactForm() {
             />
             <span className="err">Revisa el número.</span>
           </div>
-          <div
-            className={errors.tipo ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
-          >
+          <div className={errors.tipo ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-tipo" className="mb-2 block text-[14.5px] font-semibold">
               Tipo de proyecto *
             </label>
@@ -189,9 +179,7 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div
-          className={errors.mensaje ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
-        >
+        <div className={errors.mensaje ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
           <label htmlFor="f-msg" className="mb-2 block text-[14.5px] font-semibold">
             Cuéntanos sobre tu proyecto *
           </label>
@@ -210,33 +198,33 @@ export default function ContactForm() {
         </div>
 
         <button
-          className="btn btn-primary btn-lg btn-block mt-1 inline-flex h-[54px] w-full items-center justify-center gap-[13px] rounded-xl border border-transparent px-7 text-[17.5px] font-semibold"
+          className="btn btn-primary btn-lg btn-block mt-1 inline-flex h-13 w-full items-center justify-center gap-3 rounded-xl border border-transparent px-5 text-base font-semibold sm:h-13.5 sm:gap-3.25 sm:px-7 sm:text-[17.5px]"
           type="submit"
         >
           Enviar mensaje <SiteIcon name="arrow" />
         </button>
-        <p className="fine mt-3.5 text-center text-[13.5px] text-[var(--muted-2)]">
+        <p className="fine mt-3.5 text-center text-[13.5px] text-(--muted-2)">
           Al enviar aceptas que te contactemos por correo o WhatsApp sobre tu consulta.
         </p>
       </form>
 
       <div
-        className="success flex flex-col items-center gap-3.5 px-2 py-14 text-center"
+        className="success flex flex-col items-center gap-3.5 px-2 py-10 text-center sm:py-14"
         role="status"
         tabIndex={-1}
         hidden={!submitted}
         ref={successRef}
       >
-        <span className="success-ic grid h-[60px] w-[60px] place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+        <span className="success-ic grid size-15 place-items-center rounded-full bg-(--brand-soft) text-(--brand-ink)">
           <SiteIcon name="check" />
         </span>
-        <h3 className="text-[28px]">¡Listo!</h3>
-        <p className="max-w-[30em] text-[15px] leading-[1.65] text-[var(--muted)]">
+        <h3 className="text-2xl sm:text-[28px]">¡Listo!</h3>
+        <p className="max-w-[30em] text-[15px] leading-[1.65] text-(--muted)">
           Gracias, {values.nombre.trim()}. Para terminar, envíanos tu consulta sobre «{values.tipo}»
           por WhatsApp.
         </p>
         <a
-          className="btn btn-primary inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-[19px] text-[14.5px] font-semibold no-underline"
+          className="btn btn-primary inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-4.75 text-[14.5px] font-semibold no-underline sm:w-auto"
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -244,7 +232,7 @@ export default function ContactForm() {
           <SiteIcon name="whatsapp" /> Continuar en WhatsApp
         </a>
         <button
-          className="btn btn-glass inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border px-[19px] text-[14.5px] font-semibold"
+          className="btn btn-glass inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border px-4.75 text-[14.5px] font-semibold sm:w-auto"
           type="button"
           onClick={onReset}
         >

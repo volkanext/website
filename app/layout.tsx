@@ -23,13 +23,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-w-0 overflow-x-hidden bg-bg font-sans text-fg">
+      <body className="min-w-0 overflow-x-hidden bg-bg font-sans text-fg antialiased">
         <a className="skip" href="#main">
           Saltar al contenido
         </a>
         <Navbar />
         <main
-          className="frame relative mx-auto w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] border-x border-dashed border-[var(--line)] px-[var(--pad)]"
+          className="frame relative mx-auto w-[calc(100%-(var(--gutter)*2))] max-w-(--max) border-x border-dashed border-(--line) px-(--pad)"
           id="main"
           tabIndex={-1}
         >

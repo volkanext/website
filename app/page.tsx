@@ -1,4 +1,4 @@
-import InventoryPreview from '@/components/widgets/inventory-preview/InventoryPreview'
+import InventoryPreview from '@/components/widgets/InventoryPreview'
 import ApproachSection from '@/feature/home/ApproachSection'
 import HeroSection from '@/feature/home/HeroSection'
 import ServicesOverview from '@/feature/services/ServicesOverview'

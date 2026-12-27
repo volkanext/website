@@ -1,5 +1,5 @@
 import { MONTHS, type Project } from '@/data/projects'
-import { Shot, SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { Shot, SiteIcon } from '@/components/widgets/InventoryPreview'
 
 type ProjectCardProps = {
   project: Project

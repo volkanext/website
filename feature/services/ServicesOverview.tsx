@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { services } from '@/data/services'
-import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 
 const MENU_ICONS: Record<string, string> = {
   'web-apps': 'window',

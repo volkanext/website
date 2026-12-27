@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 import { sortedProjects } from '@/data/projects'
 import ProjectCard from './ProjectCard'
 
@@ -32,22 +32,19 @@ export default function ProjectsGallery() {
 
   return (
     <section
-      className="sec archive relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pt-7 pb-[84px]"
+      className="sec archive relative scroll-mt-19.5 border-t border-(--line) pt-6 pb-14 md:pt-7 md:pb-21"
       aria-labelledby="t-arch"
     >
-      <h2
-        className="sr absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]"
-        id="t-arch"
-      >
+      <h2 className="sr sr-only" id="t-arch">
         Archivo de proyectos
       </h2>
-      <div className="archive-bar flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 border-b border-dashed border-[var(--line-2)] pb-[26px]">
+      <div className="archive-bar flex flex-col gap-3.5 border-b border-dashed border-(--line-2) pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:pb-6.5">
         <nav
-          className="seg-nav flex max-w-full [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-xl border border-[var(--c-bd)] bg-[var(--c-bg-soft)] p-1"
+          className="seg-nav flex max-w-full [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-xl border border-(--c-bd) bg-(--c-bg-soft) p-1"
           aria-label="Filtrar proyectos por año"
         >
           <Link
-            className="inline-flex min-h-[38px] flex-none items-center rounded-[9px] px-4 text-[14.5px] font-medium text-[var(--muted)]"
+            className="inline-flex min-h-9.5 flex-none items-center rounded-[9px] px-3.5 text-sm font-medium text-(--muted) sm:px-4 sm:text-[14.5px]"
             href={archiveHref('', 1)}
             aria-current={!year ? 'true' : undefined}
           >
@@ -56,7 +53,7 @@ export default function ProjectsGallery() {
           {YEARS.map((item) => (
             <Link
               key={item}
-              className="inline-flex min-h-[38px] flex-none items-center rounded-[9px] px-4 text-[14.5px] font-medium text-[var(--muted)]"
+              className="inline-flex min-h-9.5 flex-none items-center rounded-[9px] px-3.5 text-sm font-medium text-(--muted) sm:px-4 sm:text-[14.5px]"
               href={archiveHref(item, 1)}
               aria-current={year === item ? 'true' : undefined}
             >
@@ -65,7 +62,7 @@ export default function ProjectsGallery() {
           ))}
         </nav>
         <p
-          className="archive-count text-[14.5px] text-[var(--muted)] tabular-nums"
+          className="archive-count text-sm text-(--muted) tabular-nums sm:text-[14.5px]"
           aria-live="polite"
         >
           {list.length
@@ -83,19 +80,19 @@ export default function ProjectsGallery() {
       </div>
 
       <nav
-        className="pages mt-[34px] flex items-center justify-center gap-2"
+        className="pages mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:mt-8.5 sm:gap-2"
         aria-label="Páginas de proyectos"
         hidden={total < 2}
       >
         {page > 1 ? (
           <Link href={archiveHref(year, page - 1)} rel="prev" aria-label="Página anterior">
             <SiteIcon name="left" />
-            <span className="word">Anterior</span>
+            <span className="word hidden sm:inline">Anterior</span>
           </Link>
         ) : (
           <span className="off" aria-hidden="true">
             <SiteIcon name="left" />
-            <span className="word">Anterior</span>
+            <span className="word hidden sm:inline">Anterior</span>
           </span>
         )}
         {Array.from({ length: total }, (_, index) => (
@@ -110,17 +107,17 @@ export default function ProjectsGallery() {
         ))}
         {page < total ? (
           <Link href={archiveHref(year, page + 1)} rel="next" aria-label="Página siguiente">
-            <span className="word">Siguiente</span>
+            <span className="word hidden sm:inline">Siguiente</span>
             <SiteIcon name="right" />
           </Link>
         ) : (
           <span className="off" aria-hidden="true">
-            <span className="word">Siguiente</span>
+            <span className="word hidden sm:inline">Siguiente</span>
             <SiteIcon name="right" />
           </span>
         )}
       </nav>
-      <p className="demo-note mt-[26px] text-center text-[13.5px] text-[var(--muted-2)]">
+      <p className="demo-note mt-6 text-center text-[13.5px] text-pretty text-(--muted-2) sm:mt-6.5">
         Casos, fechas y resultados referenciales de demostración; reemplázalos por tus proyectos
         reales.
       </p>

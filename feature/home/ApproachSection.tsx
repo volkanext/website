@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import { BrandMark } from '@/components/ui/Logo'
-import { SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 import { sortedProjects } from '@/data/projects'
 import ProjectCard from '@/feature/proyectos/ProjectCard'
 

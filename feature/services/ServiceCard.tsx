@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { type KeyboardEvent, useEffect, useState } from 'react'
-import { Shot, SiteIcon } from '@/components/widgets/inventory-preview/InventoryPreview'
+import { Shot, SiteIcon } from '@/components/widgets/InventoryPreview'
 import { services } from '@/data/services'
 
 const TAB_ICONS = ['window', 'cart', 'boxes', 'rocket', 'plug', 'wrench'] as const
