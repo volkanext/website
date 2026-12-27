@@ -26,8 +26,10 @@ export default function Button({
   return (
     <Link
       {...props}
-      className={`btn inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] border border-transparent font-semibold tracking-[-0.01em] no-underline ${variantClass} ${
-        size === 'lg' ? 'btn-lg h-[54px] rounded-xl px-7 text-[17.5px] gap-[13px]' : 'h-11 px-[19px] text-[14.5px]'
+      className={`btn inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-transparent font-semibold tracking-[-0.01em] whitespace-nowrap no-underline ${variantClass} ${
+        size === 'lg'
+          ? 'btn-lg h-[54px] gap-[13px] rounded-xl px-7 text-[17.5px]'
+          : 'h-11 px-[19px] text-[14.5px]'
       } ${fullWidth ? 'btn-block w-full' : ''} ${className}`.trim()}
     >
       {children}

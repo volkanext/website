@@ -28,7 +28,10 @@ export function PagePager() {
   const next = mainNavigation[currentIndex + 1]
 
   return (
-    <nav className="pager mt-11 flex items-center justify-between gap-4 border-t border-dashed border-[var(--line-2)] px-0.5 pt-7 pb-3" aria-label="Página anterior y siguiente">
+    <nav
+      className="pager mt-11 flex items-center justify-between gap-4 border-t border-dashed border-[var(--line-2)] px-0.5 pt-7 pb-3"
+      aria-label="Página anterior y siguiente"
+    >
       {prev ? (
         <Link className="pager-link prev" href={prev.href}>
           <span className="circle">
@@ -80,7 +83,7 @@ const contactDetails = contactInfo.filter((item) => item.id !== 'primera-consult
 export default function Footer() {
   return (
     <footer className="foot border-t border-[var(--line)]">
-      <div className="foot-in mx-auto grid w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] gap-[34px] px-[calc(var(--pad)+1px)] pt-[50px] pb-[30px] grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+      <div className="foot-in mx-auto grid w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] grid-cols-[1.5fr_1fr_1fr_1.2fr] gap-[34px] px-[calc(var(--pad)+1px)] pt-[50px] pb-[30px]">
         <div>
           <Logo />
           <p className="foot-about mt-4 max-w-[25em] text-[14.5px] leading-[1.6] text-[var(--muted)]">
@@ -90,29 +93,45 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Navegación</h2>
+          <h2 className="[font-family:var(--font-inter),sans-serif] text-[14.5px] font-semibold tracking-normal">
+            Navegación
+          </h2>
           <ul className="mt-2.5 grid">
             {mainNavigation.map((item) => (
               <li key={item.href} className="text-[14.5px] text-[var(--muted)]">
-                <Link className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]" href={item.href}>{item.label}</Link>
+                <Link
+                  className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]"
+                  href={item.href}
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Servicios</h2>
+          <h2 className="[font-family:var(--font-inter),sans-serif] text-[14.5px] font-semibold tracking-normal">
+            Servicios
+          </h2>
           <ul className="mt-2.5 grid">
             {services.map((service) => (
               <li key={service.id} className="text-[14.5px] text-[var(--muted)]">
-                <Link className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]" href={`/servicios#serv-${service.id}`}>{service.title}</Link>
+                <Link
+                  className="inline-flex min-h-8 items-center transition-colors hover:text-[var(--fg)]"
+                  href={`/servicios#serv-${service.id}`}
+                >
+                  {service.title}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2 className="text-[14.5px] font-semibold tracking-normal [font-family:var(--font-inter),sans-serif]">Contacto</h2>
+          <h2 className="[font-family:var(--font-inter),sans-serif] text-[14.5px] font-semibold tracking-normal">
+            Contacto
+          </h2>
           <ul className="mt-2.5 grid">
             {contactDetails.map((item) => {
               const Icon = item.icon
@@ -125,12 +144,18 @@ export default function Footer() {
                       target={item.id === 'whatsapp' ? '_blank' : undefined}
                       rel="noreferrer"
                     >
-                      <Icon aria-hidden="true" className="ic h-[15px] w-[15px] text-[var(--muted-2)]" />
+                      <Icon
+                        aria-hidden="true"
+                        className="ic h-[15px] w-[15px] text-[var(--muted-2)]"
+                      />
                       {item.value}
                     </a>
                   ) : (
                     <span className="inline-flex min-h-8 items-center gap-[9px]">
-                      <Icon aria-hidden="true" className="ic h-[15px] w-[15px] text-[var(--muted-2)]" />
+                      <Icon
+                        aria-hidden="true"
+                        className="ic h-[15px] w-[15px] text-[var(--muted-2)]"
+                      />
                       {item.value}
                     </span>
                   )}

@@ -95,8 +95,14 @@ export default function ContactForm() {
     <Card className="form-card reveal p-[30px]">
       <form onSubmit={onSubmit} noValidate hidden={submitted}>
         <div className="form-row grid gap-x-[18px] md:grid-cols-2">
-          <div className={errors.nombre ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}>
-            <label htmlFor="f-nombre" className="mb-2 block text-[14.5px] font-semibold">Nombre *</label>
+          <div
+            className={
+              errors.nombre ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'
+            }
+          >
+            <label htmlFor="f-nombre" className="mb-2 block text-[14.5px] font-semibold">
+              Nombre *
+            </label>
             <input
               id="f-nombre"
               name="nombre"
@@ -111,8 +117,12 @@ export default function ContactForm() {
             />
             <span className="err">Escribe tu nombre.</span>
           </div>
-          <div className={errors.email ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}>
-            <label htmlFor="f-email" className="mb-2 block text-[14.5px] font-semibold">Correo *</label>
+          <div
+            className={errors.email ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
+          >
+            <label htmlFor="f-email" className="mb-2 block text-[14.5px] font-semibold">
+              Correo *
+            </label>
             <input
               id="f-email"
               name="email"
@@ -130,8 +140,14 @@ export default function ContactForm() {
         </div>
 
         <div className="form-row grid gap-x-[18px] md:grid-cols-2">
-          <div className={errors.telefono ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}>
-            <label htmlFor="f-tel" className="mb-2 block text-[14.5px] font-semibold">Teléfono o WhatsApp</label>
+          <div
+            className={
+              errors.telefono ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'
+            }
+          >
+            <label htmlFor="f-tel" className="mb-2 block text-[14.5px] font-semibold">
+              Teléfono o WhatsApp
+            </label>
             <input
               id="f-tel"
               name="telefono"
@@ -145,8 +161,12 @@ export default function ContactForm() {
             />
             <span className="err">Revisa el número.</span>
           </div>
-          <div className={errors.tipo ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}>
-            <label htmlFor="f-tipo" className="mb-2 block text-[14.5px] font-semibold">Tipo de proyecto *</label>
+          <div
+            className={errors.tipo ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
+          >
+            <label htmlFor="f-tipo" className="mb-2 block text-[14.5px] font-semibold">
+              Tipo de proyecto *
+            </label>
             <select
               id="f-tipo"
               name="tipo"
@@ -169,8 +189,12 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div className={errors.mensaje ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}>
-          <label htmlFor="f-msg" className="mb-2 block text-[14.5px] font-semibold">Cuéntanos sobre tu proyecto *</label>
+        <div
+          className={errors.mensaje ? 'field invalid mb-[18px] min-w-0' : 'field mb-[18px] min-w-0'}
+        >
+          <label htmlFor="f-msg" className="mb-2 block text-[14.5px] font-semibold">
+            Cuéntanos sobre tu proyecto *
+          </label>
           <textarea
             id="f-msg"
             name="mensaje"
@@ -185,7 +209,10 @@ export default function ContactForm() {
           <span className="err">Escribe al menos un par de líneas (10 caracteres).</span>
         </div>
 
-        <button className="btn btn-primary btn-lg btn-block mt-1 inline-flex h-[54px] w-full items-center justify-center gap-[13px] rounded-xl border border-transparent px-7 text-[17.5px] font-semibold" type="submit">
+        <button
+          className="btn btn-primary btn-lg btn-block mt-1 inline-flex h-[54px] w-full items-center justify-center gap-[13px] rounded-xl border border-transparent px-7 text-[17.5px] font-semibold"
+          type="submit"
+        >
           Enviar mensaje <SiteIcon name="arrow" />
         </button>
         <p className="fine mt-3.5 text-center text-[13.5px] text-[var(--muted-2)]">
@@ -193,7 +220,13 @@ export default function ContactForm() {
         </p>
       </form>
 
-      <div className="success flex flex-col items-center gap-3.5 px-2 py-14 text-center" role="status" tabIndex={-1} hidden={!submitted} ref={successRef}>
+      <div
+        className="success flex flex-col items-center gap-3.5 px-2 py-14 text-center"
+        role="status"
+        tabIndex={-1}
+        hidden={!submitted}
+        ref={successRef}
+      >
         <span className="success-ic grid h-[60px] w-[60px] place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
           <SiteIcon name="check" />
         </span>
@@ -202,10 +235,19 @@ export default function ContactForm() {
           Gracias, {values.nombre.trim()}. Para terminar, envíanos tu consulta sobre «{values.tipo}»
           por WhatsApp.
         </p>
-        <a className="btn btn-primary inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-[19px] text-[14.5px] font-semibold no-underline" href={waHref} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn-primary inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-[19px] text-[14.5px] font-semibold no-underline"
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <SiteIcon name="whatsapp" /> Continuar en WhatsApp
         </a>
-        <button className="btn btn-glass inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border px-[19px] text-[14.5px] font-semibold" type="button" onClick={onReset}>
+        <button
+          className="btn btn-glass inline-flex h-11 items-center justify-center gap-2.5 rounded-[10px] border px-[19px] text-[14.5px] font-semibold"
+          type="button"
+          onClick={onReset}
+        >
           Enviar otro mensaje
         </button>
       </div>

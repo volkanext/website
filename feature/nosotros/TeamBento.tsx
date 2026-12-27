@@ -71,10 +71,10 @@ export default function TeamBento() {
   return (
     <section className="sec relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px]">
       <div className="sec-head reveal mx-auto mb-11 max-w-[780px] text-center">
-        <h2 className="sec-title text-balance text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em]">
+        <h2 className="sec-title text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
           Un equipo compacto, <span>cero intermediarios.</span>
         </h2>
-        <p className="sec-sub mx-auto mt-[15px] max-w-[44em] text-pretty text-[16.5px] leading-[1.62] text-[var(--muted)]">
+        <p className="sec-sub mx-auto mt-[15px] max-w-[44em] text-[16.5px] leading-[1.62] text-pretty text-[var(--muted)]">
           Dos áreas, dos especialistas. Las personas que hablan contigo son las mismas que
           programan.
         </p>
@@ -85,9 +85,17 @@ export default function TeamBento() {
             {area.variant === 'backend' ? <BackendVisual /> : <FrontendVisual />}
             <h3 className="mx-[14px] mt-[26px] text-[22px]">{area.title}</h3>
             <p className="mx-[14px] mt-2.5 text-[15px] text-[var(--muted)]">{area.description}</p>
-            <ul className="tags mx-[14px] mt-[18px] flex flex-wrap gap-[7px]" aria-label="Tecnologías">
+            <ul
+              className="tags mx-[14px] mt-[18px] flex flex-wrap gap-[7px]"
+              aria-label="Tecnologías"
+            >
               {area.tags.map((tag) => (
-                <li key={tag} className="rounded-full border border-[var(--c-bd)] bg-[var(--c-bg-soft)] px-[11px] py-1 text-[12.5px] font-medium text-[var(--fg-2)]">{tag}</li>
+                <li
+                  key={tag}
+                  className="rounded-full border border-[var(--c-bd)] bg-[var(--c-bg-soft)] px-[11px] py-1 text-[12.5px] font-medium text-[var(--fg-2)]"
+                >
+                  {tag}
+                </li>
               ))}
             </ul>
           </Card>

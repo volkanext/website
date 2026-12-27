@@ -464,14 +464,14 @@ function SlideAnalytics() {
     <div className="app">
       <aside className="side">
         <div className="side-top">
-          <span className="side-mark">A</span>
-          <span className="side-name">Acme Inc.</span>
+          <span className="side-mark">VN</span>
+          <span className="side-name">Volkan Inc.</span>
           <span className="side-collapse">
             <SiteIcon name="collapse" />
           </span>
         </div>
         <div className="quick">
-          <SiteIcon name="plus" /> Quick Create <kbd>⌘K</kbd>
+          <SiteIcon name="plus" /> Quick Create <kbd>⌘ K</kbd>
         </div>
         <div className="side-nav">
           {SIDE_NAV_TOP.map(([icon, label, active]) => (
@@ -583,7 +583,7 @@ function SlideShop() {
     <div className="shop">
       <div className="shop-nav">
         <span className="shop-logo">
-          <i aria-hidden="true" /> Andes Store
+          <i aria-hidden="true" /> Volkan Store
         </span>
         <span className="links">
           <span>Novedades</span>
@@ -597,7 +597,7 @@ function SlideShop() {
       <div className="shop-body">
         <div className="shop-hero">
           <div>
-            <h3>Colección andina, directo del taller.</h3>
+            <h3>Viste tu esencia: colección andina hecha a mano.</h3>
             <p>Prendas de algodón peruano con envío a todo el país y pago con Yape o tarjeta.</p>
             <span className="pill">
               Comprar ahora <SiteIcon name="arrow" />
@@ -933,9 +933,6 @@ export default function InventoryPreview() {
           <SiteIcon name="play" className="i-play" />
         </button>
       </div>
-      <p className="foot-cap">
-        <i aria-hidden="true" /> Vista previa interactiva (Carrusel automático)
-      </p>
     </div>
   )
 }

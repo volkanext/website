@@ -31,13 +31,26 @@ export default function ProjectsGallery() {
   const slice = list.slice(from, from + PROYECTOS_POR_PAGINA)
 
   return (
-    <section className="sec archive relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px] pt-7" aria-labelledby="t-arch">
-      <h2 className="sr absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]" id="t-arch">
+    <section
+      className="sec archive relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pt-7 pb-[84px]"
+      aria-labelledby="t-arch"
+    >
+      <h2
+        className="sr absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]"
+        id="t-arch"
+      >
         Archivo de proyectos
       </h2>
       <div className="archive-bar flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 border-b border-dashed border-[var(--line-2)] pb-[26px]">
-        <nav className="seg-nav flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-[var(--c-bd)] bg-[var(--c-bg-soft)] p-1 [scrollbar-width:none]" aria-label="Filtrar proyectos por año">
-          <Link className="inline-flex min-h-[38px] flex-none items-center rounded-[9px] px-4 text-[14.5px] font-medium text-[var(--muted)]" href={archiveHref('', 1)} aria-current={!year ? 'true' : undefined}>
+        <nav
+          className="seg-nav flex max-w-full [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-xl border border-[var(--c-bd)] bg-[var(--c-bg-soft)] p-1"
+          aria-label="Filtrar proyectos por año"
+        >
+          <Link
+            className="inline-flex min-h-[38px] flex-none items-center rounded-[9px] px-4 text-[14.5px] font-medium text-[var(--muted)]"
+            href={archiveHref('', 1)}
+            aria-current={!year ? 'true' : undefined}
+          >
             Todos
           </Link>
           {YEARS.map((item) => (
@@ -51,7 +64,10 @@ export default function ProjectsGallery() {
             </Link>
           ))}
         </nav>
-        <p className="archive-count text-[14.5px] text-[var(--muted)] tabular-nums" aria-live="polite">
+        <p
+          className="archive-count text-[14.5px] text-[var(--muted)] tabular-nums"
+          aria-live="polite"
+        >
           {list.length
             ? `Proyectos ${from + 1}${slice.length > 1 ? `–${from + slice.length}` : ''} de ${list.length}`
             : ''}
@@ -66,7 +82,11 @@ export default function ProjectsGallery() {
         )}
       </div>
 
-      <nav className="pages mt-[34px] flex items-center justify-center gap-2" aria-label="Páginas de proyectos" hidden={total < 2}>
+      <nav
+        className="pages mt-[34px] flex items-center justify-center gap-2"
+        aria-label="Páginas de proyectos"
+        hidden={total < 2}
+      >
         {page > 1 ? (
           <Link href={archiveHref(year, page - 1)} rel="prev" aria-label="Página anterior">
             <SiteIcon name="left" />

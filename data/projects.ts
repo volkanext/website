@@ -10,11 +10,6 @@ import {
 
 export type ProjectCategory = 'landing' | 'ecommerce' | 'webapp' | 'gestion'
 
-export type ProjectFilter = {
-  id: ProjectCategory | 'all'
-  label: string
-}
-
 export type ProjectPreview = 'tienda' | 'landing' | 'inventario' | 'reservas' | 'panel' | 'menu'
 
 export interface Project {
@@ -39,14 +34,6 @@ export const projectsIntro = {
   description:
     'Un recorrido por soluciones digitales para negocios: qué construimos, cuándo y con qué tecnologías.'
 } as const
-
-export const projectFilters: ProjectFilter[] = [
-  { id: 'all', label: 'Todos' },
-  { id: 'landing', label: 'Landing pages' },
-  { id: 'ecommerce', label: 'E-commerce' },
-  { id: 'webapp', label: 'Web apps' },
-  { id: 'gestion', label: 'Inventario' }
-]
 
 export const projects: Project[] = [
   {

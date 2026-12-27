@@ -5,7 +5,7 @@ export default function ServicesFaq() {
   return (
     <section className="sec relative scroll-mt-[78px] border-t border-[var(--line)] py-[78px] pb-[84px]">
       <div className="sec-head reveal mx-auto mb-11 max-w-[780px] text-center">
-        <h2 className="sec-title text-balance text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em]">
+        <h2 className="sec-title text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
           {servicesFaqIntro.titleLead}
           <span>{servicesFaqIntro.titleAccent}</span>
         </h2>

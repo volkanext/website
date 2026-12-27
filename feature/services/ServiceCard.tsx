@@ -45,7 +45,7 @@ export default function ServiceCard() {
   }
 
   return (
-    <div className="xp reveal grid items-start gap-0 [grid-template-columns:264px_minmax(0,1fr)]">
+    <div className="xp reveal grid [grid-template-columns:264px_minmax(0,1fr)] items-start gap-0">
       <div className="xp-side flex min-w-0 flex-col gap-[18px] py-[10px] pr-4">
         <div className="xp-tabs flex flex-col gap-1.5" role="tablist" aria-label="Servicios">
           {services.map((service, index) => (
@@ -67,7 +67,13 @@ export default function ServiceCard() {
           ))}
         </div>
         <p className="xp-foot mt-1.5 text-[14px] leading-[1.55] text-[var(--muted)]">
-          ¿Tienes otra idea en mente? <Link className="font-semibold text-[var(--fg)] underline decoration-dashed decoration-[var(--line-2)] underline-offset-[3px]" href="/contacto?tipo=Otro">Cuéntanosla</Link>
+          ¿Tienes otra idea en mente?{' '}
+          <Link
+            className="font-semibold text-[var(--fg)] underline decoration-[var(--line-2)] decoration-dashed underline-offset-[3px]"
+            href="/contacto?tipo=Otro"
+          >
+            Cuéntanosla
+          </Link>
         </p>
       </div>
 
