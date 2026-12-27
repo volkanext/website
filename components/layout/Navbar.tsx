@@ -49,9 +49,11 @@ export default function Navbar() {
   }, [pathname])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-transparent bg-[#09090b]/82 backdrop-blur-[16px]">
-      <div className="hdr-inner mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-[var(--max)] items-center justify-between gap-5 px-[calc(var(--pad)+1px)] py-4">
-        <Logo />
+    <header className="sticky top-0 z-40 border-b border-transparent bg-zinc-950/82 backdrop-blur-lg">
+      <div className="hdr-inner mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-(--max) items-center justify-between gap-3 px-[calc(var(--pad)+1px)] py-3.5 sm:gap-5 sm:py-4">
+        <div className="shrink-0">
+          <Logo />
+        </div>
 
         <nav className="nav" aria-label="Navegación principal">
           {mainNavigation.map((item) => (
@@ -65,11 +67,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hdr-actions flex items-center gap-3">
-          <Button href={ctaNavigation.href}>{ctaNavigation.label}</Button>
+        <div className="hdr-actions flex items-center gap-2 sm:gap-3">
+          <div className="hidden sm:block">
+            <Button href={ctaNavigation.href}>{ctaNavigation.label}</Button>
+          </div>
           <button
             type="button"
-            className="menu-btn"
+            className="menu-btn shrink-0"
             aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
