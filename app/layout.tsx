@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </a>
         <Navbar />
         <main
-          className="frame relative mx-auto w-[calc(100%-(var(--gutter)*2))] max-w-(--max) border-x border-dashed border-(--line) px-(--pad)"
+          className="relative mx-auto w-[calc(100%-(var(--gutter)*2))] max-w-(--max) border-x border-dashed border-(--line) px-(--pad)"
           id="main"
           tabIndex={-1}
         >

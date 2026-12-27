@@ -45,14 +45,18 @@ export default function ServiceCard() {
   }
 
   return (
-    <div className="xp reveal grid [grid-template-columns:264px_minmax(0,1fr)] items-start gap-0">
-      <div className="xp-side flex min-w-0 flex-col gap-[18px] py-[10px] pr-4">
-        <div className="xp-tabs flex flex-col gap-1.5" role="tablist" aria-label="Servicios">
+    <div className="xp reveal grid grid-cols-1 items-start gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-0">
+      <div className="xp-side flex min-w-0 flex-col gap-3.5 py-1 lg:gap-4.5 lg:py-2.5 lg:pr-4">
+        <div
+          className="xp-tabs flex scrollbar-none flex-row gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+          role="tablist"
+          aria-label="Servicios"
+        >
           {services.map((service, index) => (
             <button
               key={service.id}
               id={`tab-${service.id}`}
-              className="xp-tab"
+              className="xp-tab shrink-0 whitespace-nowrap lg:shrink lg:whitespace-normal"
               type="button"
               role="tab"
               aria-controls={`serv-${service.id}`}
@@ -66,10 +70,10 @@ export default function ServiceCard() {
             </button>
           ))}
         </div>
-        <p className="xp-foot mt-1.5 text-[14px] leading-[1.55] text-[var(--muted)]">
+        <p className="xp-foot text-sm leading-[1.55] text-(--muted) lg:mt-1.5">
           ¿Tienes otra idea en mente?{' '}
           <Link
-            className="font-semibold text-[var(--fg)] underline decoration-[var(--line-2)] decoration-dashed underline-offset-[3px]"
+            className="font-semibold text-(--fg) underline decoration-(--line-2) decoration-dashed underline-offset-3"
             href="/contacto?tipo=Otro"
           >
             Cuéntanosla
@@ -86,7 +90,7 @@ export default function ServiceCard() {
             role="tabpanel"
             aria-labelledby={`tab-${service.id}`}
           >
-            <div>
+            <div className="min-w-0">
               <h3>{service.title}</h3>
               <p className="lead">{service.lead}</p>
               <ul className="checks">

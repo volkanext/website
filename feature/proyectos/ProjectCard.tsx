@@ -12,31 +12,38 @@ function formattedDate(fecha: string) {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="entry">
+    <article className="entry min-w-0">
       <Shot url={project.url} kind={project.preview} />
-      <div className="entry-copy px-1 pt-[22px]">
-        <p className="entry-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-[var(--muted)]">
-          <b className="font-semibold text-[var(--brand-ink)]">{project.type}</b>
-          <i aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--muted-2)]" />
+      <div className="entry-copy px-0.5 pt-4.5 sm:px-1 sm:pt-5.5">
+        <p className="entry-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-(--muted)">
+          <b className="font-semibold text-(--brand-ink)">{project.type}</b>
+          <i aria-hidden="true" className="size-1 shrink-0 rounded-full bg-(--muted-2)" />
           <time dateTime={project.fecha}>{formattedDate(project.fecha)}</time>
         </p>
-        <h3 className="mt-2 text-[25px]">{project.title}</h3>
-        <p className="mt-2.5 max-w-[36em] text-[15.5px] text-pretty text-[var(--muted)]">
+        <h3 className="mt-2 text-xl tracking-[-0.02em] text-balance sm:text-[25px]">
+          {project.title}
+        </h3>
+        <p className="mt-2.5 max-w-[36em] text-[15px] leading-[1.6] text-pretty text-(--muted) sm:text-[15.5px]">
           {project.description}
         </p>
-        <ul className="tags mt-[18px] flex flex-wrap gap-[7px]" aria-label="Tecnologías utilizadas">
+        <ul
+          className="tags mt-4 flex flex-wrap gap-1.75 sm:mt-4.5"
+          aria-label="Tecnologías utilizadas"
+        >
           {project.stack.map((technology) => (
             <li
               key={technology}
-              className="rounded-full border border-[var(--c-bd)] bg-[var(--c-bg-soft)] px-[11px] py-1 text-[12.5px] font-medium text-[var(--fg-2)]"
+              className="rounded-full border border-(--c-bd) bg-(--c-bg-soft) px-2.5 py-0.5 text-xs font-medium text-(--fg-2) sm:px-2.75 sm:py-1 sm:text-[12.5px]"
             >
               {technology}
             </li>
           ))}
         </ul>
-        <p className="entry-result mt-[18px] flex items-center gap-[9px] text-[15px] font-semibold text-[var(--fg)]">
-          <SiteIcon name="zap" />
-          {project.result}
+        <p className="entry-result mt-4 flex items-start gap-2.25 text-[14.5px] font-semibold text-(--fg) sm:mt-4.5 sm:items-center sm:text-[15px]">
+          <span className="mt-0.5 shrink-0 sm:mt-0">
+            <SiteIcon name="zap" />
+          </span>
+          <span>{project.result}</span>
         </p>
       </div>
     </article>

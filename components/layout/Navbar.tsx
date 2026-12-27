@@ -50,7 +50,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-transparent bg-zinc-950/82 backdrop-blur-lg">
-      <div className="hdr-inner mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-(--max) items-center justify-between gap-3 px-[calc(var(--pad)+1px)] py-3.5 sm:gap-5 sm:py-4">
+      <div className="mx-auto flex w-[calc(100%-(var(--gutter)*2))] max-w-(--max) items-center justify-between gap-3 px-[calc(var(--pad)+1px)] py-3.5 sm:gap-5 sm:py-4">
         <div className="shrink-0">
           <Logo />
         </div>

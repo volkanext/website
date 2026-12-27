@@ -28,8 +28,8 @@ export default function Button({
       {...props}
       className={`btn inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-transparent font-semibold tracking-[-0.01em] whitespace-nowrap no-underline ${variantClass} ${
         size === 'lg'
-          ? 'btn-lg h-[54px] gap-[13px] rounded-xl px-7 text-[17.5px]'
-          : 'h-11 px-[19px] text-[14.5px]'
+          ? 'btn-lg h-13.5 gap-3.25 rounded-xl px-7 text-[17.5px]'
+          : 'h-11 px-4.75 text-[14.5px]'
       } ${fullWidth ? 'btn-block w-full' : ''} ${className}`.trim()}
     >
       {children}

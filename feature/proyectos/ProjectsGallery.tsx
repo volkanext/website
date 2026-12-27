@@ -40,7 +40,7 @@ export default function ProjectsGallery() {
       </h2>
       <div className="archive-bar flex flex-col gap-3.5 border-b border-dashed border-(--line-2) pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:pb-6.5">
         <nav
-          className="seg-nav flex max-w-full [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-xl border border-(--c-bd) bg-(--c-bg-soft) p-1"
+          className="seg-nav flex max-w-full scrollbar-none gap-0.5 overflow-x-auto rounded-xl border border-(--c-bd) bg-(--c-bg-soft) p-1"
           aria-label="Filtrar proyectos por año"
         >
           <Link
