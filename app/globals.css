@@ -19,7 +19,6 @@
   --color-surface-3: #1c1c21;
   --color-ok: #34d399;
   --color-bad: #f87171;
-
 }
 
 /* Volkanext · estilos del sitio paginado.
@@ -1596,15 +1595,6 @@
     text-wrap: pretty;
   }
 
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   /* secciones */
   .sec {
     @apply relative scroll-mt-19.5 border-t border-[var(--line)] py-19.5 pb-21;
@@ -1965,6 +1955,7 @@
     display: grid;
     place-items: center;
     border-radius: 12px;
+    color: #fff6ea;
     background: radial-gradient(circle at 70% 25%, #fcd9a8, #a4561b 55%, #3b1d0b);
   }
   .pv-land > s svg {

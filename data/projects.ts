@@ -37,14 +37,28 @@ export const projectsIntro = {
 
 export const projects: Project[] = [
   {
-    id: 'ferreteria-andes',
-    category: 'ecommerce',
-    type: 'E-commerce',
-    title: 'Ferretería Andes',
+    id: 'ccip',
+    category: 'landing',
+    type: 'Landing page',
+    title: 'Corporación Contratistas y Proveedores',
     description:
-      'Tienda online con catálogo amplio, carrito, pagos digitales y panel de pedidos para vender sin depender del horario del local.',
-    stack: ['Next.js', 'Express', 'PostgreSQL', 'Mercado Pago'],
-    result: 'Ventas online activas 24/7',
+      'Portal institucional enfocado en posicionamiento corporativo y captación de contratistas o proveedores para el abastecimiento de redes a nivel nacional.',
+    stack: ['Nuxt.js', 'Tailwindcss', 'SEO'],
+    result: 'Mayor visibilidad corporativa',
+    icon: ChartNoAxesCombined,
+    fecha: '2026-11',
+    preview: 'landing',
+    url: 'volkanext.com'
+  },
+  {
+    id: 'tunika',
+    category: 'landing',
+    type: 'Landing page',
+    title: 'Tunika',
+    description:
+      'Sitio corporativo optimizado para la exposición de marca y presentación del catálogo exclusivo de vestuarios de graduación en alquiler.',
+    stack: ['React', 'Tailwindcss'],
+    result: 'Catálogo digital con reserva directa por WhatsApp',
     icon: ShoppingCart,
     fecha: '2026-10',
     preview: 'tienda',

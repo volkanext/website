@@ -15,7 +15,7 @@ export default function Card({ children, className = '', ...props }: CardProps) 
     <article
       {...props}
       onPointerMove={handlePointerMove}
-      className={`card rounded-[14px] border border-[var(--c-bd)] bg-[image:var(--c-bg)] ${className}`.trim()}
+      className={`card rounded-[14px] border border-(--c-bd) ${className}`.trim()}
     >
       {children}
     </article>

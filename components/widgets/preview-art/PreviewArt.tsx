@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 
 export type PreviewKind =
   'tienda' | 'landing' | 'inventario' | 'reservas' | 'panel' | 'menu' | 'soporte' | 'api'
@@ -30,7 +31,7 @@ const KPIS = (
 const times = (n: number, fn: (i: number) => ReactNode) =>
   Array.from({ length: n }, (_, i) => fn(i))
 
-export function PreviewArt({ kind }: { kind: PreviewKind }) {
+export function PreviewArt({ kind, icon: Icon }: { kind: PreviewKind; icon?: LucideIcon }) {
   switch (kind) {
     case 'tienda':
       return (
@@ -67,21 +68,7 @@ export function PreviewArt({ kind }: { kind: PreviewKind }) {
               <i className="w60" />
               <u />
             </div>
-            <s>
-              <svg
-                viewBox="0 0 80 80"
-                fill="none"
-                stroke="#fff6ea"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 34h36v15a15 15 0 0 1-15 15h-6a15 15 0 0 1-15-15z" fill="#fff6ea" />
-                <path d="M54 39h4a8 8 0 0 1 0 16h-5" />
-                <path d="M28 25c-4-5 4-6 0-12M40 25c-4-5 4-6 0-12" />
-                <path d="M14 70h44" />
-              </svg>
-            </s>
+            <s>{Icon ? <Icon className="pv-icon" strokeWidth={1.8} aria-hidden="true" /> : null}</s>
           </div>
         </>
       )

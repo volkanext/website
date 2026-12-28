@@ -21,11 +21,14 @@ export default function Servicios() {
       <ServiceHeader />
 
       <section
-        className="sec relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21"
+        className="relative scroll-mt-19.5 border-t border-(--line) pt-10 pb-14 md:pt-12 md:pb-18"
         aria-labelledby="t-xp"
       >
-        <h2 className="sr sr-only" id="t-xp">
-          Qué construimos
+        <h2
+          className="mx-auto flex max-w-[16em] justify-center py-5 text-4xl font-bold tracking-[-0.038em] text-balance"
+          id="t-xp"
+        >
+          ¿Qué construimos?
         </h2>
         <ServiceCard />
         <div className="always reveal mt-7 grid grid-cols-1 gap-6 border-t border-dashed border-(--line-2) pt-7 md:mt-8 md:grid-cols-3 md:pt-8">

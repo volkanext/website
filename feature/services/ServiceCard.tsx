@@ -118,7 +118,7 @@ export default function ServiceCard() {
                 </p>
               </div>
             </div>
-            <Shot url={service.url} kind={service.preview} />
+            <Shot url={service.url} kind={service.preview} icon={service.icon} />
           </article>
         ))}
       </div>

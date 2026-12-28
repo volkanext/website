@@ -10,10 +10,21 @@ function formattedDate(fecha: string) {
   return `${MONTHS[Number(month) - 1]} ${year}`
 }
 
+function externalUrl(url: string) {
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`
+}
+
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="entry min-w-0">
-      <Shot url={project.url} kind={project.preview} />
+      <a
+        href={externalUrl(project.url)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visitar ${project.title}`}
+      >
+        <Shot url={project.url} kind={project.preview} icon={project.icon} />
+      </a>
       <div className="entry-copy px-0.5 pt-4.5 sm:px-1 sm:pt-5.5">
         <p className="entry-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-(--muted)">
           <b className="font-semibold text-(--brand-ink)">{project.type}</b>

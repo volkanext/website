@@ -54,7 +54,7 @@ export default function Logo() {
         </svg>
       </span>
       <span className="[font-family:var(--font-display),sans-serif] text-[22px] leading-none font-bold tracking-[-0.02em]">
-        Volka<b className="font-bold text-[var(--brand)]">next</b>
+        VOLKA<b className="font-bold text-(--brand)">NEXT</b>
       </span>
     </Link>
   )

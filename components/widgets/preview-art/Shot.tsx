@@ -1,6 +1,15 @@
 import { PreviewArt, type PreviewKind } from './PreviewArt'
+import type { LucideIcon } from 'lucide-react'
 
-export function Shot({ url = '', kind }: { url?: string; kind: PreviewKind }) {
+export function Shot({
+  url = '',
+  kind,
+  icon
+}: {
+  url?: string
+  kind: PreviewKind
+  icon?: LucideIcon
+}) {
   return (
     <figure className="shot">
       <div className="shot-bar">
@@ -12,7 +21,7 @@ export function Shot({ url = '', kind }: { url?: string; kind: PreviewKind }) {
         <span>{url}</span>
       </div>
       <div className="pv" aria-hidden="true">
-        <PreviewArt kind={kind} />
+        <PreviewArt kind={kind} icon={icon} />
       </div>
     </figure>
   )
