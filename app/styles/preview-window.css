@@ -357,35 +357,113 @@
   }
   .pv-api-beam {
     fill: none;
-    stroke-width: 2;
+    stroke-width: 2.2;
     stroke-linecap: round;
-    stroke-dasharray: 26 260;
-    animation: api-beam 2.6s linear infinite;
-    filter: drop-shadow(0 0 3px rgba(249, 115, 22, 0.8));
-  }
-  .pv-api-beam--short {
-    stroke-dasharray: 12 32;
-    animation: api-beam-short 1.2s linear infinite;
+    stroke-dasharray: 14 100;
+    stroke-dashoffset: 14;
+    animation: api-beam 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.85));
   }
   @keyframes api-beam {
-    from {
-      stroke-dashoffset: 0;
+    0% {
+      stroke-dashoffset: 14;
+      opacity: 0;
     }
-    to {
-      stroke-dashoffset: -286;
+    2% {
+      opacity: 1;
+    }
+    15% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    16%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
     }
   }
-  @keyframes api-beam-short {
-    from {
-      stroke-dashoffset: 0;
+
+  .pv-api-node {
+    animation: pv-api-node 9s ease infinite;
+  }
+  @keyframes pv-api-node {
+    0%,
+    12%,
+    100% {
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    to {
-      stroke-dashoffset: -44;
+    3%,
+    7% {
+      border-color: rgba(249, 115, 22, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 18px -4px rgba(249, 115, 22, 0.55);
     }
   }
+
+  .pv-api-dot {
+    box-shadow: 0 0 6px #f97316;
+    animation: pv-api-dot 9s ease infinite;
+  }
+  @keyframes pv-api-dot {
+    0%,
+    12%,
+    100% {
+      scale: 1;
+      box-shadow: 0 0 6px #f97316;
+      background-color: #f97316;
+    }
+    3%,
+    7% {
+      scale: 1.8;
+      box-shadow: 0 0 12px #fde047;
+      background-color: #fde047;
+    }
+  }
+
+  .pv-api-volcano {
+    animation: pv-api-volcano 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes pv-api-volcano {
+    0%,
+    100% {
+      scale: 1;
+      border-color: rgba(249, 115, 22, 0.8);
+      box-shadow: 0 0 28px -4px rgba(249, 115, 22, 0.45);
+    }
+    35% {
+      scale: 1.03;
+      border-color: #fde047;
+      box-shadow:
+        0 0 36px -2px rgba(249, 115, 22, 0.7),
+        0 0 0 1px rgba(253, 224, 71, 0.35);
+    }
+  }
+
+  .pv-api-ripple {
+    animation: pv-api-ripple 1.5s ease-out infinite;
+  }
+  @keyframes pv-api-ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+    100% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .pv-api-beam {
+    .pv-api-beam,
+    .pv-api-node,
+    .pv-api-dot,
+    .pv-api-volcano,
+    .pv-api-ripple {
       animation: none;
+    }
+    .pv-api-beam {
       opacity: 0.45;
     }
   }
