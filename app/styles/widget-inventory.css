@@ -1,15 +1,17 @@
 @layer components {
   /* ============ slide 3: inventario ============ */
   .inv {
-    padding: 18px 20px 20px;
+    padding: 14px 20px 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    min-height: 664px;
+    gap: 11px;
+    flex: 1;
+    min-height: 0;
+    line-height: 1.3;
   }
   .inv-extra {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     gap: 12px;
     flex: 1;
     min-height: 0;
@@ -17,11 +19,11 @@
   .card-mini {
     border: 1px solid rgba(255, 255, 255, 0.075);
     border-radius: 11px;
-    padding: 14px 15px;
+    padding: 12px 14px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
     min-height: 0;
   }
   .card-mini h5 {
@@ -40,7 +42,8 @@
   }
   .card-mini .bars {
     flex: 1;
-    min-height: 70px;
+    height: auto;
+    min-height: 36px;
   }
   .mini-foot {
     display: flex;
@@ -51,7 +54,7 @@
   .alerts {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
     font-size: 11.5px;
     color: #c4c4cb;
   }
@@ -110,43 +113,43 @@
   }
   .inv-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
-  .table {
+  .inv-table {
     border: 1px solid rgba(255, 255, 255, 0.075);
     border-radius: 11px;
     overflow: hidden;
     background: rgba(255, 255, 255, 0.018);
   }
-  .table .th,
-  .table .tr {
+  .inv-table .th,
+  .inv-table .tr {
     display: grid;
-    grid-template-columns: 2.2fr 1fr 0.9fr 1fr;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
     gap: 10px;
-    padding: 9px 13px;
+    padding: 6px 13px;
     font-size: 11.5px;
     align-items: center;
   }
-  .table .th {
+  .inv-table .th {
     color: #7e7e87;
     font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
-  .table .tr {
+  .inv-table .tr {
     border-bottom: 1px solid rgba(255, 255, 255, 0.045);
     color: #d4d4d8;
   }
-  .table .tr:last-child {
+  .inv-table .tr:last-child {
     border-bottom: 0;
   }
-  .table .tr b {
+  .inv-table .tr b {
     font-weight: 600;
     font-size: 12px;
   }
-  .table .tr small {
+  .inv-table .tr small {
     display: block;
     font-size: 10px;
     color: #7e7e87;

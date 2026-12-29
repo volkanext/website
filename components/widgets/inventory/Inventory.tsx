@@ -39,7 +39,7 @@ export default function Inventory() {
           <em>Salidas del último mes</em>
         </article>
       </div>
-      <div className="table">
+      <div className="inv-table">
         <div className="th">
           <span>Producto</span>
           <span>SKU</span>
