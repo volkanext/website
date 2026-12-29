@@ -106,7 +106,26 @@
       aspect-ratio: 16 / 10.4;
     }
     .xp-panel-body {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
+    }
+    .xp-panel-copy {
+      display: contents;
+    }
+    .xp-panel-copy h3 {
+      order: 1;
+    }
+    .xp-panel-copy .lead {
+      order: 2;
+      margin-top: 0;
+    }
+    .xp-panel-detail {
+      order: 3;
+    }
+    .xp-cta {
+      order: 4;
+      margin-top: 4px;
     }
     .checks {
       grid-template-columns: 1fr;

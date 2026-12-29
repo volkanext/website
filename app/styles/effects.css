@@ -85,12 +85,10 @@
 
   /* border beam */
   .badge,
-  .btn-primary.btn-lg,
   .plan.feat {
     position: relative;
   }
   .badge::after,
-  .btn-primary.btn-lg::after,
   .plan.feat::after {
     content: '';
     position: absolute;
@@ -126,7 +124,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .badge::after,
-    .btn-primary.btn-lg::after,
     .plan.feat::after {
       animation: none;
     }

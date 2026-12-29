@@ -17,14 +17,14 @@ export default function ModalitiesSection() {
           empezar.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
         {modalities.map((plan) => (
           <Card
             key={plan.name}
-            className={`plan reveal flex min-w-0 flex-col p-5.5 sm:p-7 ${plan.featured ? 'feat' : ''}`.trim()}
+            className={`plan reveal flex min-w-0 flex-col p-5.5 md:p-4.5 lg:p-6 ${plan.featured ? 'feat' : ''}`.trim()}
           >
             {plan.featured && <span className="plan-flag">Recomendado</span>}
-            <h3 className="text-[22px] tracking-[-0.02em] sm:text-2xl">{plan.name}</h3>
+            <h3 className="text-[22px] tracking-[-0.02em] md:text-xl lg:text-2xl">{plan.name}</h3>
             <p className="mt-2 text-[14.5px] text-pretty text-(--muted)">{plan.sub}</p>
             <div className="plan-price mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <b className="font-display text-[26px] font-bold tracking-[-0.03em] sm:text-[28px]">
@@ -32,7 +32,7 @@ export default function ModalitiesSection() {
               </b>
               <span className="text-[13.5px] text-(--muted-2)">{plan.detail}</span>
             </div>
-            <ul className="checks my-5 grid gap-3">
+            <ul className="my-5 grid gap-3">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-[14.5px] text-(--fg-2)">
                   <span className="mt-0.5 shrink-0">
@@ -45,8 +45,8 @@ export default function ModalitiesSection() {
             <a
               className={
                 plan.featured
-                  ? 'btn btn-primary mt-auto inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-4.75 text-[14.5px] font-semibold no-underline'
-                  : 'btn btn-glass mt-auto inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border px-4.75 text-[14.5px] font-semibold no-underline'
+                  ? 'btn btn-primary mt-auto inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-3.5 text-[14.5px] font-semibold whitespace-nowrap no-underline lg:px-4.75'
+                  : 'btn btn-glass mt-auto inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border px-3.5 text-[14.5px] font-semibold whitespace-nowrap no-underline lg:px-4.75'
               }
               href={`/contacto?tipo=${encodeURIComponent(plan.ctaType)}`}
             >

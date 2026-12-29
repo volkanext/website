@@ -107,12 +107,6 @@
     flex-direction: column;
     gap: 24px;
   }
-  .checks {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 18px;
-    margin-top: 0;
-  }
   .checks li {
     display: flex;
     align-items: flex-start;
