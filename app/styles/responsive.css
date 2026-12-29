@@ -1,4 +1,4 @@
-@layer components {
+﻿@layer components {
   /* ---------- adaptación de páginas ---------- */
   @media (max-width: 1119px) {
     .feed .entry {
@@ -100,10 +100,16 @@
     }
     .xp-panel {
       padding: 16px 16px 24px;
-      gap: 22px;
+      gap: 20px;
     }
     .xp-panel .shot {
       aspect-ratio: 16 / 10.4;
+    }
+    .xp-panel-body {
+      gap: 16px;
+    }
+    .checks {
+      grid-template-columns: 1fr;
     }
     .xp-cta .btn {
       width: 100%;

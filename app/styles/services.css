@@ -1,4 +1,4 @@
-@layer components {
+﻿@layer components {
   /* ---------- servicios: explorador con la misma ventana del hero ---------- */
   .xp {
     border: 1px solid var(--line-2);
@@ -50,7 +50,7 @@
   }
   .xp-foot {
     margin-top: auto;
-    padding: 16px 13px 6px;
+    padding: 18px 13px 4px;
     border-top: 1px dashed var(--line-2);
   }
   .xp-foot a {
@@ -63,10 +63,11 @@
     grid-area: 1 / 1;
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-    gap: 36px;
-    align-items: center;
-    padding: 38px 36px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+    align-content: start;
+    padding: 28px 30px 32px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
@@ -80,6 +81,16 @@
     visibility: visible;
     transform: none;
   }
+  .xp-panel .shot {
+    width: 100%;
+    aspect-ratio: 16 / 8.8;
+  }
+  .xp-panel-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px 36px;
+    align-items: start;
+  }
   .xp-panel h3 {
     font-size: clamp(24px, 2.2vw, 31px);
   }
@@ -89,11 +100,18 @@
     line-height: 1.6;
     color: var(--muted);
     text-wrap: pretty;
+    max-width: 38em;
+  }
+  .xp-panel-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
   .checks {
     display: grid;
-    gap: 11px;
-    margin-top: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 18px;
+    margin-top: 0;
   }
   .checks li {
     display: flex;
@@ -111,9 +129,9 @@
   }
   .xp-cta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
     margin-top: 28px;
   }
   .xp-cta p {

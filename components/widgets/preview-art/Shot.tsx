@@ -20,7 +20,7 @@ export function Shot({
         </span>
         <span>{url}</span>
       </div>
-      <div className="pv" aria-hidden="true">
+      <div className={kind === 'api' ? 'pv p-0' : 'pv'} aria-hidden="true">
         <PreviewArt kind={kind} icon={icon} />
       </div>
     </figure>

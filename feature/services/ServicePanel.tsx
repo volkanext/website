@@ -17,30 +17,34 @@ export default function ServicePanel({ service, active }: { service: Service; ac
       role="tabpanel"
       aria-labelledby={`tab-${service.id}`}
     >
-      <div className="min-w-0">
-        <h3>{service.title}</h3>
-        <p className="lead">{service.lead}</p>
-        <ul className="checks">
-          {service.features.map((feature) => (
-            <li key={feature}>
-              <SiteIcon name="check" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-        <div className="xp-cta">
-          <Link
-            className="btn btn-primary"
-            href={`/contacto?tipo=${encodeURIComponent(service.ctaType)}`}
-          >
-            {service.ctaText} <SiteIcon name="arrow" />
-          </Link>
-          <p>
-            {deliveryLabel(service.delivery)} <b>{service.delivery}</b>
-          </p>
+      <Shot url={service.url} kind={service.preview} icon={service.icon} />
+      <div className="xp-panel-body min-w-0">
+        <div className="xp-panel-copy min-w-0">
+          <h3>{service.title}</h3>
+          <p className="lead">{service.lead}</p>
+          <div className="xp-cta">
+            <Link
+              className="btn btn-primary"
+              href={`/contacto?tipo=${encodeURIComponent(service.ctaType)}`}
+            >
+              {service.ctaText} <SiteIcon name="arrow" />
+            </Link>
+            <p>
+              {deliveryLabel(service.delivery)} <b>{service.delivery}</b>
+            </p>
+          </div>
+        </div>
+        <div className="xp-panel-detail min-w-0">
+          <ul className="checks">
+            {service.features.map((feature) => (
+              <li key={feature}>
+                <SiteIcon name="check" />
+                {feature}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <Shot url={service.url} kind={service.preview} icon={service.icon} />
     </article>
   )
 }

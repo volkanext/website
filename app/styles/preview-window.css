@@ -1,4 +1,4 @@
-@layer components {
+﻿@layer components {
   /* ---------- ventana con vista previa ---------- */
   .shot {
     position: relative;
@@ -10,6 +10,7 @@
     border-radius: 14px;
     background: var(--surface);
     box-shadow: var(--c-shadow);
+    container-type: inline-size;
   }
   .shot-bar {
     display: flex;
@@ -351,35 +352,143 @@
     background: var(--a);
   }
   .pv-api {
-    flex: 1;
     min-height: 0;
     width: 100%;
   }
-  .pv-api rect {
-    fill: var(--surface-2);
-    stroke: var(--line-2);
-  }
-  .pv-api .hub {
-    fill: var(--brand-soft);
-    stroke: var(--a);
-  }
-  .pv-api text {
-    fill: var(--fg);
-    font:
-      600 13px var(--font-inter),
-      sans-serif;
-    text-anchor: middle;
-  }
-  .pv-api path {
+  .pv-api-beam {
     fill: none;
-    stroke: var(--a);
-    stroke-width: 1.4;
-    stroke-dasharray: 4 5;
-    animation: dash 1.6s linear infinite;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 26 260;
+    animation: api-beam 2.6s linear infinite;
+    filter: drop-shadow(0 0 3px rgba(249, 115, 22, 0.8));
   }
-  @keyframes dash {
+  .pv-api-beam--short {
+    stroke-dasharray: 12 32;
+    animation: api-beam-short 1.2s linear infinite;
+  }
+  @keyframes api-beam {
+    from {
+      stroke-dashoffset: 0;
+    }
     to {
-      stroke-dashoffset: -18;
+      stroke-dashoffset: -286;
+    }
+  }
+  @keyframes api-beam-short {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -44;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-api-beam {
+      animation: none;
+      opacity: 0.45;
+    }
+  }
+
+  /* Previews grandes en el explorador de servicios */
+  @container (min-width: 500px) {
+    .shot-bar {
+      height: 38px;
+      font-size: 13px;
+      padding: 0 16px;
+    }
+    .lights i {
+      width: 8px;
+      height: 8px;
+    }
+    .pv {
+      gap: 12px;
+      padding: 18px 22px 20px;
+    }
+    .pv-top b {
+      width: 46px;
+      height: 10px;
+    }
+    .pv-top span {
+      width: 32px;
+      height: 6px;
+    }
+    .pv-top em {
+      width: 44px;
+      height: 14px;
+    }
+    .pv-banner {
+      padding: 0 22px;
+      border-radius: 12px;
+    }
+    .pv-cards {
+      gap: 12px;
+    }
+    .pv-cards span {
+      padding: 9px;
+      gap: 7px;
+      border-radius: 10px;
+    }
+    .pv-cards i {
+      height: 7px;
+    }
+    .pv-cards u {
+      height: 10px;
+    }
+    .pv-land {
+      gap: 24px;
+    }
+    .pv-land small {
+      width: 54px;
+      height: 8px;
+    }
+    .pv-land u {
+      width: 92px;
+      height: 26px;
+    }
+    .pv-app {
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+    }
+    .pv-app aside {
+      gap: 13px;
+      padding: 12px;
+    }
+    .pv-app aside b {
+      width: 24px;
+      height: 24px;
+    }
+    .pv-kpis span {
+      height: 50px;
+      background:
+        linear-gradient(var(--a), var(--a)) 12px 30px / 52% 8px no-repeat,
+        linear-gradient(var(--line-2), var(--line-2)) 12px 12px / 38% 6px no-repeat,
+        var(--surface-2);
+    }
+    .pv-rows p {
+      padding: 0 14px;
+      gap: 16px;
+    }
+    .pv-rows i {
+      height: 7px;
+    }
+    .pv-rows u {
+      width: 42px;
+      height: 12px;
+    }
+    .pv-chart {
+      gap: 10px;
+      padding: 16px;
+    }
+    .pv-up p {
+      padding: 0 18px;
+      font-size: 13px;
+    }
+    .pv-up p span {
+      font-size: 12.5px;
+    }
+    .pv-up p > small {
+      height: 18px;
     }
   }
 }

@@ -9,7 +9,7 @@ export default function ServiceCard() {
   const { active, select, onTabKeyDown } = useServiceTabs()
 
   return (
-    <div className="xp reveal grid grid-cols-1 items-start gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-0">
+    <div className="xp reveal grid grid-cols-1 gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-0">
       <div className="xp-side flex min-w-0 flex-col gap-3.5 py-1 lg:gap-4.5 lg:py-2.5 lg:pr-4">
         <div
           className="xp-tabs flex scrollbar-none flex-row gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
@@ -34,7 +34,7 @@ export default function ServiceCard() {
             </button>
           ))}
         </div>
-        <p className="xp-foot text-sm leading-[1.55] text-(--muted) lg:mt-1.5">
+        <p className="xp-foot text-sm leading-[1.55] text-(--muted)">
           ¿Tienes otra idea en mente?{' '}
           <Link
             className="font-semibold text-(--fg) underline decoration-(--line-2) decoration-dashed underline-offset-3"
