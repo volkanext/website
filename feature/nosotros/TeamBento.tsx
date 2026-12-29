@@ -1,39 +1,6 @@
-import { Fragment } from 'react'
 import Card from '@/components/ui/Card'
-import { SiteIcon } from '@/components/ui/SiteIcon'
 import { teamAreas } from '@/data/about'
-
-const FLOW_NODES = [
-  ['monitor', 'Cliente', false],
-  ['plug', 'API REST', false],
-  ['server', 'Datos', false],
-  ['rocket', 'Deploy', true]
-] as const
-
-const FLOW_META = ['Backups programados', 'Deploy sin cortes', 'Logs y monitoreo'] as const
-
-function BackendVisual() {
-  return (
-    <div className="visual" aria-hidden="true">
-      <div className="flow">
-        {FLOW_NODES.map(([icon, label, hot], index) => (
-          <Fragment key={label}>
-            <span className={hot ? 'hot' : undefined}>
-              <SiteIcon name={icon} />
-              {label}
-            </span>
-            {index < FLOW_NODES.length - 1 && <i />}
-          </Fragment>
-        ))}
-      </div>
-      <div className="flow-meta">
-        {FLOW_META.map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
+import BackendVisual from './BackendVisual'
 
 function FrontendVisual() {
   return (

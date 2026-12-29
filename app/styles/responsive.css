@@ -114,11 +114,6 @@
     .visual {
       padding: 14px 10px;
     }
-    .flow span {
-      min-width: 0;
-      padding: 11px 7px;
-      font-size: 11.5px;
-    }
     .faq summary {
       padding: 14px 16px;
     }
@@ -153,13 +148,6 @@
   @media (max-width: 420px) {
     .visual {
       padding: 12px 8px;
-    }
-    .flow i {
-      min-width: 4px;
-    }
-    .flow span {
-      padding: 10px 5px;
-      font-size: 11px;
     }
     .kit {
       gap: 11px;

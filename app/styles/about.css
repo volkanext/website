@@ -6,7 +6,7 @@
     color: var(--brand-ink);
   }
   .visual {
-    height: 232px;
+    min-height: 232px;
     border-radius: 10px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -24,51 +24,105 @@
     width: 100%;
     max-width: 480px;
   }
-  .flow span {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    min-width: 78px;
-    padding: 13px 9px;
-    border-radius: 11px;
-    border: 1px solid var(--line-2);
-    background: var(--surface-2);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
+
+  /* border beam del nodo activo (reusa --beam y @keyframes beam de effects.css) */
+  .flow-beam::before,
+  .flow-beam::after {
+    opacity: 0;
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .flow span .ic {
-    width: 20px;
-    height: 20px;
-    color: var(--muted);
+  .flow-beam[data-active='true']::before,
+  .flow-beam[data-active='true']::after {
+    opacity: 1;
   }
-  .flow span.hot {
-    border-color: var(--brand-2);
+  .flow-beam::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--beam),
+      transparent 0 62%,
+      rgba(251, 146, 60, 0.9) 82%,
+      rgba(255, 237, 213, 0.95) 92%,
+      transparent
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam 3.2s linear infinite;
   }
-  .flow span.hot .ic {
-    color: var(--brand-ink);
-  }
-  .flow i {
-    flex: 1;
+  .flow-beam::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
     height: 1px;
-    min-width: 8px;
-    background:
-      linear-gradient(90deg, transparent, var(--brand-2), transparent) 0 0 / 200% 100%,
-      var(--line-2);
-    animation: flow 2.2s linear infinite;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 237, 213, 0.95),
+      rgba(249, 115, 22, 0.9),
+      transparent
+    );
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.8));
   }
-  @keyframes flow {
-    from {
-      background-position:
-        200% 0,
-        0 0;
+
+  /* destello que recorre el conector hacia el siguiente nodo */
+  .flow-spark {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(255, 196, 125, 0.95), transparent);
+    animation: flow-spark-y 1.6s ease-in-out infinite;
+  }
+  @keyframes flow-spark-y {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
     }
-    to {
-      background-position:
-        -200% 0,
-        0 0;
+    30%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+  @keyframes flow-spark-x {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    30%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .flow-spark {
+      background: linear-gradient(90deg, transparent, rgba(255, 196, 125, 0.95), transparent);
+      animation-name: flow-spark-x;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-beam::before,
+    .flow-spark {
+      animation: none;
+    }
+    .flow-beam::before,
+    .flow-beam::after {
+      transition: none;
     }
   }
   .flow-meta {
