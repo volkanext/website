@@ -1,4 +1,4 @@
-import { SiteIcon } from '../shared/SiteIcon'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { SHOP_PRODUCTS } from './shop.data'
 
 export default function Shop() {

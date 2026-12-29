@@ -28,12 +28,10 @@ export const serviceFaqs: ServiceFaq[] = [
 ]
 
 export const servicesCta = {
-  titleLead: '¿Listo para empezar? ',
-  titleAccent: 'Cotiza gratis.',
+  title: '¿Listo para empezar?',
+  accent: 'Cotiza gratis.',
   description:
     'Cuéntanos tu idea y en 24–48 horas hábiles recibirás una propuesta con alcance, cronograma y precio.',
-  primaryLabel: 'Solicitar cotización',
-  primaryHref: '/contacto',
-  secondaryLabel: 'Ver proyectos',
-  secondaryHref: '/proyectos'
+  primary: { label: 'Solicitar cotización', href: '/contacto' },
+  secondary: { label: 'Ver proyectos', href: '/proyectos' }
 } as const

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import AboutCta from '@/feature/nosotros/AboutCta'
 import AboutIntro from '@/feature/nosotros/AboutIntro'
 import TeamBento from '@/feature/nosotros/TeamBento'
 import WorkProcess from '@/feature/nosotros/WorkProcess'
+import CtaSection from '@/components/ui/CtaSection'
+import { aboutCta } from '@/data/about'
 
 export const metadata: Metadata = {
   title: 'Nosotros — Volkanext',
@@ -16,7 +17,7 @@ export default function Nosotros() {
       <AboutIntro />
       <TeamBento />
       <WorkProcess />
-      <AboutCta />
+      <CtaSection {...aboutCta} />
     </article>
   )
 }

@@ -1,8 +1,9 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
-import ProjectsCta from '@/feature/proyectos/ProjectsCta'
 import ProjectsGallery from '@/feature/proyectos/ProjectsGallery'
-import ProjectsHeader from '@/feature/proyectos/ProjectsHeader'
+import CtaSection from '@/components/ui/CtaSection'
+import PageHeader from '@/components/ui/PageHeader'
+import { projectsCta, projectsIntro } from '@/data/projects'
 
 export const metadata: Metadata = {
   title: 'Proyectos — Volkanext',
@@ -13,11 +14,11 @@ export const metadata: Metadata = {
 export default function Proyectos() {
   return (
     <article>
-      <ProjectsHeader />
+      <PageHeader {...projectsIntro} />
       <Suspense fallback={null}>
         <ProjectsGallery />
       </Suspense>
-      <ProjectsCta />
+      <CtaSection {...projectsCta} />
     </article>
   )
 }

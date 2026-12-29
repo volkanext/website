@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import Card from '@/components/ui/Card'
-import { SiteIcon } from '@/components/widgets/InventoryPreview'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { teamAreas } from '@/data/about'
 
 const FLOW_NODES = [
@@ -82,7 +82,7 @@ export default function TeamBento() {
 
       <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2">
         {teamAreas.map((area) => (
-          <Card className="bento-card reveal min-w-0 p-3 pb-7" key={area.id}>
+          <Card className="reveal min-w-0 p-3 pb-7" key={area.id}>
             {area.variant === 'backend' ? <BackendVisual /> : <FrontendVisual />}
             <h3 className="mx-3.5 mt-6.5 text-[22px]">{area.title}</h3>
             <p className="mx-3.5 mt-2.5 text-[15px] text-(--muted)">{area.description}</p>

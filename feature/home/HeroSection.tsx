@@ -1,6 +1,6 @@
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
-import { SiteIcon } from '@/components/widgets/InventoryPreview'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 
 export default function HeroSection() {
   return (
@@ -56,12 +56,12 @@ export default function HeroSection() {
         </div>
         <div>
           <p className="proof-top flex items-center gap-2 text-[14px] font-semibold text-(--fg)">
-            <span className="stars text-[12.5px] tracking-[1px] text-(--brand)" aria-hidden="true">
+            <span className="text-[12.5px] tracking-[1px] text-(--brand)" aria-hidden="true">
               ★★★★★
             </span>{' '}
             Ingeniería directa sin intermediarios
           </p>
-          <p className="proof-sub text-[13.5px] text-(--muted)">
+          <p className="text-[13.5px] text-(--muted)">
             Soluciones para comercio, operaciones, turismo y servicios en Perú
           </p>
         </div>

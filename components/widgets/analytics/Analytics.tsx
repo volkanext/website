@@ -1,4 +1,4 @@
-import { SiteIcon } from '../shared/SiteIcon'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { CHART_PATH, CHART_X_AXIS, KPIS_HOME, SIDE_NAV_DOCS, SIDE_NAV_TOP } from './analytics.data'
 
 export default function Analytics() {

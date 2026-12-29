@@ -30,7 +30,7 @@ export default function Button({
         size === 'lg'
           ? 'btn-lg h-13.5 gap-3.25 rounded-xl px-7 text-[17.5px]'
           : 'h-11 px-4.75 text-[14.5px]'
-      } ${fullWidth ? 'btn-block w-full' : ''} ${className}`.trim()}
+      } ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
     >
       {children}
       {showArrow && (

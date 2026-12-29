@@ -6,7 +6,6 @@ export type ContactInfoItem = {
   value: string
   href?: string
   icon: LucideIcon
-  highlighted?: boolean
 }
 
 export type ContactFaq = {

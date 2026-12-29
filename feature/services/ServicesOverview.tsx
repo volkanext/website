@@ -1,15 +1,6 @@
 import Link from 'next/link'
 import { services } from '@/data/services'
-import { SiteIcon } from '@/components/widgets/InventoryPreview'
-
-const MENU_ICONS: Record<string, string> = {
-  'web-apps': 'window',
-  'e-commerce': 'cart',
-  inventario: 'boxes',
-  landing: 'rocket',
-  integraciones: 'plug',
-  soporte: 'wrench'
-}
+import { SiteIcon } from '@/components/ui/SiteIcon'
 
 export default function ServicesOverview() {
   return (
@@ -31,7 +22,7 @@ export default function ServicesOverview() {
             className="relative block px-6.5 py-7 pb-7.5"
           >
             <h3 className="flex items-center gap-2.75 text-[18px] tracking-tight">
-              <SiteIcon name={MENU_ICONS[service.id] ?? 'window'} /> {service.title}
+              <service.icon className="ic" strokeWidth={1.8} aria-hidden="true" /> {service.title}
               <SiteIcon name="arrow" className="go ml-auto" />
             </h3>
             <p className="mt-2.5 max-w-[30em] text-[15px] leading-[1.55] text-(--muted)">

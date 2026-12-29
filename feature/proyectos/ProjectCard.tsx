@@ -1,5 +1,6 @@
 import { MONTHS, type Project } from '@/data/projects'
-import { Shot, SiteIcon } from '@/components/widgets/InventoryPreview'
+import { SiteIcon } from '@/components/ui/SiteIcon'
+import ProjectImage from './ProjectImage'
 
 type ProjectCardProps = {
   project: Project
@@ -23,7 +24,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         rel="noopener noreferrer"
         aria-label={`Visitar ${project.title}`}
       >
-        <Shot url={project.url} kind={project.preview} icon={project.icon} />
+        <ProjectImage project={project} />
       </a>
       <div className="entry-copy px-0.5 pt-4.5 sm:px-1 sm:pt-5.5">
         <p className="entry-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-(--muted)">

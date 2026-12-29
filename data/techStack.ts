@@ -1,28 +1,13 @@
-import type { LucideIcon } from 'lucide-react'
-
-export type TechBrand =
-  | 'nextjs'
-  | 'react'
-  | 'node'
-  | 'express'
-  | 'postgres'
-  | 'mongodb'
-  | 'tailwind'
-  | 'typescript'
-  | 'docker'
-  | 'vercel'
-  | 'aws'
+import { Accessibility, Braces, GitBranch, ShieldCheck, type LucideIcon } from 'lucide-react'
+import type { TechBrand } from '@/components/ui/brandPaths'
 
 export type TechItem = {
   id: string
   name: string
   description: string
-  brands: TechBrand[]
-  icon?: LucideIcon
-}
+} & ({ brands: TechBrand[]; icon?: never } | { brands?: never; icon: LucideIcon })
 
 export const techStackIntro = {
-  eyebrow: 'Tecnologías',
   titleLead: 'Stack moderno, ',
   titleAccent: 'sin dolores de cabeza.',
   description:
@@ -77,5 +62,29 @@ export const techStack: TechItem[] = [
     name: 'Vercel y AWS',
     description: 'Hosting escalable y confiable.',
     brands: ['vercel', 'aws']
+  },
+  {
+    id: 'git',
+    name: 'Git y CI/CD',
+    description: 'Cambios revisados y despliegues automatizados.',
+    icon: GitBranch
+  },
+  {
+    id: 'rest-openapi',
+    name: 'REST y OpenAPI',
+    description: 'APIs documentadas y fáciles de integrar.',
+    icon: Braces
+  },
+  {
+    id: 'owasp',
+    name: 'OWASP Top 10',
+    description: 'Referencia para prevenir riesgos de seguridad comunes.',
+    icon: ShieldCheck
+  },
+  {
+    id: 'wcag',
+    name: 'Accesibilidad WCAG 2.2',
+    description: 'Interfaces pensadas para que más personas puedan usarlas.',
+    icon: Accessibility
   }
 ]

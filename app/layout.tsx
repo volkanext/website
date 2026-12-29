@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
-import Footer, { PagePager } from '@/components/layout/Footer'
+import Footer from '@/components/layout/Footer'
+import PagePager from '@/components/layout/PagePager'
 
 const inter = Inter({
   variable: '--font-inter',

@@ -1,48 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { type KeyboardEvent, useEffect, useState } from 'react'
-import { Shot, SiteIcon } from '@/components/widgets/InventoryPreview'
 import { services } from '@/data/services'
-
-const TAB_ICONS = ['window', 'cart', 'boxes', 'rocket', 'plug', 'wrench'] as const
-
-function slugFromHash() {
-  return window.location.hash.replace(/^#serv-/, '')
-}
+import ServicePanel from './ServicePanel'
+import { useServiceTabs } from './useServiceTabs'
 
 export default function ServiceCard() {
-  const [active, setActive] = useState(services[0].id)
-
-  useEffect(() => {
-    function sync() {
-      const slug = slugFromHash()
-      if (services.some((service) => service.id === slug)) setActive(slug)
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
-
-  function select(index: number) {
-    setActive(services[index].id)
-    window.history.replaceState(null, '', `#serv-${services[index].id}`)
-  }
-
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const last = services.length - 1
-    let next: number | null = null
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight')
-      next = (index + 1) % services.length
-    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft')
-      next = (index - 1 + services.length) % services.length
-    if (event.key === 'Home') next = 0
-    if (event.key === 'End') next = last
-    if (next === null) return
-    event.preventDefault()
-    select(next)
-    document.getElementById(`tab-${services[next].id}`)?.focus()
-  }
+  const { active, select, onTabKeyDown } = useServiceTabs()
 
   return (
     <div className="xp reveal grid grid-cols-1 items-start gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-0">
@@ -65,7 +29,7 @@ export default function ServiceCard() {
               onClick={() => select(index)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
-              <SiteIcon name={TAB_ICONS[index] ?? 'window'} />
+              <service.icon className="ic" strokeWidth={1.8} aria-hidden="true" />
               {service.title}
             </button>
           ))}
@@ -83,43 +47,7 @@ export default function ServiceCard() {
 
       <div className="xp-panels min-w-0">
         {services.map((service) => (
-          <article
-            key={service.id}
-            id={`serv-${service.id}`}
-            className={active === service.id ? 'xp-panel on' : 'xp-panel'}
-            role="tabpanel"
-            aria-labelledby={`tab-${service.id}`}
-          >
-            <div className="min-w-0">
-              <h3>{service.title}</h3>
-              <p className="lead">{service.lead}</p>
-              <ul className="checks">
-                {service.features.map((feature) => (
-                  <li key={feature}>
-                    <SiteIcon name="check" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="xp-cta">
-                <Link
-                  className="btn btn-primary"
-                  href={`/contacto?tipo=${encodeURIComponent(service.ctaType)}`}
-                >
-                  {service.ctaText} <SiteIcon name="arrow" />
-                </Link>
-                <p>
-                  {service.delivery === 'Mensual'
-                    ? 'Modalidad'
-                    : service.delivery === 'Según alcance'
-                      ? 'Tiempo'
-                      : 'Entrega típica'}{' '}
-                  <b>{service.delivery}</b>
-                </p>
-              </div>
-            </div>
-            <Shot url={service.url} kind={service.preview} icon={service.icon} />
-          </article>
+          <ServicePanel key={service.id} service={service} active={active === service.id} />
         ))}
       </div>
     </div>

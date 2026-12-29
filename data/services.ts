@@ -1,27 +1,17 @@
-import {
-  AppWindow,
-  Rocket,
-  ShoppingCart,
-  Package,
-  Plug,
-  Wrench,
-  type LucideIcon
-} from 'lucide-react'
+import { AppWindow, Rocket, ShoppingCart, Boxes, Plug, Wrench, type LucideIcon } from 'lucide-react'
+import type { PreviewKind } from '@/components/widgets/preview-art/PreviewArt'
 
 export interface Service {
   id: string
-  number: string
   icon: LucideIcon
   title: string
-  description: string
   shortDescription: string
   lead: string
   features: string[]
   ctaText: string
-  ctaHref: string
   ctaType: string
   delivery: string
-  preview: 'panel' | 'tienda' | 'inventario' | 'landing' | 'api' | 'soporte'
+  preview: PreviewKind
   url: string
 }
 
@@ -36,11 +26,8 @@ export const servicesIntro = {
 export const services: Service[] = [
   {
     id: 'web-apps',
-    number: '01',
     icon: AppWindow,
     title: 'Web apps a medida',
-    description:
-      'Sistemas construidos desde cero para tu operación: paneles, portales de clientes, reservas o facturación.',
     shortDescription: 'Paneles, portales de clientes y flujos propios de tu operación.',
     lead: 'Sistemas construidos desde cero para tu operación: paneles, portales de clientes, reservas o facturación.',
     features: [
@@ -50,7 +37,6 @@ export const services: Service[] = [
       'Despliegue en la nube'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'Aplicación web a medida',
     delivery: '4–8 semanas',
     preview: 'panel',
@@ -58,10 +44,8 @@ export const services: Service[] = [
   },
   {
     id: 'e-commerce',
-    number: '02',
     icon: ShoppingCart,
     title: 'E-commerce',
-    description: 'Catálogo, carrito, Yape/PLIN, tarjeta y seguimiento de pedidos.',
     shortDescription: 'Catálogo, carrito, Yape/PLIN, tarjeta y seguimiento de pedidos.',
     lead: 'Tiendas online completas: catálogo, carrito, pagos y seguimiento de pedidos, listas para crecer contigo.',
     features: [
@@ -71,7 +55,6 @@ export const services: Service[] = [
       'Panel de pedidos y clientes'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'E-commerce / tienda online',
     delivery: '4–8 semanas',
     preview: 'tienda',
@@ -79,10 +62,8 @@ export const services: Service[] = [
   },
   {
     id: 'inventario',
-    number: '03',
-    icon: Package,
+    icon: Boxes,
     title: 'Gestores de inventario',
-    description: 'Entradas, salidas, stock mínimo y proveedores desde el celular.',
     shortDescription: 'Entradas, salidas, stock mínimo y proveedores desde el celular.',
     lead: 'Controla entradas, salidas, stock mínimo y proveedores desde un panel simple, incluso desde el celular.',
     features: [
@@ -92,7 +73,6 @@ export const services: Service[] = [
       'Multiusuario con permisos'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'Gestor de inventario',
     delivery: '4–8 semanas',
     preview: 'inventario',
@@ -100,10 +80,8 @@ export const services: Service[] = [
   },
   {
     id: 'landing',
-    number: '04',
     icon: Rocket,
     title: 'Landing pages',
-    description: 'Rápidas, con SEO técnico y pensadas para generar contactos.',
     shortDescription: 'Rápidas, con SEO técnico y pensadas para generar contactos.',
     lead: 'Páginas rápidas y persuasivas, pensadas para presentar tu negocio y generar contactos o ventas.',
     features: [
@@ -113,7 +91,6 @@ export const services: Service[] = [
       'Hosting y dominio configurados'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'Landing page',
     delivery: '1–2 semanas',
     preview: 'landing',
@@ -121,10 +98,8 @@ export const services: Service[] = [
   },
   {
     id: 'integraciones',
-    number: '05',
     icon: Plug,
     title: 'Integraciones y APIs',
-    description: 'Pagos, WhatsApp, correo, SUNAT, mapas y cualquier API.',
     shortDescription: 'Pagos, WhatsApp, correo, SUNAT, mapas y cualquier API.',
     lead: 'Conectamos tus herramientas: pasarelas de pago, WhatsApp, correo, ERP, SUNAT, mapas o cualquier API.',
     features: [
@@ -134,7 +109,6 @@ export const services: Service[] = [
       'Migración de datos'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'Otro',
     delivery: 'Según alcance',
     preview: 'api',
@@ -142,10 +116,8 @@ export const services: Service[] = [
   },
   {
     id: 'soporte',
-    number: '06',
     icon: Wrench,
     title: 'Mantenimiento y soporte',
-    description: 'Tu web o sistema siempre actualizado, seguro y funcionando.',
     shortDescription: 'Tu web o sistema siempre actualizado, seguro y funcionando.',
     lead: 'Tu web o sistema siempre actualizado, seguro y funcionando. Nos encargamos de que no te preocupes.',
     features: [
@@ -155,7 +127,6 @@ export const services: Service[] = [
       'Soporte prioritario por WhatsApp'
     ],
     ctaText: 'Cotizar este servicio',
-    ctaHref: '/contacto',
     ctaType: 'Mantenimiento / soporte',
     delivery: 'Mensual',
     preview: 'soporte',

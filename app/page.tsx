@@ -1,4 +1,4 @@
-import InventoryPreview from '@/components/widgets/InventoryPreview'
+import HeroCarousel from '@/components/widgets/carousel/InventoryCarousel'
 import ApproachSection from '@/feature/home/ApproachSection'
 import HeroSection from '@/feature/home/HeroSection'
 import ServicesOverview from '@/feature/services/ServicesOverview'
@@ -6,10 +6,10 @@ import ServicesOverview from '@/feature/services/ServicesOverview'
 export default function Home() {
   return (
     <article>
-      <section className="hero relative isolate pt-16 text-center">
+      <section className="relative isolate pt-16 text-center">
         <div className="hero-glow pointer-events-none absolute -z-10" aria-hidden="true" />
         <HeroSection />
-        <InventoryPreview />
+        <HeroCarousel />
       </section>
       <ServicesOverview />
       <ApproachSection />

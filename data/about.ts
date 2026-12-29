@@ -126,3 +126,10 @@ export const processSteps: ProcessStep[] = [
     description: 'Desplegamos, medimos y te acompañamos con mejoras continuas.'
   }
 ]
+
+export const aboutCta = {
+  title: '¿Te gusta cómo trabajamos? Conversemos.',
+  description: 'Agenda una llamada o escríbenos por WhatsApp. La primera consulta es gratis.',
+  primary: { href: '/contacto', label: 'Hablemos de tu proyecto' },
+  secondary: { href: '/proyectos', label: 'Ver proyectos' }
+} as const

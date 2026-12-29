@@ -1,4 +1,4 @@
-import { BrandMark } from '@/components/ui/Logo'
+import BrandMark from '@/components/ui/BrandMark'
 import { techStack, techStackIntro } from '@/data/techStack'
 
 export default function TechStackSection() {
@@ -20,9 +20,11 @@ export default function TechStackSection() {
               className="stack-ic mb-4 flex flex-wrap items-center gap-3 text-(--muted)"
               aria-hidden="true"
             >
-              {item.brands.map((brand) => (
-                <BrandMark key={brand} name={brand} />
-              ))}
+              {item.icon ? (
+                <item.icon strokeWidth={1.8} />
+              ) : (
+                item.brands.map((brand) => <BrandMark key={brand} name={brand} />)
+              )}
             </span>
             <h3 className="text-[19px] tracking-[-0.02em] sm:text-xl">{item.name}</h3>
             <p className="mt-2 text-[15px] leading-[1.6] text-pretty text-(--muted)">

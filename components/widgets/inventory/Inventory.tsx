@@ -1,4 +1,4 @@
-import { SiteIcon } from '../shared/SiteIcon'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { INV_ALERTS, INV_BARS, INV_ROWS } from './inventory.data'
 
 export default function Inventory() {

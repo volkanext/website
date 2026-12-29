@@ -1,6 +1,6 @@
 'use client'
 
-import { SiteIcon } from '../shared/SiteIcon'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { CAROUSEL_CONFIG } from './carousel.config'
 import { useCarousel } from './useCarousel'
 

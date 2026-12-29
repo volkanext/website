@@ -67,7 +67,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hdr-actions flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden sm:block">
             <Button href={ctaNavigation.href}>{ctaNavigation.label}</Button>
           </div>

@@ -1,0 +1,225 @@
+@layer components {
+  /* ---------- nosotros ---------- */
+  .pillars .ic {
+    width: 21px;
+    height: 21px;
+    color: var(--brand-ink);
+  }
+  .visual {
+    height: 232px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 18px;
+    overflow: hidden;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+  }
+  .flow span {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 78px;
+    padding: 13px 9px;
+    border-radius: 11px;
+    border: 1px solid var(--line-2);
+    background: var(--surface-2);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .flow span .ic {
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+  }
+  .flow span.hot {
+    border-color: var(--brand-2);
+  }
+  .flow span.hot .ic {
+    color: var(--brand-ink);
+  }
+  .flow i {
+    flex: 1;
+    height: 1px;
+    min-width: 8px;
+    background:
+      linear-gradient(90deg, transparent, var(--brand-2), transparent) 0 0 / 200% 100%,
+      var(--line-2);
+    animation: flow 2.2s linear infinite;
+  }
+  @keyframes flow {
+    from {
+      background-position:
+        200% 0,
+        0 0;
+    }
+    to {
+      background-position:
+        -200% 0,
+        0 0;
+    }
+  }
+  .flow-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .flow-meta span::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  .kit {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    max-width: 350px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .kit > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .k-btn {
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line-2);
+  }
+  .k-primary {
+    background: linear-gradient(180deg, #fff, #d5d5d9);
+    color: #18181b;
+    border-color: transparent;
+  }
+  .k-toggle {
+    margin-left: auto;
+    width: 38px;
+    height: 21px;
+    border-radius: 20px;
+    background: var(--brand-2);
+    padding: 3px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .k-toggle i {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .kit .k-input {
+    height: 37px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line-2);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 400;
+    gap: 2px;
+  }
+  .k-input i {
+    width: 1.5px;
+    height: 15px;
+    background: var(--brand-2);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .k-chip {
+    padding: 3px 11px;
+    border: 1px solid var(--line-2);
+    color: var(--muted);
+  }
+  .k-chip.on {
+    background: var(--brand-soft);
+    border-color: transparent;
+    color: var(--brand-ink);
+  }
+  .kit .k-devices {
+    align-items: flex-end;
+  }
+  .k-devices span {
+    border: 1.5px solid var(--line-2);
+    border-radius: 4px;
+  }
+  .k-devices .d1 {
+    width: 17px;
+    height: 29px;
+  }
+  .k-devices .d2 {
+    width: 31px;
+    height: 37px;
+  }
+  .k-devices .d3 {
+    width: 60px;
+    height: 39px;
+  }
+  .k-devices em {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+
+  .steps {
+    counter-reset: paso;
+  }
+  .steps li {
+    position: relative;
+    padding-right: 30px;
+  }
+  .steps li::before {
+    counter-increment: paso;
+    content: counter(paso);
+    position: relative;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--brand-ink);
+    border: 1px solid color-mix(in srgb, var(--brand-2) 45%, transparent);
+    background: linear-gradient(var(--brand-soft), var(--brand-soft)), var(--bg);
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 52px;
+    right: 12px;
+    border-top: 1px dashed var(--line-2);
+  }
+  .steps em {
+    display: block;
+    margin-top: 22px;
+  }
+}

@@ -1,98 +1,17 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import { type FormEvent, useRef, useState } from 'react'
 import Card from '@/components/ui/Card'
-import { SiteIcon } from '@/components/widgets/InventoryPreview'
-import { WHATSAPP, projectTypes } from '@/data/contact'
-
-type FieldName = 'nombre' | 'email' | 'telefono' | 'tipo' | 'mensaje'
-type FormValues = Record<FieldName, string>
-type FormErrors = Record<FieldName, boolean>
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const TEL_RE = /^[+\d][\d\s().-]{6,}$/
-
-const EMPTY_VALUES: FormValues = {
-  nombre: '',
-  email: '',
-  telefono: '',
-  tipo: '',
-  mensaje: ''
-}
-
-const EMPTY_ERRORS: FormErrors = {
-  nombre: false,
-  email: false,
-  telefono: false,
-  tipo: false,
-  mensaje: false
-}
-
-function validateField(name: FieldName, raw: string): boolean {
-  const value = raw.trim()
-  if (name === 'nombre') return value.length > 0
-  if (name === 'email') return EMAIL_RE.test(value)
-  if (name === 'telefono') return !value || TEL_RE.test(value)
-  if (name === 'tipo') return value.length > 0
-  return value.length >= 10
-}
+import { SiteIcon } from '@/components/ui/SiteIcon'
+import { projectTypes } from '@/data/contact'
+import FormSuccess from './FormSuccess'
+import { useContactForm } from './useContactForm'
 
 export default function ContactForm() {
-  const searchParams = useSearchParams()
-  const [values, setValues] = useState<FormValues>(() => {
-    const tipo = searchParams.get('tipo')
-    return tipo && (projectTypes as readonly string[]).includes(tipo)
-      ? { ...EMPTY_VALUES, tipo }
-      : EMPTY_VALUES
-  })
-  const [errors, setErrors] = useState<FormErrors>(EMPTY_ERRORS)
-  const [submitted, setSubmitted] = useState(false)
-  const successRef = useRef<HTMLDivElement>(null)
-
-  function onChange(name: FieldName, value: string) {
-    setValues((current) => ({ ...current, [name]: value }))
-    if (errors[name]) setErrors((current) => ({ ...current, [name]: validateField(name, value) }))
-  }
-
-  function onBlur(name: FieldName) {
-    if (values[name].trim()) {
-      setErrors((current) => ({ ...current, [name]: validateField(name, values[name]) }))
-    }
-  }
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const nextErrors = Object.fromEntries(
-      (Object.keys(values) as FieldName[]).map((name) => [name, !validateField(name, values[name])])
-    ) as FormErrors
-    setErrors(nextErrors)
-
-    const firstError = (Object.keys(nextErrors) as FieldName[]).find((name) => nextErrors[name])
-    if (firstError) {
-      document
-        .getElementById(
-          `f-${firstError === 'mensaje' ? 'msg' : firstError === 'telefono' ? 'tel' : firstError}`
-        )
-        ?.focus()
-      return
-    }
-    setSubmitted(true)
-    successRef.current?.focus()
-  }
-
-  function onReset() {
-    setValues(EMPTY_VALUES)
-    setErrors(EMPTY_ERRORS)
-    setSubmitted(false)
-    document.getElementById('f-nombre')?.focus()
-  }
-
-  const waMessage = `Hola Volkanext, soy ${values.nombre.trim()}. Me interesa: ${values.tipo}. ${values.mensaje.trim()}`
-  const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMessage)}`
+  const { values, errors, submitted, successRef, waHref, onChange, onBlur, onSubmit, onReset } =
+    useContactForm()
 
   return (
-    <Card className="form-card reveal p-5 sm:p-7.5">
+    <Card className="reveal p-5 sm:p-7.5">
       <form onSubmit={onSubmit} noValidate hidden={submitted}>
         <div className="form-row grid grid-cols-1 gap-x-4.5 sm:grid-cols-2">
           <div className={errors.nombre ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
@@ -198,47 +117,24 @@ export default function ContactForm() {
         </div>
 
         <button
-          className="btn btn-primary btn-lg btn-block mt-1 inline-flex h-13 w-full items-center justify-center gap-3 rounded-xl border border-transparent px-5 text-base font-semibold sm:h-13.5 sm:gap-3.25 sm:px-7 sm:text-[17.5px]"
+          className="btn btn-primary btn-lg mt-1 inline-flex h-13 w-full items-center justify-center gap-3 rounded-xl border border-transparent px-5 text-base font-semibold sm:h-13.5 sm:gap-3.25 sm:px-7 sm:text-[17.5px]"
           type="submit"
         >
           Enviar mensaje <SiteIcon name="arrow" />
         </button>
-        <p className="fine mt-3.5 text-center text-[13.5px] text-(--muted-2)">
+        <p className="mt-3.5 text-center text-[13.5px] text-(--muted-2)">
           Al enviar aceptas que te contactemos por correo o WhatsApp sobre tu consulta.
         </p>
       </form>
 
-      <div
-        className="success flex flex-col items-center gap-3.5 px-2 py-10 text-center sm:py-14"
-        role="status"
-        tabIndex={-1}
-        hidden={!submitted}
+      <FormSuccess
         ref={successRef}
-      >
-        <span className="success-ic grid size-15 place-items-center rounded-full bg-(--brand-soft) text-(--brand-ink)">
-          <SiteIcon name="check" />
-        </span>
-        <h3 className="text-2xl sm:text-[28px]">¡Listo!</h3>
-        <p className="max-w-[30em] text-[15px] leading-[1.65] text-(--muted)">
-          Gracias, {values.nombre.trim()}. Para terminar, envíanos tu consulta sobre «{values.tipo}»
-          por WhatsApp.
-        </p>
-        <a
-          className="btn btn-primary inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-4.75 text-[14.5px] font-semibold no-underline sm:w-auto"
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <SiteIcon name="whatsapp" /> Continuar en WhatsApp
-        </a>
-        <button
-          className="btn btn-glass inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border px-4.75 text-[14.5px] font-semibold sm:w-auto"
-          type="button"
-          onClick={onReset}
-        >
-          Enviar otro mensaje
-        </button>
-      </div>
+        hidden={!submitted}
+        nombre={values.nombre}
+        tipo={values.tipo}
+        waHref={waHref}
+        onReset={onReset}
+      />
     </Card>
   )
 }

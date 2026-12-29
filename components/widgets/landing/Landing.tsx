@@ -1,4 +1,4 @@
-import { SiteIcon } from '../shared/SiteIcon'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { CAL_DAYS } from './landing.data'
 
 export default function Landing() {

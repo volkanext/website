@@ -1,5 +1,5 @@
 import Badge from '@/components/ui/Badge'
-import { SiteIcon } from '@/components/widgets/InventoryPreview'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { aboutIntro, aboutPillars } from '@/data/about'
 
 export default function AboutIntro() {
@@ -23,8 +23,8 @@ export default function AboutIntro() {
         className="sec relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21"
         aria-label="Quiénes somos"
       >
-        <div className="about grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
-          <div className="about-text reveal grid gap-5 text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-(--muted)">
+        <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
+          <div className="reveal grid gap-5 text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-(--muted)">
             {aboutIntro.paragraphs.map((paragraph) => (
               <p key={paragraph.before}>
                 {paragraph.before}
@@ -38,7 +38,7 @@ export default function AboutIntro() {
             {aboutPillars.map((pillar) => (
               <div key={pillar.title} className="px-5.5 pt-6 pb-6.5">
                 <SiteIcon name={pillar.iconName} />
-                <h2 className="h3 mt-3.25 text-[16.5px] tracking-[-0.02em]">{pillar.title}</h2>
+                <h2 className="mt-3.25 text-[16.5px] tracking-[-0.02em]">{pillar.title}</h2>
                 <p className="mt-1.75 text-[14.5px] leading-[1.55] text-(--muted)">
                   {pillar.description}
                 </p>
