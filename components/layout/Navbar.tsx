@@ -22,10 +22,8 @@ export default function Navbar() {
       return
     }
 
-    const elements = Array.from(document.querySelectorAll<HTMLElement>('.reveal')).filter(
-      (element) => !revealedElements.has(element)
-    )
     root.classList.add('anim')
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -44,8 +42,33 @@ export default function Navbar() {
       },
       { rootMargin: '0px 0px -40px 0px', threshold: 0.05 }
     )
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+
+    const observeReveal = (element: Element) => {
+      if (!element.classList.contains('reveal') || revealedElements.has(element)) return
+      observer.observe(element)
+    }
+
+    const scanReveals = (node: ParentNode) => {
+      if (node instanceof Element) observeReveal(node)
+      node.querySelectorAll('.reveal').forEach(observeReveal)
+    }
+
+    scanReveals(document)
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof Element) scanReveals(node)
+        })
+      }
+    })
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true })
+
+    return () => {
+      mutationObserver.disconnect()
+      observer.disconnect()
+    }
   }, [pathname])
 
   return (
