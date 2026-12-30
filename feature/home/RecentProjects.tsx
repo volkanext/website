@@ -8,7 +8,7 @@ export default function RecentProjects() {
     <section className="sec">
       <div className="sec-head reveal">
         <h2 className="sec-title">
-          Trabajo reciente, <span>con lo que construimos y con qué.</span>
+          Proyectos recientes, <span>construidos desde cero con tecnologias modernas.</span>
         </h2>
       </div>
       <div className="latest reveal">
