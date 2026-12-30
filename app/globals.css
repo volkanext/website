@@ -1,98 +1,21 @@
 @import 'tailwindcss';
 
-@theme {
-  --animate-card-ping: card-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-shine: shine 2.6s ease-in-out infinite;
-  --animate-dot-fill: dot-fill 4s linear forwards;
-  --animate-float: float 4.5s ease-in-out infinite;
-  --animate-card-idle: card-idle 6s ease-in-out infinite;
-
-  @keyframes card-ping {
-    0% {
-      transform: scale(0.55);
-      opacity: 0.7;
-    }
-    80%,
-    100% {
-      transform: scale(1.5);
-      opacity: 0;
-    }
-  }
-
-  @keyframes shine {
-    0% {
-      transform: translateX(-100%);
-    }
-    55%,
-    100% {
-      transform: translateX(220%);
-    }
-  }
-
-  @keyframes dot-fill {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-7px);
-    }
-  }
-
-  @keyframes card-idle {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    25% {
-      transform: translate3d(0, -5px, 0);
-    }
-    75% {
-      transform: translate3d(0, 3px, 0);
-    }
-  }
-}
-
-.site-grid {
-  position: relative;
-  isolation: isolate;
-}
-
-.site-grid::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 32%, transparent 82%);
-  mask-image: radial-gradient(circle at 50% 35%, #000 0%, #000 32%, transparent 82%);
-}
-
-.site-grid::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(680px circle at 82% 22%, rgb(249 115 22 / 0.16), transparent 65%),
-    radial-gradient(560px circle at 12% 88%, rgb(249 115 22 / 0.07), transparent 70%);
-}
-
-::selection {
-  background-color: rgb(249 115 22 / 0.35);
-  color: #fff;
-}
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/carousel.css';
+@import './styles/widget-app.css';
+@import './styles/widget-shop.css';
+@import './styles/widget-inventory.css';
+@import './styles/widget-landing.css';
+@import './styles/sections.css';
+@import './styles/preview-window.css';
+@import './styles/projects.css';
+@import './styles/about.css';
+@import './styles/services.css';
+@import './styles/contact.css';
+@import './styles/footer.css';
+@import './styles/responsive.css';
+@import './styles/effects.css';
+@import './styles/motion.css';
+@import './styles/mobile-nav.css';

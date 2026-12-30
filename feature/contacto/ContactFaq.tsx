@@ -1,39 +1,25 @@
-import { ChevronDown } from 'lucide-react'
-import Badge from '@/components/ui/Badge'
+import { SiteIcon } from '@/components/widgets/InventoryPreview'
 import { contactFaqIntro, contactFaqs } from '@/data/contact'
-
-const FAQ_TITLE_ID = 'contact-faq-title'
 
 export default function ContactFaq() {
   return (
-    <section className="py-10" aria-labelledby={FAQ_TITLE_ID}>
-      <div className="mx-auto max-w-3xl text-center">
-        <Badge>{contactFaqIntro.eyebrow}</Badge>
-        <h2
-          id={FAQ_TITLE_ID}
-          className="mt-5 text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl"
-        >
+    <section className="sec relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21">
+      <div className="sec-head reveal mx-auto mb-8 max-w-195 text-center md:mb-11">
+        <h2 className="sec-title text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
           {contactFaqIntro.titleLead}
-          <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-            {contactFaqIntro.titleAccent}
-          </span>
+          <span>{contactFaqIntro.titleAccent}</span>
         </h2>
       </div>
-
-      <div className="mx-auto mt-10 grid max-w-3xl gap-4">
-        {contactFaqs.map((faq) => (
-          <details
-            key={faq.question}
-            className="group rounded-[20px] border border-white/10 bg-[#111113]/90 px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors open:border-orange-500/25"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-zinc-100 [&::-webkit-details-marker]:hidden">
+      <div className="faq reveal mx-auto w-full">
+        {contactFaqs.map((faq, index) => (
+          <details key={faq.question} name="faq-cont" open={index === 0}>
+            <summary className="cursor-pointer gap-3">
               {faq.question}
-              <ChevronDown
-                aria-hidden="true"
-                className="size-5 shrink-0 text-orange-400 transition-transform group-open:rotate-180"
-              />
+              <span className="pm shrink-0">
+                <SiteIcon name="plus" />
+              </span>
             </summary>
-            <p className="mt-4 text-sm leading-6 text-zinc-400">{faq.answer}</p>
+            <p className="text-pretty">{faq.answer}</p>
           </details>
         ))}
       </div>

@@ -1,35 +1,19 @@
-import Badge from '@/components/ui/Badge'
-import Card from '@/components/ui/Card'
 import { processSteps } from '@/data/about'
-
-const PROCESS_TITLE_ID = 'process-title'
 
 export default function WorkProcess() {
   return (
-    <section className="py-10" aria-labelledby={PROCESS_TITLE_ID}>
-      <div className="mx-auto max-w-3xl text-center">
-        <Badge>Cómo trabajamos</Badge>
-        <h2
-          id={PROCESS_TITLE_ID}
-          className="mt-5 text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl"
-        >
-          Un proceso claro, de la idea al lanzamiento
+    <section className="relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21">
+      <div className="reveal mx-auto mb-9 max-w-195 text-center md:mb-11">
+        <h2 className="text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
+          Un proceso claro, <span>de la idea al lanzamiento.</span>
         </h2>
       </div>
-
-      <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {processSteps.map((step, index) => (
-          <li key={step.title}>
-            <Card className="flex h-full flex-col">
-              <span className="text-xs font-semibold tracking-wider text-orange-400 uppercase">
-                {step.time}
-              </span>
-              <span className="mt-4 grid size-10 place-items-center rounded-full border border-orange-500/25 bg-orange-500/10 text-lg font-bold text-orange-400">
-                {index + 1}
-              </span>
-              <h3 className="mt-4 text-lg font-semibold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{step.description}</p>
-            </Card>
+      <ol className="steps reveal grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+        {processSteps.map((step) => (
+          <li key={step.title} className="min-w-0">
+            <em className="text-[13px] font-semibold text-(--brand-ink) not-italic">{step.time}</em>
+            <h3 className="mt-2 text-xl tracking-[-0.02em]">{step.title}</h3>
+            <p className="mt-2 text-[15px] leading-[1.6] text-(--muted)">{step.description}</p>
           </li>
         ))}
       </ol>

@@ -1,24 +1,19 @@
 import Badge from '@/components/ui/Badge'
 import { projectsIntro } from '@/data/projects'
 
-const PROJECTS_TITLE_ID = 'projects-title'
-
 export default function ProjectsHeader() {
   return (
-    <section className="max-w-3xl py-16 sm:py-20" aria-labelledby={PROJECTS_TITLE_ID}>
-      <Badge>{projectsIntro.eyebrow}</Badge>
-
+    <header className="page-head relative overflow-hidden px-0 pt-12 pb-11 text-center md:pt-18 md:pb-16.5">
+      <Badge staticStyle>{projectsIntro.eyebrow}</Badge>
       <h1
-        id={PROJECTS_TITLE_ID}
-        className="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl"
+        className="page-title mx-auto mt-5 max-w-[16em] text-[clamp(32px,4.7vw,64px)] font-bold tracking-[-0.038em] text-balance md:mt-6"
+        tabIndex={-1}
       >
-        {projectsIntro.titleLead}
-        <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-          {projectsIntro.titleAccent}
-        </span>
+        {projectsIntro.titleLead} <span>{projectsIntro.titleAccent}</span>
       </h1>
-
-      <p className="mt-5 text-lg leading-relaxed text-zinc-400">{projectsIntro.description}</p>
-    </section>
+      <p className="page-sub mx-auto mt-4 max-w-[42em] text-[clamp(16px,1.2vw,18px)] leading-[1.62] text-pretty text-(--muted) md:mt-5">
+        {projectsIntro.description}
+      </p>
+    </header>
   )
 }

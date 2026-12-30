@@ -1,53 +1,52 @@
 import Badge from '@/components/ui/Badge'
-import Card from '@/components/ui/Card'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 import { aboutIntro, aboutPillars } from '@/data/about'
-
-const ABOUT_TITLE_ID = 'about-title'
 
 export default function AboutIntro() {
   return (
-    <section className="py-16 sm:py-20" aria-labelledby={ABOUT_TITLE_ID}>
-      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
-        <div>
-          <Badge>{aboutIntro.eyebrow}</Badge>
+    <>
+      <header className="page-head relative overflow-hidden px-0 pt-12 pb-11 text-center md:pt-18 md:pb-16.5">
+        <Badge staticStyle>{aboutIntro.eyebrow}</Badge>
+        <h1
+          className="page-title mx-auto mt-6 max-w-[16em] text-[clamp(34px,4.7vw,64px)] font-bold tracking-[-0.038em] text-balance"
+          tabIndex={-1}
+        >
+          {aboutIntro.titleLead}
+          <span>{aboutIntro.titleAccent}</span>
+        </h1>
+        <p className="page-sub mx-auto mt-5 max-w-[42em] text-[clamp(16px,1.2vw,18px)] leading-[1.62] text-pretty text-(--muted)">
+          {aboutIntro.lead}
+        </p>
+      </header>
 
-          <h1
-            id={ABOUT_TITLE_ID}
-            className="mt-6 max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl"
-          >
-            {aboutIntro.titleLead}
-            <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-              {aboutIntro.titleAccent}
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">{aboutIntro.lead}</p>
-
-          <div className="mt-4 max-w-2xl space-y-3 text-base leading-7 text-zinc-400">
+      <section
+        className="sec relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21"
+        aria-label="Quiénes somos"
+      >
+        <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
+          <div className="reveal grid gap-5 text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-(--muted)">
             {aboutIntro.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph.before}>
+                {paragraph.before}
+                <strong className="font-semibold text-(--fg)">{paragraph.strong}</strong>
+                {paragraph.after}
+              </p>
+            ))}
+          </div>
+
+          <div className="lines pillars reveal grid grid-cols-1 overflow-hidden rounded-2xl border border-(--c-bd) bg-(image:--c-bg) sm:grid-cols-2">
+            {aboutPillars.map((pillar) => (
+              <div key={pillar.title} className="px-5.5 pt-6 pb-6.5">
+                <SiteIcon name={pillar.iconName} />
+                <h2 className="mt-3.25 text-[16.5px] tracking-[-0.02em]">{pillar.title}</h2>
+                <p className="mt-1.75 text-[14.5px] leading-[1.55] text-(--muted)">
+                  {pillar.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          {aboutPillars.map((pillar) => {
-            const Icon = pillar.icon
-
-            return (
-              <Card key={pillar.title} className="flex items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-                </span>
-                <div>
-                  <h2 className="text-base font-semibold text-white">{pillar.title}</h2>
-                  <p className="mt-1 text-sm leading-6 text-zinc-400">{pillar.description}</p>
-                </div>
-              </Card>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

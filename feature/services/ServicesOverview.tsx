@@ -1,37 +1,35 @@
-import { ArrowRight } from 'lucide-react'
-import Badge from '@/components/ui/Badge'
-import Button from '@/components/ui/Button'
+import Link from 'next/link'
 import { services } from '@/data/services'
-import ServiceCard from './ServiceCard'
+import { SiteIcon } from '@/components/ui/SiteIcon'
 
 export default function ServicesOverview() {
   return (
-    <section className="py-10">
-      <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-5 py-6 text-center">
-        <Badge>LO QUE HACEMOS</Badge>
-        <h1 className="text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
-          Todo lo que tu negocio necesita{' '}
-          <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-            en la web
-          </span>
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
-          Desde una landing que presenta tu negocio hasta un sistema completo para gestionar tu
-          inventario. Tú pones la idea, nosotros el código.
+    <section className="sec relative scroll-mt-19.5 border-t border-(--line) py-19.5 pb-21">
+      <div className="sec-head reveal mx-auto mb-11 max-w-195 text-center">
+        <h2 className="sec-title text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
+          Todo lo que tu negocio necesita <span>para operar en línea.</span>
+        </h2>
+        <p className="sec-sub mx-auto mt-3.75 max-w-[44em] text-[16.5px] leading-[1.62] text-pretty text-(--muted)">
+          Desde una landing que presenta tu marca hasta un sistema completo para tu almacén. Tú
+          conoces el negocio; nosotros lo convertimos en software.
         </p>
       </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {services.slice(0, 3).map((service) => (
-          <ServiceCard key={service.id} service={service} />
+      <div className="lines menu-serv reveal grid overflow-hidden rounded-2xl border border-(--c-bd) bg-(image:--c-bg)">
+        {services.map((service) => (
+          <Link
+            key={service.id}
+            href={`/servicios#serv-${service.id}`}
+            className="relative block px-6.5 py-7 pb-7.5"
+          >
+            <h3 className="flex items-center gap-2.75 text-[18px] tracking-tight">
+              <service.icon className="ic" strokeWidth={1.8} aria-hidden="true" /> {service.title}
+              <SiteIcon name="arrow" className="go ml-auto" />
+            </h3>
+            <p className="mt-2.5 max-w-[30em] text-[15px] leading-[1.55] text-(--muted)">
+              {service.shortDescription}
+            </p>
+          </Link>
         ))}
-      </div>
-
-      <div className="mt-4 flex justify-center">
-        <Button href="/servicios" variant="secondary">
-          Ver todos los servicios
-          <ArrowRight aria-hidden="true" className="size-3" />
-        </Button>
       </div>
     </section>
   )

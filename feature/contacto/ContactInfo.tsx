@@ -1,33 +1,32 @@
-import Card from '@/components/ui/Card'
-import { contactInfo } from '@/data/contact'
+import { contactFree, contactInfo } from '@/data/contact'
 
 export default function ContactInfo() {
   return (
-    <div className="flex h-full flex-col justify-between gap-4" aria-label="Datos de contacto">
-      {contactInfo.map((item) => {
-        const Icon = item.icon
-
-        return (
-          <Card key={item.id} className="flex items-start gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
-              <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-white">{item.label}</h2>
-              {item.href ? (
-                <a
-                  href={item.href}
-                  className="mt-1 block text-sm leading-6 text-zinc-400 underline-offset-4 hover:text-orange-300 hover:underline"
-                >
-                  {item.value}
-                </a>
-              ) : (
-                <p className="mt-1 text-sm leading-6 text-zinc-400">{item.value}</p>
-              )}
+    <div className="reveal">
+      <ul className="contact-list grid">
+        {contactInfo.map((item) => (
+          <li
+            key={item.id}
+            className="flex items-start gap-3.5 border-b border-dashed border-(--line-2) py-4 first:pt-1 sm:items-center sm:gap-4 sm:py-4.75"
+          >
+            <div className="mt-0.5 shrink-0 sm:mt-0">
+              <item.icon className="ic" strokeWidth={1.8} aria-hidden="true" />
             </div>
-          </Card>
-        )
-      })}
+            <div className="min-w-0">
+              <b className="block text-sm font-medium text-(--muted)">{item.label}</b>
+              <span className="text-[15.5px] font-medium wrap-anywhere text-(--fg) sm:text-[16.5px]">
+                {item.value}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-[15px] leading-[1.6] text-pretty text-(--muted) sm:mt-6.5">
+        <b className="mb-1 block text-base font-semibold text-(--fg) sm:text-[16.5px]">
+          {contactFree.title}
+        </b>
+        {contactFree.description}
+      </p>
     </div>
   )
 }

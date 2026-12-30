@@ -1,48 +1,55 @@
+'use client'
+
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
-import Card from '@/components/ui/Card'
-import type { Service } from '@/data/services'
+import { services } from '@/data/services'
+import ServicePanel from './ServicePanel'
+import { useServiceTabs } from './useServiceTabs'
 
-type ServiceCardProps = {
-  service: Service
-}
-
-export default function ServiceCard({ service }: ServiceCardProps) {
-  const Icon = service.icon
+export default function ServiceCard() {
+  const { active, select, onTabKeyDown } = useServiceTabs()
 
   return (
-    <Card className="relative flex h-full min-h-[375px] flex-col">
-      <span className="absolute top-6 right-6 font-mono text-xl font-semibold text-zinc-600">
-        {service.number}
-      </span>
+    <div className="xp reveal grid grid-cols-1 gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-0">
+      <div className="xp-side flex min-w-0 flex-col gap-3.5 py-1 lg:gap-4.5 lg:py-2.5 lg:pr-4">
+        <div
+          className="xp-tabs flex scrollbar-none flex-row gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+          role="tablist"
+          aria-label="Servicios"
+        >
+          {services.map((service, index) => (
+            <button
+              key={service.id}
+              id={`tab-${service.id}`}
+              className="xp-tab shrink-0 whitespace-nowrap lg:shrink lg:whitespace-normal"
+              type="button"
+              role="tab"
+              aria-controls={`serv-${service.id}`}
+              aria-selected={active === service.id}
+              tabIndex={active === service.id ? 0 : -1}
+              onClick={() => select(index)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
+            >
+              <service.icon className="ic" strokeWidth={1.8} aria-hidden="true" />
+              {service.title}
+            </button>
+          ))}
+        </div>
+        <p className="xp-foot text-sm leading-[1.55] text-(--muted)">
+          ¿Tienes otra idea en mente?{' '}
+          <Link
+            className="font-semibold text-(--fg) underline decoration-(--line-2) decoration-dashed underline-offset-3"
+            href="/contacto?tipo=Otro"
+          >
+            Cuéntanosla
+          </Link>
+        </p>
+      </div>
 
-      <span className="mb-4 grid size-12 place-items-center rounded-[12px] border border-orange-500/25 bg-orange-500/10 text-orange-400">
-        <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-      </span>
-
-      <h2 className="text-lg leading-tight font-semibold text-white">{service.title}</h2>
-      <p className="mt-2 text-base leading-6 text-zinc-400">{service.description}</p>
-
-      <ul className="mt-5 space-y-2.5">
-        {service.features.slice(0, 3).map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-sm leading-5 text-zinc-300">
-            <Check
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-orange-400"
-              strokeWidth={2}
-            />
-            <span>{feature}</span>
-          </li>
+      <div className="xp-panels min-w-0">
+        {services.map((service) => (
+          <ServicePanel key={service.id} service={service} active={active === service.id} />
         ))}
-      </ul>
-
-      <Link
-        href={service.ctaHref}
-        className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
-      >
-        {service.ctaText}
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </Link>
-    </Card>
+      </div>
+    </div>
   )
 }

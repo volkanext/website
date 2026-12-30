@@ -1,0 +1,131 @@
+@layer components {
+  /* ============ mejoras: liquid glass + border beam ============ */
+  @property --beam {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  @keyframes beam {
+    to {
+      --beam: 360deg;
+    }
+  }
+
+  /* vidrio líquido */
+  .badge,
+  .btn-glass,
+  .nav,
+  .seg-nav,
+  .card {
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+  }
+  .badge,
+  .btn-glass,
+  .nav,
+  .seg-nav {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  }
+  .badge,
+  .btn-glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.11),
+      rgba(255, 255, 255, 0.02) 45%,
+      rgba(255, 255, 255, 0.07)
+    );
+  }
+  .nav,
+  .seg-nav,
+  .nav a,
+  .seg-nav a,
+  .btn,
+  .k-chip {
+    border-radius: 999px;
+  }
+  .btn {
+    transition:
+      transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+      filter 0.2s,
+      border-color 0.2s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* tarjetas: canto de cristal y luz que sigue al cursor */
+  .card {
+    position: relative;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      var(--c-shadow);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 0%),
+      var(--brand-soft),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  @media (hover: hover) {
+    .card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* border beam */
+  .badge,
+  .plan.feat {
+    position: relative;
+  }
+  .badge::after,
+  .plan.feat::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--beam),
+      transparent 0 70%,
+      var(--brand-2) 86%,
+      var(--brand) 94%,
+      transparent
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam 4.5s linear infinite;
+  }
+  .plan-flag {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+    border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge::after,
+    .plan.feat::after {
+      animation: none;
+    }
+  }
+}

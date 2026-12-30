@@ -1,45 +1,48 @@
-import Badge from '@/components/ui/Badge'
-import Card from '@/components/ui/Card'
+'use client'
+
+import { type CSSProperties, type PointerEvent } from 'react'
+import BrandMark from '@/components/ui/BrandMark'
 import { techStack, techStackIntro } from '@/data/techStack'
 
-const TECH_TITLE_ID = 'tech-stack-title'
-
 export default function TechStackSection() {
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
   return (
-    <section className="py-10" aria-labelledby={TECH_TITLE_ID}>
-      <div className="mx-auto max-w-3xl text-center">
-        <Badge>{techStackIntro.eyebrow}</Badge>
-        <h2
-          id={TECH_TITLE_ID}
-          className="mt-5 text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl"
-        >
+    <section className="relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21">
+      <div className="reveal mx-auto mb-9 max-w-195 text-center md:mb-11">
+        <h2 className="sec-title text-[clamp(26px,3.05vw,43px)] font-bold tracking-[-0.036em] text-balance">
           {techStackIntro.titleLead}
-          <span className="bg-linear-to-r from-amber-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
-            {techStackIntro.titleAccent}
-          </span>
+          <span>{techStackIntro.titleAccent}</span>
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-zinc-400">{techStackIntro.description}</p>
+        <p className="mx-auto mt-3.75 max-w-[44em] text-base leading-[1.62] text-pretty text-(--muted) sm:text-[16.5px]">
+          {techStackIntro.description}
+        </p>
       </div>
-
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {techStack.map((item) => {
-          const Icon = item.icon
-
-          return (
-            <Card key={item.id} className="flex flex-col p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-                </span>
-                <span className="text-[0.7rem] font-semibold tracking-widest text-zinc-500 uppercase">
-                  {item.layer}
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-semibold text-white">{item.name}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{item.description}</p>
-            </Card>
-          )
-        })}
+      <div className="lines stack-grid reveal grid grid-cols-1 overflow-hidden rounded-2xl border border-(--c-bd) bg-(image:--c-bg) sm:grid-cols-2 lg:grid-cols-3">
+        {techStack.map((item, index) => (
+          <div
+            key={item.id}
+            onPointerMove={handlePointerMove}
+            className="stack-cell min-w-0 px-5.5 py-6 sm:px-6.5 sm:py-7"
+            style={{ '--i': index } as CSSProperties}
+          >
+            <span className="stack-ic mb-4 flex flex-wrap items-center gap-3" aria-hidden="true">
+              {item.icon ? (
+                <item.icon strokeWidth={1.8} />
+              ) : (
+                item.brands.map((brand) => <BrandMark key={brand} name={brand} />)
+              )}
+            </span>
+            <h3 className="text-[19px] tracking-[-0.02em] sm:text-xl">{item.name}</h3>
+            <p className="mt-2 text-[15px] leading-[1.6] text-pretty text-(--muted)">
+              {item.description}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   )

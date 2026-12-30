@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, Sparkles, type LucideIcon } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
 
 export type ContactInfoItem = {
   id: string
@@ -6,7 +6,6 @@ export type ContactInfoItem = {
   value: string
   href?: string
   icon: LucideIcon
-  highlighted?: boolean
 }
 
 export type ContactFaq = {
@@ -14,12 +13,14 @@ export type ContactFaq = {
   answer: string
 }
 
+export const WHATSAPP = '51900000000'
+
 export const contactIntro = {
   eyebrow: 'Contacto',
-  titleLead: 'Hablemos de ',
-  titleAccent: 'tu proyecto',
+  titleLead: 'Hablemos ',
+  titleAccent: 'de tu proyecto.',
   description:
-    'Completa el formulario y te respondemos en menos de 24–48 horas hábiles con una propuesta inicial. También puedes escribirnos directo por WhatsApp o correo.'
+    'Completa el formulario y te respondemos en 24–48 horas hábiles con una propuesta inicial. También puedes escribirnos por WhatsApp o correo.'
 } as const
 
 export const contactInfo: ContactInfoItem[] = [
@@ -34,29 +35,27 @@ export const contactInfo: ContactInfoItem[] = [
     id: 'whatsapp',
     label: 'WhatsApp',
     value: '+51 9XX XXX XXX',
-    href: 'https://wa.me/51900000000',
+    href: `https://wa.me/${WHATSAPP}`,
     icon: MessageCircle
   },
   {
     id: 'ubicacion',
     label: 'Ubicación',
-    value: 'Arequipa, Perú · trabajo remoto a todo el mundo',
+    value: 'Arequipa, Perú · trabajo remoto',
     icon: MapPin
   },
   {
     id: 'horario',
     label: 'Horario',
-    value: 'Lunes a viernes · 9:00 – 18:00 (GMT-5)',
+    value: 'Lunes a viernes, 9:00–18:00 (GMT-5)',
     icon: Clock
-  },
-  {
-    id: 'primera-consulta',
-    label: '¿Primera consulta?',
-    value: 'Sin compromiso. Te decimos con sinceridad si podemos ayudarte y cómo.',
-    icon: Sparkles,
-    highlighted: true
   }
 ]
+
+export const contactFree = {
+  title: 'Primera consulta gratis',
+  description: 'Sin compromiso. Te decimos con sinceridad si podemos ayudarte y cómo.'
+} as const
 
 export const projectTypes = [
   'Landing page',
@@ -68,25 +67,25 @@ export const projectTypes = [
 ] as const
 
 export const contactFaqIntro = {
-  eyebrow: 'Antes de escribir',
-  titleLead: 'Quizá tu duda ya está ',
-  titleAccent: 'resuelta'
+  eyebrow: 'Preguntas frecuentes',
+  titleLead: 'Preguntas ',
+  titleAccent: 'frecuentes.'
 } as const
 
 export const contactFaqs: ContactFaq[] = [
   {
-    question: '¿Tengo que saber de tecnología para trabajar con ustedes?',
+    question: '¿Cuánto tiempo tarda la entrega?',
     answer:
-      'Para nada. Nos cuentas tu idea en palabras simples y nosotros nos encargamos del resto: te guiamos en cada decisión con opciones claras y sin tecnicismos innecesarios.'
+      'Una landing suele estar lista en 1–2 semanas; un e-commerce o un sistema de inventario entre 4 y 8 semanas según funciones. Acordamos un cronograma por sprints desde el inicio.'
   },
   {
-    question: '¿Cómo se paga el proyecto?',
+    question: '¿El código es mío?',
     answer:
-      'Acordamos un anticipo para iniciar y el resto en hitos según los sprints. Para proyectos largos podemos dividirlo en cuotas mensuales.'
+      'Sí. Al finalizar el proyecto te entregamos el código fuente, la documentación y las credenciales de los servicios. Todo es tuyo.'
   },
   {
-    question: '¿Qué necesito tener listo antes de empezar?',
+    question: '¿Trabajan con negocios fuera de Arequipa?',
     answer:
-      'Solo tu idea y, si tienes, tu logo e identidad de marca. Si no cuentas con diseño, podemos proponerte una dirección visual sencilla y profesional.'
+      'Sí. Trabajamos 100% remoto con clientes de todo el Perú y del extranjero. Las reuniones son por videollamada y la comunicación diaria por WhatsApp o correo.'
   }
 ]

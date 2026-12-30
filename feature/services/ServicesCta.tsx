@@ -3,19 +3,19 @@ import { servicesCta } from '@/data/serviceFaqs'
 
 export default function ServicesCta() {
   return (
-    <section className="rounded-[20px] border border-white/10 bg-[#111113] bg-linear-to-b from-orange-500/[0.07] to-transparent p-7 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_24px_48px_-28px_rgba(0,0,0,0.85)]">
-      <h2 className="mx-auto max-w-3xl text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl">
-        {servicesCta.titleLead}
-        <span className="text-orange-400">{servicesCta.titleAccent}</span>
+    <section className="sec cta-final relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 text-center md:pt-19.5 md:pb-21">
+      <h2 className="reveal mx-auto max-w-[18em] text-[clamp(28px,3.4vw,46px)] font-bold tracking-[-0.035em] text-balance">
+        {servicesCta.title} <span>{servicesCta.accent}</span>
       </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-zinc-400">
+      <p className="reveal mx-auto mt-4 max-w-[38em] text-base leading-[1.65] text-pretty text-(--muted) sm:text-[17px]">
         {servicesCta.description}
       </p>
-
-      <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button href={servicesCta.primaryHref}>{servicesCta.primaryLabel}</Button>
-        <Button href={servicesCta.secondaryHref} variant="secondary">
-          {servicesCta.secondaryLabel}
+      <div className="hero-actions reveal mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+        <Button href={servicesCta.primary.href} size="lg" showArrow>
+          {servicesCta.primary.label}
+        </Button>
+        <Button href={servicesCta.secondary.href} variant="secondary" size="lg">
+          {servicesCta.secondary.label}
         </Button>
       </div>
     </section>
