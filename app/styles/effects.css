@@ -11,12 +11,11 @@
     }
   }
 
-  /* vidrio líquido */
+  /* vidrio líquido (sin backdrop-filter en .card: fondo ya translúcido y evita repintados) */
   .badge,
   .btn-glass,
   .nav,
-  .seg-nav,
-  .card {
+  .seg-nav {
     -webkit-backdrop-filter: blur(14px) saturate(170%);
     backdrop-filter: blur(14px) saturate(170%);
   }

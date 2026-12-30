@@ -66,7 +66,7 @@ export default function Analytics() {
           <div className="chart-card">
             <div className="chart-head">
               <div>
-                <h4>Total Visitors</h4>
+                <h3>Total Visitors</h3>
                 <p>Total for the last 3 months</p>
               </div>
               <div className="seg">

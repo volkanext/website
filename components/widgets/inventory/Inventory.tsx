@@ -6,7 +6,7 @@ export default function Inventory() {
     <div className="inv">
       <div className="inv-head">
         <div>
-          <h3>Inventario · Almacén Pro</h3>
+          <h2>Inventario · Almacén Pro</h2>
           <p>1,284 SKU · 3 sucursales · actualizado hace 2 min</p>
         </div>
         <span className="search">
@@ -61,9 +61,9 @@ export default function Inventory() {
 
       <div className="inv-extra">
         <div className="card-mini">
-          <h5>
+          <h3>
             Movimientos por sucursal <span>Últimos 6 meses</span>
-          </h5>
+          </h3>
           <div className="bars" aria-hidden="true">
             {INV_BARS.map((height, index) => (
               <i key={index} style={{ height: `${height}%` }} />
@@ -76,9 +76,9 @@ export default function Inventory() {
           </div>
         </div>
         <div className="card-mini">
-          <h5>
+          <h3>
             Reposición sugerida <span>3 alertas</span>
-          </h5>
+          </h3>
           <ul className="alerts">
             {INV_ALERTS.map(([tone, label, units]) => (
               <li key={label}>

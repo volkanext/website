@@ -265,7 +265,7 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .chart-head h4 {
+  .chart-head h3 {
     font-family: var(--font-inter), sans-serif;
     font-size: 13.5px;
     font-weight: 600;

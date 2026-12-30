@@ -100,6 +100,8 @@
   /* secciones */
   .sec {
     @apply relative scroll-mt-19.5 border-t border-[var(--line)] py-19.5 pb-21;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
   }
   .sec-head {
     max-width: 780px;

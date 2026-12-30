@@ -20,7 +20,7 @@ export default function Shop() {
       <div className="shop-body">
         <div className="shop-hero">
           <div>
-            <h3>Viste tu esencia: colección andina hecha a mano.</h3>
+            <h2>Viste tu esencia: colección andina hecha a mano.</h2>
             <p>Prendas de algodón peruano con envío a todo el país y pago con Yape o tarjeta.</p>
             <span className="pill">
               Comprar ahora <SiteIcon name="arrow" />

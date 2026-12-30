@@ -22,7 +22,7 @@ export default function Landing() {
           <span className="eyebrow">
             <i aria-hidden="true" /> Landing de alta conversión
           </span>
-          <h3>Reserva tu mesa y prueba café de altura.</h3>
+          <h2>Reserva tu mesa y prueba café de altura.</h2>
           <p>
             Tostado en Arequipa, atención en barra y delivery en 30 minutos. Página pensada para
             convertir visitas en reservas confirmadas.
@@ -57,9 +57,9 @@ export default function Landing() {
           </div>
         </div>
         <div className="book">
-          <h4>
+          <h3>
             Elige fecha y hora <span>Diciembre</span>
-          </h4>
+          </h3>
           <div className="cal" aria-hidden="true">
             {CAL_DAYS.map((day) => (
               <i

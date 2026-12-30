@@ -69,6 +69,8 @@
     min-height: 0;
     opacity: 0;
     visibility: hidden;
+    content-visibility: hidden;
+    contain-intrinsic-size: auto 560px;
     transform: scale(0.985);
     transition:
       opacity 0.6s ease,
@@ -78,6 +80,7 @@
   .slide.on {
     opacity: 1;
     visibility: visible;
+    content-visibility: visible;
     transform: none;
   }
   .slide {
