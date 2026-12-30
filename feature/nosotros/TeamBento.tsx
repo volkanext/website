@@ -1,38 +1,7 @@
 import Card from '@/components/ui/Card'
 import { teamAreas } from '@/data/about'
 import BackendVisual from './BackendVisual'
-
-function FrontendVisual() {
-  return (
-    <div className="visual" aria-hidden="true">
-      <div className="kit">
-        <div>
-          <span className="k-btn k-primary">Comprar ahora</span>
-          <span className="k-btn">Ver más</span>
-          <span className="k-toggle">
-            <i />
-          </span>
-        </div>
-        <div className="k-input">
-          tucorreo@empresa.com
-          <i />
-        </div>
-        <div>
-          <span className="k-chip on">Todos</span>
-          <span className="k-chip">Web</span>
-          <span className="k-chip">Móvil</span>
-          <span className="k-chip">+2</span>
-        </div>
-        <div className="k-devices">
-          <span className="d1" />
-          <span className="d2" />
-          <span className="d3" />
-          <em>Responsive en 3 tamaños</em>
-        </div>
-      </div>
-    </div>
-  )
-}
+import FrontendVisual from './FrontendVisual'
 
 export default function TeamBento() {
   return (

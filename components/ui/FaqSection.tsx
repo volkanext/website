@@ -25,7 +25,9 @@ export default function FaqSection({ titleLead, titleAccent, group, items }: Faq
                 <SiteIcon name="plus" />
               </span>
             </summary>
-            <p className="text-pretty">{faq.answer}</p>
+            <div className="faq-body">
+              <p className="text-pretty">{faq.answer}</p>
+            </div>
           </details>
         ))}
       </div>

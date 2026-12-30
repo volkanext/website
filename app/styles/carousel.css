@@ -7,6 +7,15 @@
     margin-inline: auto;
     padding-bottom: 54px;
   }
+  /* escritorio: la vista previa crece en proporción, sin cambiar su composición */
+  @media (min-width: 1200px) {
+    .showcase {
+      max-width: 1100px;
+    }
+    .win {
+      zoom: 1.25;
+    }
+  }
   .cap {
     display: flex;
     align-items: center;

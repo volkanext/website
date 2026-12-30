@@ -1,0 +1,245 @@
+@layer components {
+  /* ---------- nosotros: interfaz viva (ciclo de 8 s) ---------- */
+  .kit-live .k-primary {
+    animation: k-press 8s ease infinite;
+  }
+  .kit-live .k-toggle {
+    animation: k-track 8s ease infinite;
+  }
+  .kit-live .k-toggle i {
+    animation: k-knob 8s ease infinite;
+  }
+  .kit-live .k-typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: k-type 8s steps(20) infinite;
+  }
+  .kit-live .k-chip {
+    animation: k-chip 8s ease infinite;
+  }
+  .kit-live .k-devices span:not(em) {
+    animation: k-device 4s ease infinite;
+  }
+  .kit-live .k-chip:nth-child(2) {
+    animation-delay: 2s;
+  }
+  .kit-live .k-chip:nth-child(3) {
+    animation-delay: 4s;
+  }
+  .kit-live .k-chip:nth-child(4) {
+    animation-delay: 6s;
+  }
+  .kit-live .k-devices .d2 {
+    animation-delay: 0.6s;
+  }
+  .kit-live .k-devices .d3 {
+    animation-delay: 1.2s;
+  }
+  @keyframes k-press {
+    10%,
+    18% {
+      box-shadow: 0 0 0 4px var(--brand-soft);
+    }
+    14% {
+      scale: 0.94;
+    }
+  }
+  @keyframes k-track {
+    40%,
+    70% {
+      background-color: var(--surface-3);
+    }
+  }
+  @keyframes k-knob {
+    40%,
+    70% {
+      translate: -17px 0;
+    }
+  }
+  /* max-width (no width): nunca recorta, sea cual sea la tipografía */
+  @keyframes k-type {
+    0%,
+    8% {
+      max-width: 0;
+    }
+    45%,
+    100% {
+      max-width: 22ch;
+    }
+  }
+  @keyframes k-chip {
+    0%,
+    22% {
+      background-color: var(--brand-soft);
+      border-color: rgba(245, 138, 34, 0.5);
+      color: var(--brand-ink);
+    }
+    28%,
+    100% {
+      background-color: transparent;
+      border-color: var(--line-2);
+      color: var(--muted);
+    }
+  }
+  @keyframes k-device {
+    15%,
+    35% {
+      border-color: var(--brand-2);
+      background-color: var(--brand-soft);
+      translate: 0 -3px;
+    }
+  }
+
+  /* ---------- servicios: vistas previas animadas ---------- */
+  .xp-panel .pv-chart i {
+    transform-origin: bottom;
+    animation: m-grow 4s ease-in-out infinite;
+  }
+  .xp-panel .pv-kpis span,
+  .xp-panel .pv-cards span {
+    animation: m-glow 6s ease infinite;
+  }
+  .xp-panel .pv-rows p {
+    animation: m-scan 6s ease infinite;
+  }
+  .xp-panel .pv-rows u {
+    animation: m-pulse 2s ease-in-out infinite;
+  }
+  .xp-panel .pv-banner s,
+  .xp-panel .pv-land > s svg {
+    animation: m-float 4s ease-in-out infinite;
+  }
+  .xp-panel .pv-land .big,
+  .xp-panel .pv-banner i {
+    transform-origin: left;
+    animation: m-write 6s ease infinite;
+  }
+  .xp-panel :is(.pv-land, .pv-banner) u {
+    animation: m-ring 2s ease-out infinite;
+  }
+  .xp-panel .pv-land > s {
+    animation: m-halo 4s ease-in-out infinite;
+  }
+  .xp-panel .pv-up small i {
+    animation: m-wave 3s ease infinite;
+  }
+  .xp-panel .pv-up p {
+    animation: m-glow 6s ease infinite;
+  }
+  .xp-panel :is(.pv-chart i, .pv-kpis span, .pv-cards span, .pv-rows p, .pv-up p):nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  .xp-panel :is(.pv-chart i, .pv-kpis span, .pv-cards span, .pv-rows p, .pv-up p):nth-child(3) {
+    animation-delay: 0.8s;
+  }
+  .xp-panel :is(.pv-chart i, .pv-rows p):nth-child(4) {
+    animation-delay: 1.2s;
+  }
+  .xp-panel .pv-chart i:nth-child(n + 5) {
+    animation-delay: 1.6s;
+  }
+  .xp-panel .pv-chart i:nth-child(n + 7) {
+    animation-delay: 2s;
+  }
+  .xp-panel .pv-up small i:nth-child(3n + 2) {
+    animation-delay: 0.2s;
+  }
+  .xp-panel .pv-up small i:nth-child(3n) {
+    animation-delay: 0.4s;
+  }
+  /* los paneles ocultos no animan */
+  .xp-panel:not(.on) .pv * {
+    animation-play-state: paused !important;
+  }
+  @keyframes m-grow {
+    50% {
+      transform: scaleY(0.6);
+    }
+  }
+  @keyframes m-glow {
+    8%,
+    22% {
+      border-color: rgba(251, 146, 60, 0.7);
+      box-shadow: 0 0 20px -4px rgba(249, 115, 22, 0.6);
+    }
+    35% {
+      border-color: var(--line);
+      box-shadow: none;
+    }
+  }
+  @keyframes m-scan {
+    8%,
+    20% {
+      background-color: var(--brand-soft);
+    }
+    32% {
+      background-color: transparent;
+    }
+  }
+  @keyframes m-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes m-float {
+    50% {
+      translate: 0 -5px;
+    }
+  }
+  @keyframes m-write {
+    0% {
+      transform: scaleX(0.15);
+    }
+    25%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes m-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(245, 138, 34, 0.7);
+    }
+    100% {
+      box-shadow: 0 0 0 10px rgba(245, 138, 34, 0);
+    }
+  }
+  @keyframes m-halo {
+    50% {
+      box-shadow: 0 0 34px -4px rgba(249, 115, 22, 0.65);
+    }
+  }
+  @keyframes m-wave {
+    10% {
+      scale: 1 1.35;
+      filter: brightness(1.8);
+    }
+    25% {
+      scale: 1;
+    }
+  }
+
+  /* ---------- acordeones: apertura y cierre ---------- */
+  .faq details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .faq-body {
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq details::details-content {
+      transition: none;
+    }
+  }
+}
