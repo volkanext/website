@@ -47,7 +47,7 @@ export default function TeamBento() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4.5 lg:grid-cols-2">
         {teamAreas.map((area) => (
           <Card className="reveal min-w-0 p-3 pb-7" key={area.id}>
             {area.variant === 'backend' ? <BackendVisual /> : <FrontendVisual />}

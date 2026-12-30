@@ -35,7 +35,7 @@ export default function BackendVisual() {
   return (
     <div className="visual h-auto min-h-[232px]" aria-hidden="true">
       <div className="flow">
-        <div className="flex w-full flex-col items-center gap-2 lg:flex-row lg:justify-center lg:gap-0">
+        <div className="flex w-full flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-0">
           {FLOW_STEPS.map((step, index) => {
             const isDone = index < activeStep
             const isActive = index === activeStep
@@ -54,15 +54,15 @@ export default function BackendVisual() {
               <Fragment key={step.title}>
                 <div
                   data-active={isActive}
-                  className={`flow-beam relative flex w-full min-w-0 items-center gap-3 rounded-xl border bg-[#121215] px-4 py-3 transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:w-auto lg:flex-1 lg:gap-1.5 lg:px-2 lg:py-2.5 ${stateClass}`}
+                  className={`flow-beam relative flex w-full min-w-0 items-center gap-3 rounded-xl border bg-[#121215] px-4 py-3 transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-auto sm:flex-1 sm:gap-1.5 sm:px-2 sm:py-2.5 ${stateClass}`}
                 >
-                  <span className="relative grid size-9 shrink-0 place-items-center rounded-lg border border-white/5 bg-white/[0.03] lg:size-6">
+                  <span className="relative grid size-9 shrink-0 place-items-center rounded-lg border border-white/5 bg-white/[0.03] sm:size-6">
                     <SiteIcon
                       name={step.icon}
                       className={`transition-[color,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${iconClass}`}
                     />
                     <span
-                      className={`absolute -right-1.5 -bottom-1.5 grid size-4 place-items-center rounded-full bg-emerald-500 text-zinc-950 shadow transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:-right-1 lg:-bottom-1 lg:size-3.5 ${
+                      className={`absolute -right-1.5 -bottom-1.5 grid size-4 place-items-center rounded-full bg-emerald-500 text-zinc-950 shadow transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:-right-1 sm:-bottom-1 sm:size-3.5 ${
                         isDone ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
                       }`}
                     >
@@ -70,16 +70,16 @@ export default function BackendVisual() {
                     </span>
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] leading-tight font-semibold text-zinc-100 lg:text-[11px]">
+                    <span className="block text-[13px] leading-tight font-semibold text-zinc-100 sm:text-[11px]">
                       {step.title}
                     </span>
-                    <span className="block text-[11px] leading-tight text-zinc-500 transition-colors duration-700 lg:text-[9.5px]">
+                    <span className="block text-[11px] leading-tight text-zinc-500 transition-colors duration-700 sm:text-[9.5px]">
                       {step.subtitle}
                     </span>
                   </span>
                 </div>
                 {index < FLOW_STEPS.length - 1 && (
-                  <span className="relative mx-auto h-3 w-[1.5px] shrink-0 overflow-hidden rounded-full bg-zinc-800 lg:mx-0 lg:h-[1.5px] lg:w-2.5">
+                  <span className="relative mx-auto h-3 w-[1.5px] shrink-0 overflow-hidden rounded-full bg-zinc-800 sm:mx-0 sm:h-[1.5px] sm:w-2.5">
                     <span
                       className={`absolute inset-0 bg-orange-500/80 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isDone ? 'opacity-100' : 'opacity-0'

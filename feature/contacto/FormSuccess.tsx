@@ -31,7 +31,8 @@ export default function FormSuccess({
       </span>
       <h3 className="text-2xl sm:text-[28px]">¡Listo!</h3>
       <p className="max-w-[30em] text-[15px] leading-[1.65] text-(--muted)">
-        Gracias, {nombre.trim()}. Para terminar, envíanos tu consulta sobre «{tipo}» por WhatsApp.
+        Gracias, {nombre.trim()}. Confirma el envío de tu consulta sobre «{tipo}» en WhatsApp. Si no
+        se abrió, usa el botón.
       </p>
       <a
         className="btn btn-primary inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border border-transparent px-4.75 text-[14.5px] font-semibold no-underline sm:w-auto"
@@ -39,7 +40,7 @@ export default function FormSuccess({
         target="_blank"
         rel="noopener noreferrer"
       >
-        <SiteIcon name="whatsapp" /> Continuar en WhatsApp
+        <SiteIcon name="whatsapp" /> Abrir WhatsApp
       </a>
       <button
         className="btn btn-glass inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[10px] border px-4.75 text-[14.5px] font-semibold sm:w-auto"

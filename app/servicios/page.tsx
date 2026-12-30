@@ -8,12 +8,14 @@ import { serviceFaqs, servicesCta, servicesFaqIntro } from '@/data/serviceFaqs'
 import { servicesIntro } from '@/data/services'
 import BenefitsRow from '@/feature/services/BenefitsRow'
 import ModalitiesSection from '@/feature/services/ModalitiesSection'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Servicios — Volkanext',
+export const metadata: Metadata = pageMetadata({
+  title: 'Servicios de desarrollo web y software a medida | Volkanext',
   description:
-    'Web apps a medida, e-commerce, gestores de inventario, landing pages, integraciones y soporte. Modalidades y stack moderno.'
-}
+    'Web apps a medida, e-commerce, gestores de inventario, landing pages, integraciones y soporte. Modalidades y stack moderno.',
+  path: '/servicios'
+})
 
 export default function Servicios() {
   return (

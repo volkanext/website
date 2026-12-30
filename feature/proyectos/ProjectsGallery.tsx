@@ -8,10 +8,17 @@ import YearFilter from './YearFilter'
 
 export default function ProjectsGallery() {
   const searchParams = useSearchParams()
-  const { year, page, total, slice, count } = getArchivePage(
-    searchParams.get('anio') ?? '',
-    searchParams.get('pagina') ?? '1'
+
+  return (
+    <ProjectsArchive
+      anio={searchParams.get('anio') ?? ''}
+      pagina={searchParams.get('pagina') ?? '1'}
+    />
   )
+}
+
+export function ProjectsArchive({ anio = '', pagina = '1' }) {
+  const { year, page, total, slice, count } = getArchivePage(anio, pagina)
 
   return (
     <section

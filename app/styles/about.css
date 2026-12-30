@@ -109,7 +109,7 @@
       opacity: 0;
     }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 640px) {
     .flow-spark {
       background: linear-gradient(90deg, transparent, rgba(255, 196, 125, 0.95), transparent);
       animation-name: flow-spark-x;
