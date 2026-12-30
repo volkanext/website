@@ -54,6 +54,9 @@
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+  }
+  /* solo anima el paso activo: los ocultos también repintaban */
+  .flow-beam[data-active='true']::before {
     animation: beam 3.2s linear infinite;
   }
   .flow-beam::after {

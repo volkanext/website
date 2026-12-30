@@ -1,3 +1,4 @@
+import Beam from '@/components/ui/Beam'
 import Card from '@/components/ui/Card'
 import { SiteIcon } from '@/components/ui/SiteIcon'
 import { modalities } from '@/data/services'
@@ -23,6 +24,7 @@ export default function ModalitiesSection() {
             key={plan.name}
             className={`plan reveal flex min-w-0 flex-col p-5.5 md:p-4.5 lg:p-6 ${plan.featured ? 'feat' : ''}`.trim()}
           >
+            {plan.featured && <Beam />}
             {plan.featured && <span className="plan-flag">Recomendado</span>}
             <h3 className="text-[22px] tracking-[-0.02em] md:text-xl lg:text-2xl">{plan.name}</h3>
             <p className="mt-2 text-[14.5px] text-pretty text-(--muted)">{plan.sub}</p>

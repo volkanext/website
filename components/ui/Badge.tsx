@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { type ComponentProps, type ReactNode } from 'react'
+import Beam from './Beam'
 
 type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
   children: ReactNode
@@ -20,6 +21,7 @@ export default function Badge({
     <>
       {showDot && <i className="dot" aria-hidden="true" />}
       {children}
+      <Beam />
     </>
   )
   const classes =
