@@ -1,0 +1,214 @@
+@layer components {
+  /* ============ barra de tecnologías ============ */
+  .stack {
+    border-top: 1px solid var(--line);
+    padding: 34px 0 44px;
+    text-align: center;
+  }
+  .stack p {
+    font-size: 12.5px;
+    color: var(--muted-2);
+  }
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 30px;
+    margin-top: 20px;
+  }
+  .tech li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #9c9ca4;
+    transition: color 0.2s;
+  }
+  .tech li:hover {
+    color: var(--fg-2);
+  }
+  .tech svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+
+  /* ==================== páginas ==================== */
+  .skip {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 90;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+
+  /* cabecera de página: mismo esquema centrado y resplandor del hero */
+  .page-head {
+    isolation: isolate;
+  }
+  .page-head::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -100px calc(-1 * var(--pad)) 0;
+    background:
+      radial-gradient(ellipse 640px 300px at 50% 108%, rgba(196, 106, 42, 0.24), transparent 72%),
+      radial-gradient(ellipse 460px 340px at 84% 26%, rgba(120, 60, 20, 0.16), transparent 70%),
+      radial-gradient(ellipse 420px 320px at 14% 40%, rgba(90, 48, 18, 0.14), transparent 72%);
+  }
+  .page-head::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -1px;
+    height: 1px;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, rgba(246, 138, 34, 0.55), transparent);
+  }
+  .page-title {
+    margin: 26px auto 0;
+  }
+  .page-title span,
+  .sec-title span {
+    background: var(--title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .page-title:focus,
+  .hero-title:focus {
+    outline: none;
+  }
+  .page-sub {
+    margin: 20px auto 0;
+  }
+
+  /* secciones */
+  .sec {
+    @apply relative scroll-mt-19.5 border-t border-[var(--line)] py-19.5 pb-21;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+  .sec-head {
+    max-width: 780px;
+    margin: 0 auto 44px;
+    text-align: center;
+  }
+  .sec-title {
+    font-size: clamp(26px, 3.05vw, 43px);
+    font-weight: 700;
+    letter-spacing: -0.036em;
+    text-wrap: balance;
+  }
+  .sec-sub {
+    margin: 15px auto 0;
+  }
+  .sec-more {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .card {
+    border: 1px solid var(--c-bd);
+    background: var(--c-bg);
+  }
+
+  /* panel único dividido por líneas discontinuas, como el marco del sitio */
+  .lines {
+    border: 1px solid var(--c-bd);
+    background: var(--c-bg);
+  }
+  .lines > * {
+    margin: 0 -1px -1px 0;
+    border-right: 1px dashed var(--line-2);
+    border-bottom: 1px dashed var(--line-2);
+    min-width: 0;
+  }
+
+  /* ---------- inicio: servicios ---------- */
+  .menu-serv {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .menu-serv a {
+    transition: background 0.2s;
+  }
+  .menu-serv a:hover {
+    background: var(--brand-soft);
+  }
+  .menu-serv a:focus-visible {
+    outline-offset: -4px;
+    border-radius: 12px;
+  }
+  .menu-serv h3 .ic {
+    width: 20px;
+    height: 20px;
+    color: var(--brand-ink);
+  }
+  .menu-serv h3 .go {
+    width: 17px;
+    height: 17px;
+    color: var(--muted-2);
+    transition:
+      transform 0.2s,
+      color 0.2s;
+  }
+  .menu-serv a:hover .go {
+    transform: translateX(4px);
+    color: var(--fg);
+  }
+
+  /* ---------- cifras ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat {
+    padding: 4px 26px;
+    border-left: 1px dashed var(--line-2);
+  }
+  .stat:first-child {
+    border-left: 0;
+  }
+  .stat span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .stat b {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(34px, 3.6vw, 50px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .stat b em {
+    font-style: normal;
+    font-size: 18px;
+    color: var(--muted-2);
+    letter-spacing: -0.02em;
+    margin-left: 5px;
+  }
+  .stat p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+}

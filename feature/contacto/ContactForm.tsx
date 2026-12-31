@@ -4,23 +4,15 @@ import Card from '@/components/ui/Card'
 import { SiteIcon } from '@/components/ui/SiteIcon'
 import { projectTypes } from '@/data/contact'
 import FormSuccess from './FormSuccess'
-import { MESSAGE_MAX, useContactForm } from './useContactForm'
-
-function formatPeruvianPhone(raw: string): string {
-  // Quita el +51 si lo pegan y deja solo hasta 9 dígitos
-  const digits = raw
-    .replace(/^\+?51\s*/, '')
-    .replace(/\D/g, '')
-    .slice(0, 9)
-  // Agrupa visualmente en bloques de 3: "987 654 321"
-  return digits.replace(/(\d{3})(?=\d)/g, '$1 ').trim()
-}
+import { useContactForm } from './useContactForm'
+import { formatPeruvianPhone, stripCountryCode } from '@/lib/format'
+import { MESSAGE_MAX, MESSAGE_MIN } from '@/lib/validators'
 
 export default function ContactForm({ initialTipo = '' }: { initialTipo?: string }) {
   const { values, errors, submitted, successRef, waHref, onChange, onBlur, onSubmit, onReset } =
     useContactForm(initialTipo)
 
-  const localPhone = values.telefono.replace(/^\+?51\s*/, '')
+  const localPhone = stripCountryCode(values.telefono)
 
   const handlePhoneChange = (rawValue: string) => {
     const formatted = formatPeruvianPhone(rawValue)
@@ -168,7 +160,7 @@ export default function ContactForm({ initialTipo = '' }: { initialTipo?: string
             {values.mensaje.length}/{MESSAGE_MAX}
           </span>
           <span className="err" id="e-msg">
-            Escribe al menos un par de líneas (10 caracteres).
+            Escribe al menos un par de líneas ({MESSAGE_MIN} caracteres).
           </span>
         </div>
 

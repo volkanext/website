@@ -1,0 +1,110 @@
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  --color-bg: #09090b;
+  --color-fg: #fafafa;
+  --color-fg-2: #d4d4d8;
+  --color-muted: #a1a1aa;
+  --color-muted-2: #8a8a94;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-2: rgba(255, 255, 255, 0.15);
+  --color-brand: #ffc47d;
+  --color-brand-2: #f58a22;
+  --color-brand-soft: rgba(246, 183, 107, 0.13);
+  --color-brand-ink: #f6b76b;
+  --color-surface: #0e0e11;
+  --color-surface-2: #141418;
+  --color-surface-3: #1c1c21;
+  --color-ok: #34d399;
+  --color-bad: #f87171;
+}
+
+/* Volkanext · estilos del sitio paginado.
+   1) base, encabezado, hero y carrusel   2) páginas   3) adaptación del carrusel */
+
+@layer base {
+  :root {
+    --gutter: 22px;
+    --pad: 13px;
+    --max: 1280px;
+    --bg: #09090b;
+    --fg: #fafafa;
+    --fg-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --muted-2: #8a8a94;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.15);
+    --brand: #ffc47d;
+    --brand-2: #f58a22;
+    --brand-soft: rgba(246, 183, 107, 0.13);
+    --brand-ink: #f6b76b;
+    --on-brand: #1c1206;
+    --ok: #34d399;
+    --bad: #f87171;
+    --c-on: rgba(255, 255, 255, 0.075);
+    --field-bd: rgba(255, 255, 255, 0.2);
+    --surface: #0e0e11;
+    --surface-2: #141418;
+    --surface-3: #1c1c21;
+    --title: linear-gradient(96deg, #fff 0%, #fff 42%, #8b8b93 100%);
+    --c-bd: rgba(255, 255, 255, 0.085);
+    --c-bd-2: rgba(255, 255, 255, 0.16);
+    --c-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    --c-bg-soft: rgba(255, 255, 255, 0.028);
+    --dot: rgba(255, 255, 255, 0.26);
+    --c-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family:
+      var(--font-inter),
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul,
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .ic {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+}

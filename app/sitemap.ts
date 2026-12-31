@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next'
+import { mainNavigation } from '@/data/navigation'
 import { SITE_URL } from '@/lib/seo'
 
-const PATHS = ['', '/nosotros', '/servicios', '/proyectos', '/contacto']
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((path) => ({ url: `${SITE_URL}${path}` }))
+  return mainNavigation.map(({ href }) => ({ url: `${SITE_URL}${href === '/' ? '' : href}` }))
 }

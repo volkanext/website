@@ -1,4 +1,5 @@
-import { BRAND_PATHS, type TechBrand } from './brandPaths'
+import { BRAND_PATHS } from '@/assets/icons/brandPaths'
+import type { TechBrand } from '@/types/tech'
 
 export default function BrandMark({ name }: { name: TechBrand }) {
   return (

@@ -3,14 +3,9 @@
 import { type FormEvent, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { WHATSAPP, projectTypes } from '@/data/contact'
-
-export type FieldName = 'nombre' | 'email' | 'telefono' | 'tipo' | 'mensaje'
-type FormValues = Record<FieldName, string>
-type FormErrors = Record<FieldName, boolean>
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-
-export const MESSAGE_MAX = 1000
+import { validateField } from '@/lib/validators'
+import { buildWaHref } from '@/lib/whatsapp'
+import type { FieldName, FormErrors, FormValues } from '@/types/contact'
 
 const FIELD_IDS: Record<FieldName, string> = {
   nombre: 'f-nombre',
@@ -34,36 +29,6 @@ const EMPTY_ERRORS: FormErrors = {
   telefono: false,
   tipo: false,
   mensaje: false
-}
-
-function validateField(name: FieldName, raw: string): boolean {
-  const value = raw.trim()
-  if (name === 'nombre') return value.length > 0
-  if (name === 'email') return EMAIL_RE.test(value)
-  if (name === 'telefono') {
-    if (!value) return true // Sigue siendo opcional
-    const digits = value.replace(/\D/g, '')
-    // Valida "51" + 9 dígitos empezando en 9 (ej. 51987654321)
-    return /^519\d{8}$/.test(digits)
-  }
-  if (name === 'tipo') return value.length > 0
-  return value.length >= 10
-}
-
-function buildWaMessage({ nombre, email, telefono, tipo, mensaje }: FormValues): string {
-  return [
-    `Hola Volkanext, soy ${nombre.trim()}.`,
-    `Me interesa: ${tipo}.`,
-    mensaje.trim(),
-    `Correo: ${email.trim()}`,
-    telefono.trim() && `Teléfono: ${telefono.trim()}`
-  ]
-    .filter(Boolean)
-    .join('\n')
-}
-
-function buildWaHref(values: FormValues): string {
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildWaMessage(values))}`
 }
 
 export function useContactForm(initialTipo = '') {
@@ -104,7 +69,7 @@ export function useContactForm(initialTipo = '') {
       return
     }
 
-    window.open(buildWaHref(values), '_blank', 'noopener,noreferrer')
+    window.open(buildWaHref(WHATSAPP, values), '_blank', 'noopener,noreferrer')
     flushSync(() => setSubmitted(true))
     successRef.current?.focus()
   }
@@ -118,7 +83,7 @@ export function useContactForm(initialTipo = '') {
     document.getElementById(FIELD_IDS.nombre)?.focus()
   }
 
-  const waHref = buildWaHref(values)
+  const waHref = buildWaHref(WHATSAPP, values)
 
   return { values, errors, submitted, successRef, waHref, onChange, onBlur, onSubmit, onReset }
 }

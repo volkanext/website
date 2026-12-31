@@ -22,6 +22,21 @@ bun dev
 
 Una vez iniciado, abre la dirección que aparezca en la terminal para ver el sitio en el navegador.
 
+## Estructura del proyecto
+
+| Carpeta       | Contenido                                                              |
+| ------------- | ---------------------------------------------------------------------- |
+| `app/`        | Rutas, layout y metadatos de Next.js.                                  |
+| `feature/`    | Componentes y hooks propios de cada sección del sitio.                 |
+| `components/` | Componentes reutilizables: `layout/`, `ui/` y `widgets/`.              |
+| `data/`       | Contenido del sitio (textos, proyectos, servicios).                    |
+| `lib/`        | Funciones auxiliares, formateadores, validadores, SEO y fuentes.       |
+| `types/`      | Tipos de TypeScript compartidos. Las props privadas van en su archivo. |
+| `assets/`     | Estilos globales e iconos que se importan desde el código.             |
+
+No hay carpeta `context/` porque el sitio no tiene estado global compartido. Créala solo cuando
+dos o más componentes alejados necesiten el mismo estado (por ejemplo, sesión o carrito).
+
 ## Convención para los commits
 
 Cada commit debe comenzar con el tipo de cambio seguido de una descripción breve y clara.

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { SiteIcon } from '@/components/ui/SiteIcon'
 import { Shot } from '@/components/widgets/preview-art/Shot'
-import type { Service } from '@/data/services'
+import type { Service } from '@/types/service'
 
 function deliveryLabel(delivery: string) {
   if (delivery === 'Mensual') return 'Modalidad'

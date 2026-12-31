@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import type { Project } from '@/data/projects'
+import type { Project } from '@/types/project'
 import ProjectStatusBadge from './ProjectStatusBadge'
 
 /** Marco de la tarjeta: muestra la imagen del proyecto o, si aún no hay, su nombre. */

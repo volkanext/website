@@ -10,5 +10,5 @@
   "endOfLine": "lf",
   "plugins": ["prettier-plugin-tailwindcss"],
   "tailwindFunctions": ["cn", "cva"],
-  "tailwindStylesheet": "./app/globals.css"
+  "tailwindStylesheet": "./assets/styles/globals.css"
 }

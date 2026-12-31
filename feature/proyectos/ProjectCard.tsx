@@ -1,23 +1,11 @@
-import { MONTHS, type Project } from '@/data/projects'
+import { PROJECT_STATUS_LABEL, formatProjectDate } from '@/lib/format'
+import { externalUrl } from '@/lib/urls'
+import type { Project } from '@/types/project'
 import { SiteIcon } from '@/components/ui/SiteIcon'
 import ProjectImage from './ProjectImage'
 
 type ProjectCardProps = {
   project: Project
-}
-
-function formattedDate(fecha: string) {
-  const [year, month] = fecha.split('-')
-  return `${MONTHS[Number(month) - 1]} ${year}`
-}
-
-function externalUrl(url: string) {
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`
-}
-
-const STATUS_TEXT: Record<Project['estado'], string> = {
-  desplegado: 'desplegado',
-  'en-desarrollo': 'en desarrollo'
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
@@ -27,7 +15,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         href={externalUrl(project.url)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Visitar ${project.title} (${STATUS_TEXT[project.estado]})`}
+        aria-label={`Visitar ${project.title} (${PROJECT_STATUS_LABEL[project.estado].toLowerCase()})`}
       >
         <ProjectImage project={project} />
       </a>
@@ -35,7 +23,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <p className="entry-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-(--muted)">
           <b className="font-semibold text-(--brand-ink)">{project.type}</b>
           <i aria-hidden="true" className="size-1 shrink-0 rounded-full bg-(--muted-2)" />
-          <time dateTime={project.fecha}>{formattedDate(project.fecha)}</time>
+          <time dateTime={project.fecha}>{formatProjectDate(project.fecha)}</time>
         </p>
         <h3 className="mt-2 text-xl tracking-[-0.02em] text-balance sm:text-[25px]">
           {project.title}

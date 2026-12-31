@@ -1,6 +1,5 @@
 import Button from './Button'
-
-type CtaLink = { href: string; label: string }
+import type { CtaLink } from '@/types/content'
 
 type CtaSectionProps = {
   title: string

@@ -1,17 +1,4 @@
-export type ProjectStatus = 'desplegado' | 'en-desarrollo'
-
-export interface Project {
-  id: string
-  type: string
-  title: string
-  description: string
-  stack: string[]
-  result: string
-  fecha: string
-  url: string
-  imagen?: string
-  estado: ProjectStatus
-}
+import type { Project } from '@/types/project'
 
 export const projectsIntro = {
   eyebrow: 'Proyectos',
@@ -47,21 +34,6 @@ export const projects: Project[] = [
     estado: 'en-desarrollo'
   }
 ]
-
-export const MONTHS = [
-  'Enero',
-  'Febrero',
-  'Marzo',
-  'Abril',
-  'Mayo',
-  'Junio',
-  'Julio',
-  'Agosto',
-  'Septiembre',
-  'Octubre',
-  'Noviembre',
-  'Diciembre'
-] as const
 
 export const sortedProjects = [...projects].sort((a, b) => b.fecha.localeCompare(a.fecha))
 

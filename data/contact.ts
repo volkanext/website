@@ -1,17 +1,6 @@
-import { Clock, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
-
-export type ContactInfoItem = {
-  id: string
-  label: string
-  value: string
-  href?: string
-  icon: LucideIcon
-}
-
-export type ContactFaq = {
-  question: string
-  answer: string
-}
+import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
+import type { ContactInfoItem } from '@/types/contact'
+import type { FaqItem } from '@/types/content'
 
 export const WHATSAPP = '51921671101'
 export const EMAIL = 'volkanext@hotmail.com'
@@ -28,7 +17,7 @@ export const contactInfo: ContactInfoItem[] = [
   {
     id: 'correo',
     label: 'Correo',
-    value: 'volkanext@hotmail.com',
+    value: EMAIL,
     href: `mailto:${EMAIL}`,
     icon: Mail
   },
@@ -73,7 +62,7 @@ export const contactFaqIntro = {
   titleAccent: 'frecuentes.'
 } as const
 
-export const contactFaqs: ContactFaq[] = [
+export const contactFaqs: FaqItem[] = [
   {
     question: '¿Cuánto tiempo tarda la entrega?',
     answer:

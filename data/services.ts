@@ -1,19 +1,5 @@
-import { AppWindow, Rocket, ShoppingCart, Boxes, Plug, Wrench, type LucideIcon } from 'lucide-react'
-import type { PreviewKind } from '@/components/widgets/preview-art/PreviewArt'
-
-export interface Service {
-  id: string
-  icon: LucideIcon
-  title: string
-  shortDescription: string
-  lead: string
-  features: string[]
-  ctaText: string
-  ctaType: string
-  delivery: string
-  preview: PreviewKind
-  url: string
-}
+import { AppWindow, Rocket, ShoppingCart, Boxes, Plug, Wrench } from 'lucide-react'
+import type { Service } from '@/types/service'
 
 export const servicesIntro = {
   eyebrow: 'Servicios',

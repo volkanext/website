@@ -1,5 +1,6 @@
-import { PreviewArt, type PreviewKind } from './PreviewArt'
+import { PreviewArt } from './PreviewArt'
 import type { LucideIcon } from 'lucide-react'
+import type { PreviewKind } from '@/types/service'
 
 export function Shot({
   url = '',

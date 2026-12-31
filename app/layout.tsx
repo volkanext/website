@@ -1,20 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
-import './globals.css'
+import '@/assets/styles/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PagePager from '@/components/layout/PagePager'
+import { inter, spaceGrotesk } from '@/lib/fonts'
 import { SITE_NAME, SITE_URL, pageMetadata } from '@/lib/seo'
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin']
-})
-
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-display',
-  subsets: ['latin']
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +29,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      email: 'hola@volkanext.com',
+      email: 'volkanext@hotmail.com',
       image: `${SITE_URL}/opengraph-image`,
       address: { '@type': 'PostalAddress', addressLocality: 'Arequipa', addressCountry: 'PE' },
       areaServed: { '@type': 'Country', name: 'Perú' }

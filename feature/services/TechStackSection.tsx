@@ -1,16 +1,9 @@
-'use client'
-
-import { type CSSProperties, type PointerEvent } from 'react'
+import type { CSSProperties } from 'react'
 import BrandMark from '@/components/ui/BrandMark'
+import SpotlightCell from '@/components/ui/SpotlightCell'
 import { techStack, techStackIntro } from '@/data/techStack'
 
 export default function TechStackSection() {
-  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    const rect = event.currentTarget.getBoundingClientRect()
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
-  }
-
   return (
     <section className="relative scroll-mt-19.5 border-t border-(--line) pt-12 pb-14 md:pt-19.5 md:pb-21">
       <div className="reveal mx-auto mb-9 max-w-195 text-center md:mb-11">
@@ -24,9 +17,8 @@ export default function TechStackSection() {
       </div>
       <div className="lines stack-grid reveal grid grid-cols-1 overflow-hidden rounded-2xl border border-(--c-bd) bg-(image:--c-bg) sm:grid-cols-2 lg:grid-cols-3">
         {techStack.map((item, index) => (
-          <div
+          <SpotlightCell
             key={item.id}
-            onPointerMove={handlePointerMove}
             className="stack-cell min-w-0 px-5.5 py-6 sm:px-6.5 sm:py-7"
             style={{ '--i': index } as CSSProperties}
           >
@@ -41,7 +33,7 @@ export default function TechStackSection() {
             <p className="mt-2 text-[15px] leading-[1.6] text-pretty text-(--muted)">
               {item.description}
             </p>
-          </div>
+          </SpotlightCell>
         ))}
       </div>
     </section>

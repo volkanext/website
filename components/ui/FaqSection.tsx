@@ -1,11 +1,12 @@
 import { SiteIcon } from './SiteIcon'
+import type { FaqItem } from '@/types/content'
 
 type FaqSectionProps = {
   titleLead: string
   titleAccent: string
   /** Agrupa los <details> para que solo quede uno abierto. */
   group: string
-  items: readonly { question: string; answer: string }[]
+  items: readonly FaqItem[]
 }
 
 export default function FaqSection({ titleLead, titleAccent, group, items }: FaqSectionProps) {

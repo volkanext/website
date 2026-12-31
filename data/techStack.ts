@@ -1,11 +1,5 @@
-import { Accessibility, Braces, GitBranch, ShieldCheck, type LucideIcon } from 'lucide-react'
-import type { TechBrand } from '@/components/ui/brandPaths'
-
-export type TechItem = {
-  id: string
-  name: string
-  description: string
-} & ({ brands: TechBrand[]; icon?: never } | { brands?: never; icon: LucideIcon })
+import { Accessibility, Braces, GitBranch, ShieldCheck } from 'lucide-react'
+import type { TechItem } from '@/types/tech'
 
 export const techStackIntro = {
   titleLead: 'Stack moderno, ',

@@ -1,16 +1,11 @@
 import type { Metadata } from 'next'
+import type { PageSeo } from '@/types/content'
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://volkanext.com').replace(
   /\/$/,
   ''
 )
 export const SITE_NAME = 'Volkanext'
-
-type PageSeo = {
-  title: string
-  description: string
-  path: string
-}
 
 export function pageMetadata({ title, description, path }: PageSeo): Metadata {
   const images = [{ url: '/opengraph-image', width: 1200, height: 630, alt: title }]
