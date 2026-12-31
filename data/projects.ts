@@ -1,3 +1,5 @@
+export type ProjectStatus = 'desplegado' | 'en-desarrollo'
+
 export interface Project {
   id: string
   type: string
@@ -8,6 +10,7 @@ export interface Project {
   fecha: string
   url: string
   imagen?: string
+  estado: ProjectStatus
 }
 
 export const projectsIntro = {
@@ -28,7 +31,8 @@ export const projects: Project[] = [
     stack: ['Nuxt.js', 'Tailwindcss', 'SEO'],
     result: 'Mayor visibilidad corporativa',
     fecha: '2026-11',
-    url: 'volkanext.com'
+    url: 'volkanext.com',
+    estado: 'en-desarrollo'
   },
   {
     id: 'tunika',
@@ -39,7 +43,8 @@ export const projects: Project[] = [
     stack: ['React', 'Tailwindcss'],
     result: 'Catálogo digital con reserva directa por WhatsApp',
     fecha: '2026-10',
-    url: 'ferreteria-andes.pe'
+    url: 'ferreteria-andes.pe',
+    estado: 'en-desarrollo'
   }
 ]
 

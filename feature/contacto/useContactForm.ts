@@ -9,7 +9,6 @@ type FormValues = Record<FieldName, string>
 type FormErrors = Record<FieldName, boolean>
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const TEL_RE = /^\+?[\d\s().-]+$/
 
 export const MESSAGE_MAX = 1000
 
@@ -42,8 +41,10 @@ function validateField(name: FieldName, raw: string): boolean {
   if (name === 'nombre') return value.length > 0
   if (name === 'email') return EMAIL_RE.test(value)
   if (name === 'telefono') {
-    const digits = value.replace(/\D/g, '').length
-    return !value || (TEL_RE.test(value) && digits >= 7 && digits <= 15)
+    if (!value) return true // Sigue siendo opcional
+    const digits = value.replace(/\D/g, '')
+    // Valida "51" + 9 dígitos empezando en 9 (ej. 51987654321)
+    return /^519\d{8}$/.test(digits)
   }
   if (name === 'tipo') return value.length > 0
   return value.length >= 10
@@ -77,12 +78,16 @@ export function useContactForm(initialTipo = '') {
 
   function onChange(name: FieldName, value: string) {
     setValues((current) => ({ ...current, [name]: value }))
-    if (errors[name]) setErrors((current) => ({ ...current, [name]: validateField(name, value) }))
+    if (errors[name]) {
+      setErrors((current) => ({ ...current, [name]: !validateField(name, value) }))
+    }
   }
 
   function onBlur(name: FieldName) {
     if (values[name].trim()) {
-      setErrors((current) => ({ ...current, [name]: validateField(name, values[name]) }))
+      setErrors((current) => ({ ...current, [name]: !validateField(name, values[name]) }))
+    } else {
+      setErrors((current) => ({ ...current, [name]: false }))
     }
   }
 
@@ -100,7 +105,6 @@ export function useContactForm(initialTipo = '') {
     }
 
     window.open(buildWaHref(values), '_blank', 'noopener,noreferrer')
-    // El panel de éxito debe estar visible antes de poder recibir el foco.
     flushSync(() => setSubmitted(true))
     successRef.current?.focus()
   }

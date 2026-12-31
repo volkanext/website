@@ -13,7 +13,8 @@ export type ContactFaq = {
   answer: string
 }
 
-export const WHATSAPP = '51900000000'
+export const WHATSAPP = '51921671101'
+export const EMAIL = 'volkanext@hotmail.com'
 
 export const contactIntro = {
   eyebrow: 'Contacto',
@@ -27,14 +28,14 @@ export const contactInfo: ContactInfoItem[] = [
   {
     id: 'correo',
     label: 'Correo',
-    value: 'hola@volkanext.com',
-    href: 'mailto:hola@volkanext.com',
+    value: 'volkanext@hotmail.com',
+    href: `mailto:${EMAIL}`,
     icon: Mail
   },
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    value: '+51 9XX XXX XXX',
+    value: '+51 921 671 101',
     href: `https://wa.me/${WHATSAPP}`,
     icon: MessageCircle
   },

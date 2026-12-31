@@ -6,9 +6,26 @@ import { projectTypes } from '@/data/contact'
 import FormSuccess from './FormSuccess'
 import { MESSAGE_MAX, useContactForm } from './useContactForm'
 
+function formatPeruvianPhone(raw: string): string {
+  // Quita el +51 si lo pegan y deja solo hasta 9 dígitos
+  const digits = raw
+    .replace(/^\+?51\s*/, '')
+    .replace(/\D/g, '')
+    .slice(0, 9)
+  // Agrupa visualmente en bloques de 3: "987 654 321"
+  return digits.replace(/(\d{3})(?=\d)/g, '$1 ').trim()
+}
+
 export default function ContactForm({ initialTipo = '' }: { initialTipo?: string }) {
   const { values, errors, submitted, successRef, waHref, onChange, onBlur, onSubmit, onReset } =
     useContactForm(initialTipo)
+
+  const localPhone = values.telefono.replace(/^\+?51\s*/, '')
+
+  const handlePhoneChange = (rawValue: string) => {
+    const formatted = formatPeruvianPhone(rawValue)
+    onChange('telefono', formatted ? `+51 ${formatted}` : '')
+  }
 
   return (
     <Card className="reveal p-5 sm:p-7.5">
@@ -16,7 +33,7 @@ export default function ContactForm({ initialTipo = '' }: { initialTipo?: string
         <div className="form-row grid grid-cols-1 gap-x-4.5 sm:grid-cols-2">
           <div className={errors.nombre ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-nombre" className="mb-2 block text-[14.5px] font-semibold">
-              Nombre *
+              Nombre
             </label>
             <input
               id="f-nombre"
@@ -40,7 +57,7 @@ export default function ContactForm({ initialTipo = '' }: { initialTipo?: string
           </div>
           <div className={errors.email ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-email" className="mb-2 block text-[14.5px] font-semibold">
-              Correo *
+              Correo
             </label>
             <input
               id="f-email"
@@ -73,28 +90,37 @@ export default function ContactForm({ initialTipo = '' }: { initialTipo?: string
             <label htmlFor="f-tel" className="mb-2 block text-[14.5px] font-semibold">
               Teléfono o WhatsApp
             </label>
-            <input
-              id="f-tel"
-              name="telefono"
-              type="tel"
-              placeholder="+51 999 999 999"
-              maxLength={20}
-              inputMode="tel"
-              enterKeyHint="next"
-              autoComplete="tel"
-              aria-invalid={errors.telefono}
-              aria-describedby={errors.telefono ? 'e-tel' : undefined}
-              value={values.telefono}
-              onChange={(event) => onChange('telefono', event.target.value)}
-              onBlur={() => onBlur('telefono')}
-            />
+            <div className="relative flex items-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 flex items-center gap-1.5 border-r border-(--line) pr-2.5 text-sm font-medium text-(--muted) select-none"
+              >
+                PE +51
+              </span>
+              <input
+                id="f-tel"
+                name="telefono"
+                type="tel"
+                placeholder="999 999 999"
+                maxLength={11}
+                inputMode="tel"
+                enterKeyHint="next"
+                autoComplete="tel-national"
+                className="pl-21!"
+                aria-invalid={errors.telefono}
+                aria-describedby={errors.telefono ? 'e-tel' : undefined}
+                value={localPhone}
+                onChange={(event) => handlePhoneChange(event.target.value)}
+                onBlur={() => onBlur('telefono')}
+              />
+            </div>
             <span className="err" id="e-tel">
-              Revisa el número.
+              Ingresa un celular válido de 9 dígitos.
             </span>
           </div>
           <div className={errors.tipo ? 'field invalid mb-4.5 min-w-0' : 'field mb-4.5 min-w-0'}>
             <label htmlFor="f-tipo" className="mb-2 block text-[14.5px] font-semibold">
-              Tipo de proyecto *
+              Tipo de proyecto
             </label>
             <select
               id="f-tipo"
