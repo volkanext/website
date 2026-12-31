@@ -15,14 +15,19 @@ function externalUrl(url: string) {
   return /^https?:\/\//i.test(url) ? url : `https://${url}`
 }
 
+const STATUS_TEXT: Record<Project['estado'], string> = {
+  desplegado: 'desplegado',
+  'en-desarrollo': 'en desarrollo'
+}
+
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="entry min-w-0">
+    <article className="entry min-w-0" data-status={project.estado}>
       <a
         href={externalUrl(project.url)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Visitar ${project.title}`}
+        aria-label={`Visitar ${project.title} (${STATUS_TEXT[project.estado]})`}
       >
         <ProjectImage project={project} />
       </a>

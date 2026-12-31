@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { Project } from '@/data/projects'
+import ProjectStatusBadge from './ProjectStatusBadge'
 
 /** Marco de la tarjeta: muestra la imagen del proyecto o, si aún no hay, su nombre. */
 export default function ProjectImage({ project }: { project: Project }) {
@@ -11,9 +12,11 @@ export default function ProjectImage({ project }: { project: Project }) {
           <i />
           <i />
         </span>
-        <span>{project.url}</span>
+        <span className="shot-url" title={project.url}>
+          {project.url}
+        </span>
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center p-4">
+      <div className="shot-body relative flex min-h-0 flex-1 items-center justify-center p-4">
         {project.imagen ? (
           <Image
             src={project.imagen}
@@ -23,10 +26,12 @@ export default function ProjectImage({ project }: { project: Project }) {
             className="object-cover object-top"
           />
         ) : (
-          <p className="text-center text-sm text-balance text-(--muted-2)" aria-hidden="true">
-            {project.title}
-          </p>
+          <div className="shot-fallback" aria-hidden="true">
+            <span className="shot-fallback-type">{project.type}</span>
+            <p className="shot-fallback-title">{project.title}</p>
+          </div>
         )}
+        <ProjectStatusBadge status={project.estado} />
       </div>
     </figure>
   )
